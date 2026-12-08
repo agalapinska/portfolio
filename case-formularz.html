@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Czasami to nie formularz jest problemem — case study</title>
-  <meta name="description" content="Zespół chciał poprawić formularz. Badania pokazały, że ludzie odpadają wcześniej i z innego powodu.">
+  <meta name="description" content="Klient przyszedł z gotowym pytaniem i założeniem o przyczynie. Poprowadziłam program badań w czterech etapach, a po 15 wywiadach powstał działający prototyp.">
   <meta property="og:title" content="Czasami to nie formularz jest problemem — case study">
-  <meta property="og:description" content="Zespół chciał poprawić formularz. Badania pokazały, że ludzie odpadają wcześniej i z innego powodu.">
+  <meta property="og:description" content="Klient przyszedł z gotowym pytaniem i założeniem o przyczynie. Poprowadziłam program badań w czterech etapach, a po 15 wywiadach powstał działający prototyp.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case-study.css">
 </head>
 <body>
 
@@ -19,116 +20,301 @@
     <a class="logo" href="index.html" aria-label="Kręczkowska — strona główna">Kręczko<em>w</em>ska</a>
     <nav class="nav__links" aria-label="Główna nawigacja">
       <a href="case-studies.html" aria-current="page">Case studies</a>
-      <a href="referencje.html">Referencje</a>
       <a href="o-mnie.html">O mnie</a>
+      <a href="#kontakt">Kontakt</a>
       <a href="eksperymenty.html">Eksperymenty</a>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--outline btn--sm nav__cv" href="#"><span class="u">CV (PDF)</span> ↗</a>
-      <a class="btn btn--solid btn--sm" href="mailto:agata@quale.agency">Porozmawiajmy</a>
+      <a class="btn btn--outline btn--sm nav__cv" href="assets/Agata_Kreczkowska_CV.pdf"><span class="u">CV (PDF)</span> ↗</a>
+      <a class="btn btn--solid btn--sm" href="mailto:agata.kreczkowska@gmail.com">Porozmawiajmy</a>
     </div>
   </header>
 
   <main>
-    <section class="cs-head">
-      <div class="cs-head__top">
-        <a class="link" href="case-studies.html">← Wszystkie case studies</a>
-        <p class="eyebrow eyebrow--row"><span>01 / 03</span><span class="muted">Badania jakościowe · Testy użyteczności · [Branża]</span></p>
-      </div>
-      <div class="cs-head__main">
-        <h1 class="h1">Czasami to nie formularz jest <em>problemem.</em></h1>
-        <p class="lead">Zespół chciał poprawić formularz. Badania pokazały, że ludzie odpadają wcześniej i z innego powodu. [Dwa zdania o tym, co odkryłaś i co z tego wynikło.]</p>
-      </div>
-    </section>
+<!-- title: Czasami to nie formularz jest problemem — case study | desc: Klient przyszedł z gotowym pytaniem i założeniem o przyczynie. Poprowadziłam program badań w czterech etapach, a po 15 wywiadach powstał działający prototyp. -->
+    <article class="cs">
+      <header class="cs-head">
+        <div class="cs-head__top">
+          <a class="link" href="case-studies.html">← Wszystkie case studies</a>
+          <p class="eyebrow muted">Badania · B2C · Ubezpieczenia · NDA</p>
+        </div>
+        <div class="cs-head__main">
+          <h1 class="h1">Czasami to nie formularz jest <em>problemem.</em></h1>
+          <p class="lead">Klient przyszedł z&nbsp;gotowym pytaniem i&nbsp;założeniem o&nbsp;przyczynie. Poprowadziłam program badań w&nbsp;czterech etapach, a&nbsp;po&nbsp;15&nbsp;wywiadach powstał działający prototyp.</p>
+        </div>
+      </header>
 
-    <dl class="meta">
-      <div><dt class="label">Moja rola</dt><dd class="title">UX Researcher</dd></div>
-      <div><dt class="label">Klient</dt><dd class="title">[Firma — NDA]</dd></div>
-      <div><dt class="label">Czas trwania</dt><dd class="title">[X] tygodni · [rok]</dd></div>
-      <div><dt class="label">Zespół</dt><dd class="title">[PM, 2 devów, analityk]</dd></div>
-    </dl>
+      <p class="cs-bar">[NDA] Zanonimizowane na&nbsp;potrzeby case study · pokazuję sposób pracy i&nbsp;skalę</p>
 
-    <figure class="cs-photo">
-      <img src="assets/case.jpg" alt="" width="853" height="1280">
-      <figcaption class="nda">[NDA] Zanonimizowane na potrzeby case study *</figcaption>
-    </figure>
+      <dl class="meta">
+        <div><dt class="label">Moja rola</dt><dd class="title">Główna badaczka i&nbsp;moderatorka</dd></div>
+        <div><dt class="label">Klient</dt><dd class="title">Towarzystwo ubezpieczeniowe [NDA]</dd></div>
+        <div><dt class="label">Skala</dt><dd class="title">20&nbsp;respondentów</dd></div>
+        <div><dt class="label">Zespół</dt><dd class="title">Quale x Zespół klienta</dd></div>
+      </dl>
 
-    <section class="dark">
-      <h2 class="h2">W skrócie: <em>pytanie, metoda, efekt.</em></h2>
-      <div class="cards">
-        <div class="card card--tight"><p class="eyebrow">01 — Pytanie</p><p class="h4">Dlaczego ludzie nie kończą procesu?</p></div>
-        <div class="card card--tight"><p class="eyebrow">02 — Metoda</p><p class="h4">[X] wywiadów, [X] testów, analiza lejka</p></div>
-        <div class="card card--tight"><p class="eyebrow">03 — Efekt</p><p class="h4">[+X% ukończeń / decyzja biznesowa]</p></div>
-      </div>
-    </section>
+      <figure class="cs-visual">
+        <div class="cs-visual__frame">
+          <div class="cs-visual__cells">
+            <div class="cs-visual__cell cs-visual__cell--dark">
+              <div class="cs-visual__head">
+                <p class="h4">Testy z&nbsp;20&nbsp;respondentami</p>
+                <p class="cs-visual__sub">połowa na&nbsp;telefonie, połowa na&nbsp;komputerze</p>
+              </div>
+              <svg class="cs-visual__dots" width="364" height="44" viewBox="0 0 364 44" aria-hidden="true">
+                <g fill="currentColor">
+                  <circle cx="6" cy="10" r="5"/><circle cx="22" cy="10" r="5"/><circle cx="38" cy="10" r="5"/><circle cx="54" cy="10" r="5"/><circle cx="70" cy="10" r="5"/>
+                  <circle cx="86" cy="10" r="5"/><circle cx="102" cy="10" r="5"/><circle cx="118" cy="10" r="5"/><circle cx="134" cy="10" r="5"/><circle cx="150" cy="10" r="5"/>
+                  <circle cx="166" cy="10" r="5"/><circle cx="182" cy="10" r="5"/><circle cx="198" cy="10" r="5"/><circle cx="214" cy="10" r="5"/><circle cx="230" cy="10" r="5"/>
+                </g>
+                <path d="M250 0 V44" fill="none" stroke="currentColor" stroke-width="2"/>
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="272" cy="10" r="5"/><circle cx="290" cy="10" r="5"/><circle cx="308" cy="10" r="5"/><circle cx="326" cy="10" r="5"/><circle cx="344" cy="10" r="5"/>
+                </g>
+              </svg>
+              <p class="cs-visual__note">15&nbsp;wywiadów, potem działający prototyp i&nbsp;5&nbsp;wywiadów na&nbsp;nowej wersji</p>
+            </div>
+          </div>
+        </div>
+      </figure>
 
-    <section class="split">
-      <div class="split__aside">
-        <p class="eyebrow muted">Kontekst</p>
-        <h2 class="h2">Od czego <em>zaczęliśmy</em></h2>
-      </div>
-      <div class="split__main">
-        <p class="h4">[Jedno zdanie z hipotezą zespołu: „Ludzie rezygnują, bo formularz jest za długi".]</p>
-        <p class="text">[Akapit o sytuacji wyjściowej: jaki to produkt, kto z niego korzysta, jakie dane zaniepokoiły zespół i jaką decyzję trzeba było podjąć. Bez nazw i liczb objętych NDA.]</p>
-        <p class="text">[Akapit o ograniczeniach: czas, budżet, dostęp do użytkowników, zależności technologiczne.]</p>
-      </div>
-    </section>
+      <section class="dark cs-brief">
+        <h2 class="h2">W&nbsp;skrócie: <em>problem, źródło, rozwiązanie, efekt.</em></h2>
+        <div class="cards cs-brief__cards">
+          <div class="card"><p class="cs-brief__text"><span class="cs-brief__label">Zgłoszony problem · NDA</span>Klient miał gotowe założenie o&nbsp;przyczynie.</p></div>
+          <div class="card"><p class="cs-brief__text"><span class="cs-brief__label">Źródło problemu · NDA</span>Założenie okazało się skutkiem.</p></div>
+          <div class="card"><p class="cs-brief__text"><span class="cs-brief__label">Rozwiązanie</span>Działający prototyp po&nbsp;15&nbsp;wywiadach.</p></div>
+          <div class="card"><p class="cs-brief__text"><span class="cs-brief__label">Efekt</span>Rekomendacje na&nbsp;trzech poziomach, prototyp, warsztaty.</p></div>
+        </div>
+      </section>
 
-    <section class="split split--line">
-      <div class="split__aside">
-        <p class="eyebrow muted">Proces</p>
-        <h2 class="h2">Jak szukałam <em>odpowiedzi</em></h2>
-        <p class="text w-360">[Dlaczego te metody i w tej kolejności.]</p>
-      </div>
-      <div class="split__main rows">
-        <div class="row"><span class="row__key">Tydzień 1</span><div class="row__body"><h3 class="title">Analiza lejka i danych ilościowych</h3><p class="text">[Co sprawdziłaś i co z tego wynikło.]</p></div></div>
-        <div class="row"><span class="row__key">Tydzień 2–3</span><div class="row__body"><h3 class="title">Wywiady pogłębione</h3><p class="text">[Z kim rozmawiałaś, ile osób, jak rekrutowałaś.]</p></div></div>
-        <div class="row"><span class="row__key">Tydzień 4</span><div class="row__body"><h3 class="title">Testy użyteczności</h3><p class="text">[Co testowałaś i na jakim prototypie.]</p></div></div>
-        <div class="row"><span class="row__key">Tydzień 5</span><div class="row__body"><h3 class="title">Synteza i warsztat z zespołem</h3><p class="text">[Jak wnioski trafiły do osób decyzyjnych.]</p></div></div>
-      </div>
-    </section>
-
-    <section class="dark">
-      <div class="sec-head">
-        <h2 class="h2 w-480">Czego się <em>dowiedzieliśmy</em></h2>
-        <p class="eyebrow">3 kluczowe wnioski</p>
-      </div>
-      <div class="findings">
-        <div class="finding"><span class="finding__num">01</span><h3 class="finding__title">Ludzie odpadają, zanim zobaczą formularz.</h3><p class="text">[Dowód: obserwacja z wywiadów lub testów, cytat uczestnika, liczba z lejka.]</p></div>
-        <div class="finding"><span class="finding__num">02</span><h3 class="finding__title">[Drugi wniosek w jednym zdaniu.]</h3><p class="text">[Dowód i znaczenie dla produktu.]</p></div>
-        <div class="finding"><span class="finding__num">03</span><h3 class="finding__title">[Trzeci wniosek w jednym zdaniu.]</h3><p class="text">[Dowód i znaczenie dla produktu.]</p></div>
-      </div>
-      <blockquote class="pullquote">„[Cytat uczestnika badania, który najlepiej oddaje główny wniosek.]"</blockquote>
-    </section>
-
-    <section>
-      <div class="split" style="padding-bottom: 64px">
+      <section class="split">
         <div class="split__aside">
-          <p class="eyebrow muted">Decyzja i efekt</p>
-          <h2 class="h2">Co zespół <em>zrobił inaczej</em></h2>
+          <h2 class="h2">Od czego <em>zaczęliśmy</em></h2>
         </div>
         <div class="split__main">
-          <p class="text">[Akapit o decyzji: co trafiło na roadmapę, z czego zespół zrezygnował i dlaczego. Jeśli projektowałaś rozwiązanie, pokaż je tutaj.]</p>
-          <p class="text">[Akapit o tym, czego nauczył Cię ten projekt i co zrobiłabyś inaczej.]</p>
+          <p class="h4">Klient przyszedł z&nbsp;gotowym pytaniem i&nbsp;gotowym założeniem o&nbsp;przyczynie.</p>
+          <p class="text">Szczegóły tego projektu są objęte umową o&nbsp;poufności. Pokazuję sposób pracy i&nbsp;skalę, a&nbsp;o&nbsp;reszcie chętnie opowiem na&nbsp;rozmowie.</p>
+          <p class="text">Brief zbudowałam sama, na&nbsp;podstawie kick-offu i&nbsp;pytań dosłanych po&nbsp;spotkaniu.</p>
         </div>
-      </div>
-      <div class="stats__row">
-        <div class="stat"><p class="stat__value">[+X%]</p><p class="stat__label">ukończonych procesów po wdrożeniu zmian</p></div>
-        <div class="stat"><p class="stat__value">[X] decyzji</p><p class="stat__label">na roadmapie zmienionych po badaniu</p></div>
-        <div class="stat"><p class="stat__value">[X] tygodni</p><p class="stat__label">od pytania do rekomendacji</p></div>
-      </div>
-    </section>
+      </section>
 
-    <a class="next" href="case-studies.html">
-      <div class="next__text">
-        <p class="eyebrow eyebrow--row"><span>Następne — 02</span><span class="muted">Discovery · Strategia produktu</span></p>
-        <p class="h1">Od warsztatów <em class="serif">do innowacji</em></p>
-      </div>
-      <span class="next__arrow" aria-hidden="true">→</span>
-    </a>
+      <section class="split split--line">
+        <div class="split__aside">
+          <h2 class="h2">Jak szukałam <em>odpowiedzi?</em></h2>
+          <p class="text w-360">Program w&nbsp;czterech etapach, od&nbsp;benchmarku rynku do&nbsp;rozmów z&nbsp;agentami.</p>
+        </div>
+        <div class="split__main rows">
+          <div class="row"><span class="row__key">Etap 1</span><div class="row__body"><h3 class="title">Benchmark 6&nbsp;towarzystw</h3><p class="text">Jestem współautorką benchmarku.</p></div></div>
+          <div class="row"><span class="row__key">Etap 2</span><div class="row__body"><h3 class="title">Wywiady z&nbsp;mapą podróży klienta</h3><p class="text">Napisałam scenariusze, moderowałam sesje i&nbsp;analizowałam materiał na&nbsp;bieżąco.</p></div></div>
+          <div class="row"><span class="row__key">Etap 3</span><div class="row__body"><h3 class="title">Testy z&nbsp;20&nbsp;respondentami</h3><p class="text">Połowa na&nbsp;telefonie, połowa na&nbsp;komputerze. Po&nbsp;15&nbsp;wywiadach powstał działający prototyp, sprawdzony z&nbsp;ostatnimi 5&nbsp;respondentami.</p></div></div>
+          <div class="row"><span class="row__key">Etap 4</span><div class="row__body"><h3 class="title">Wywiady z&nbsp;agentami</h3><p class="text">Czwarty etap zamknął program badań.</p></div></div>
+        </div>
+      </section>
+
+      <section class="dark">
+        <div class="sec-head">
+          <h2 class="h2 w-480">Czego się <em>dowiedzieliśmy</em></h2>
+          <p class="eyebrow">Wersja publiczna · bez wyników badania</p>
+        </div>
+        <div class="findings">
+          <div class="finding"><span class="finding__num">01</span><h3 class="finding__title">Założenie klienta okazało się skutkiem.</h3><p class="text">Przyczyna leżała w&nbsp;innym miejscu usługi. Szczegóły opowiadam na&nbsp;rozmowie.</p></div>
+          <div class="finding"><span class="finding__num">02</span><h3 class="finding__title">Prototyp powstał w&nbsp;trakcie badania.</h3><p class="text">Po&nbsp;15&nbsp;wywiadach był gotowy działający prototyp. Ostatnich 5&nbsp;respondentów oceniało już nową wersję.</p></div>
+          <div class="finding"><span class="finding__num">03</span><h3 class="finding__title">Ustalenia, źródła zewnętrzne i&nbsp;hipotezy stoją osobno.</h3><p class="text">Klient widzi, co&nbsp;wynika z&nbsp;badania, a&nbsp;co&nbsp;trzeba jeszcze sprawdzić.</p></div>
+        </div>
+        <p class="pullquote">Odpowiadam na&nbsp;pytania, z&nbsp;którymi klient przyszedł, i&nbsp;wskazuję, co&nbsp;jest ważne dla&nbsp;decyzji.</p>
+      </section>
+
+      <figure class="cs-visual">
+        <div class="cs-visual__frame">
+          <div class="cs-visual__cells">
+            <div class="cs-visual__cell">
+              <p class="eyebrow">Etap 1 →</p>
+              <div class="cs-visual__head">
+                <p class="h4">Benchmark</p>
+                <p class="cs-visual__sub">6&nbsp;towarzystw</p>
+              </div>
+            </div>
+            <div class="cs-visual__cell">
+              <p class="eyebrow">Etap 2 →</p>
+              <div class="cs-visual__head">
+                <p class="h4">Wywiady</p>
+                <p class="cs-visual__sub">z&nbsp;mapą podróży klienta</p>
+              </div>
+            </div>
+            <div class="cs-visual__cell cs-visual__cell--dark cs-visual__cell--wide">
+              <p class="eyebrow">Etap 3 →</p>
+              <div class="cs-visual__head">
+                <p class="h4">Testy z&nbsp;20&nbsp;respondentami</p>
+                <p class="cs-visual__sub">połowa na&nbsp;telefonie, połowa na&nbsp;komputerze</p>
+              </div>
+              <svg class="cs-visual__dots" width="364" height="44" viewBox="0 0 364 44" aria-hidden="true">
+                <g fill="currentColor">
+                  <circle cx="6" cy="10" r="5"/><circle cx="22" cy="10" r="5"/><circle cx="38" cy="10" r="5"/><circle cx="54" cy="10" r="5"/><circle cx="70" cy="10" r="5"/>
+                  <circle cx="86" cy="10" r="5"/><circle cx="102" cy="10" r="5"/><circle cx="118" cy="10" r="5"/><circle cx="134" cy="10" r="5"/><circle cx="150" cy="10" r="5"/>
+                  <circle cx="166" cy="10" r="5"/><circle cx="182" cy="10" r="5"/><circle cx="198" cy="10" r="5"/><circle cx="214" cy="10" r="5"/><circle cx="230" cy="10" r="5"/>
+                </g>
+                <path d="M250 0 V44" fill="none" stroke="currentColor" stroke-width="2"/>
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="272" cy="10" r="5"/><circle cx="290" cy="10" r="5"/><circle cx="308" cy="10" r="5"/><circle cx="326" cy="10" r="5"/><circle cx="344" cy="10" r="5"/>
+                </g>
+              </svg>
+              <p class="cs-visual__note">15&nbsp;wywiadów, potem działający prototyp i&nbsp;5&nbsp;wywiadów na&nbsp;nowej wersji</p>
+            </div>
+            <div class="cs-visual__cell">
+              <p class="eyebrow">Etap 4</p>
+              <div class="cs-visual__head">
+                <p class="h4">Wywiady</p>
+                <p class="cs-visual__sub">z&nbsp;agentami</p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="cs-visual__caption">
+            <span>Do&nbsp;uzupełnienia przy strzałkach: co&nbsp;każdy etap zmienił w&nbsp;planie następnego, w&nbsp;wersji publicznej.</span>
+            <span class="eyebrow muted">Grafika</span>
+          </figcaption>
+        </div>
+      </figure>
+
+      <p class="cs-bar">[NDA] Zanonimizowane na&nbsp;potrzeby case study · bez nazwy klienta, dat sesji i&nbsp;danych liczbowych</p>
+
+      <section>
+        <div class="split cs-split--top-40">
+          <div class="split__aside">
+            <p class="eyebrow muted">Decyzja i&nbsp;efekt</p>
+            <h2 class="h2">Co&nbsp;dostał <em>klient</em></h2>
+          </div>
+          <div class="split__main">
+            <p class="text">Klient dostał wyjaśnienie zjawiska, rekomendacje na&nbsp;trzech poziomach, mapę podróży klienta, checklistę i&nbsp;warsztaty.</p>
+            <p class="text">Wdrożenie prowadzi zespół klienta. W&nbsp;roli konsultantki oddałam rekomendacje i&nbsp;plan kolejnych kroków.</p>
+          </div>
+        </div>
+        <div class="stats__row">
+          <div class="stat"><p class="stat__value">20</p><p class="stat__label">respondentów w&nbsp;testach: połowa na&nbsp;telefonie, połowa na&nbsp;komputerze</p></div>
+          <div class="stat"><p class="stat__value">6</p><p class="stat__label">towarzystw w&nbsp;benchmarku</p></div>
+          <div class="stat"><p class="stat__value">15 + 5</p><p class="stat__label">wywiadów przed prototypem i&nbsp;z&nbsp;prototypem</p></div>
+          <div class="stat"><p class="stat__value">3 poziomy</p><p class="stat__label">rekomendacji dla&nbsp;klienta</p></div>
+        </div>
+      </section>
+
+      <section class="cs-cjm" aria-label="Mapa podróży klienta · zanonimizowana">
+        <nav class="cs-cjm__tabs" aria-label="Warstwy mapy">
+          <a class="cs-cjm__tab is-active" href="#cjm-co-robi" aria-current="true">Co robi</a>
+          <a class="cs-cjm__tab" href="#cjm-problemy">Problemy</a>
+          <a class="cs-cjm__tab" href="#cjm-cytaty">Cytaty</a>
+          <a class="cs-cjm__tab" href="#cjm-szanse">Szanse</a>
+        </nav>
+        <div class="cs-cjm__scroll" tabindex="0" role="group" aria-label="Mapa podróży klienta · zanonimizowana">
+          <div class="cs-cjm__grid">
+            <div class="cs-cjm__curve">
+              <div class="cs-cjm__label">
+                <h3>Krzywa emocji</h3>
+                <span class="cs-cjm__hint">[im niżej, tym trudniej]</span>
+              </div>
+              <div class="cs-cjm__chart" aria-hidden="true">
+                <svg viewBox="0 0 1188 120" preserveAspectRatio="none">
+                  <path d="M0 44 H1188" fill="none" stroke="#4A4844" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
+                  <path d="M99 78 C 165 78, 231 44, 297 44 S 429 22, 495 22 S 627 86, 693 86 S 825 48, 891 48 S 1023 36, 1089 36" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <i style="--y: 78px"></i><i style="--y: 44px"></i><i style="--y: 22px"></i><i class="is-low" style="--y: 86px"></i><i style="--y: 48px"></i><i style="--y: 36px"></i>
+              </div>
+              <ul class="cs-cjm__emotions">
+                <li>stres, chaos</li>
+                <li>dezorientacja</li>
+                <li>poczucie kontroli</li>
+                <li>frustracja, lęk</li>
+                <li>zmęczenie</li>
+                <li>niepewność</li>
+              </ul>
+            </div>
+
+            <ol class="cs-cjm__cols cs-cjm__stages">
+              <li><p class="eyebrow muted">Etap 1</p><h3 class="cs-cjm__stage">Zdarzenie</h3><p>Szkoda lub pilna sprawa. Cel: ogarnąć sytuację, dowiedzieć się „co&nbsp;mam teraz zrobić?”</p></li>
+              <li><p class="eyebrow muted">Etap 2</p><h3 class="cs-cjm__stage">Szukanie kontaktu</h3><p>Znaleźć drogę do&nbsp;ubezpieczyciela. Start najczęściej w&nbsp;Google, nie&nbsp;w&nbsp;menu strony.</p></li>
+              <li><p class="eyebrow muted">Etap 3</p><h3 class="cs-cjm__stage">Wybór kanału</h3><p>Telefon, formularz, czat czy agent? Decydują pilność sprawy i&nbsp;„pierwszy raz”.</p></li>
+              <li><p class="eyebrow muted">Etap 4</p><h3 class="cs-cjm__stage">Wybór kategorii</h3><p>Dopasować sytuację życiową do&nbsp;taksonomii ubezpieczyciela. Tu&nbsp;rodzą się nietrafione zgłoszenia.</p></li>
+              <li><p class="eyebrow muted">Etap 5</p><h3 class="cs-cjm__stage">Wypełnianie i&nbsp;wysłanie</h3><p>Podać dane i&nbsp;domknąć zgłoszenie, najlepiej bez szukania dokumentów i&nbsp;bez „pytań do&nbsp;rzeczoznawcy”.</p></li>
+              <li><p class="eyebrow muted">Etap 6</p><h3 class="cs-cjm__stage">Po&nbsp;zgłoszeniu</h3><p>Wiedzieć, że&nbsp;dotarło, co&nbsp;się teraz wydarzy i&nbsp;kiedy będzie kontakt.</p></li>
+            </ol>
+
+            <div class="cs-cjm__row" id="cjm-co-robi">
+              <div class="cs-cjm__label"><h3>Co robi klient</h3></div>
+              <div class="cs-cjm__cols">
+                <ul><li>–&nbsp;Skupia się na&nbsp;zdarzeniu, nie&nbsp;na&nbsp;ubezpieczeniu</li><li>–&nbsp;Przy pierwszym razie chce prowadzenia „za&nbsp;rączkę”</li></ul>
+                <ul><li>–&nbsp;Wpisuje „[nazwa firmy] + [sprawa]” w&nbsp;wyszukiwarkę</li><li>–&nbsp;Skanuje stronę po&nbsp;słowie-kluczu, zagląda do&nbsp;stopki</li></ul>
+                <ul><li>–&nbsp;Sprawy pilne i&nbsp;nowe załatwia telefonem, znane i&nbsp;niepilne formularzem</li><li>–&nbsp;Czat wybierany, gdy widoczny i&nbsp;czynny</li></ul>
+                <ul><li>–&nbsp;Wybiera przez eliminację („nie&nbsp;to, nie&nbsp;to, więc będzie to”)</li><li>–&nbsp;Gdy nic nie&nbsp;pasuje: „inne”, reklamacja albo telefon</li></ul>
+                <ul><li>–&nbsp;Wypełnia „szkieletowo”, asekuruje się („na&nbsp;wszelki wypadek tak”)</li><li>–&nbsp;Szuka potwierdzenia mailowego jako dowodu</li></ul>
+                <ul><li>–&nbsp;Czeka na&nbsp;telefon; przy odmowie odwołuje się albo rezygnuje</li></ul>
+              </div>
+            </div>
+
+            <div class="cs-cjm__row cs-cjm__row--tint" id="cjm-problemy">
+              <div class="cs-cjm__label"><h3>Problemy</h3></div>
+              <div class="cs-cjm__cols">
+                <ul><li>–&nbsp;Nerwy, trudne warunki, brak polisy pod ręką</li><li>–&nbsp;Nie&nbsp;zna „branżowej” nazwy swojej sprawy</li></ul>
+                <ul><li>–&nbsp;Strona wygląda ofertowo, a&nbsp;przycisk „Zgłoś szkodę” jest niewidoczny</li><li>–&nbsp;Pop-upy sprzedażowe obniżają zaufanie</li></ul>
+                <ul><li>–&nbsp;Przekonanie, że&nbsp;formularz i&nbsp;tak kończy się telefonem</li><li>–&nbsp;Wieczorem infolinia nieczynna; brak live chatu na&nbsp;ścieżce szkody</li></ul>
+                <ul><li>–&nbsp;Żargon branżowy w&nbsp;nazwach kategorii</li><li>–&nbsp;Brak typowych kategorii (wiatr, zdarzenie losowe)</li><li>–&nbsp;Lęk: „zły wybór = odmowa”</li></ul>
+                <ul><li>–&nbsp;Numer polisy i&nbsp;PESEL jako bariera wejścia, dublowanie danych, które firma już ma</li><li>–&nbsp;Szacowanie kwoty i&nbsp;„elementy pojazdu” to&nbsp;praca rzeczoznawcy</li></ul>
+                <ul><li>–&nbsp;Brak informacji „co&nbsp;dalej” i&nbsp;czy można naprawiać albo sprzątać</li><li>–&nbsp;Odmowa po&nbsp;złej kategorii, bez przekierowania na&nbsp;właściwą ścieżkę, trwale niszczy zaufanie</li></ul>
+              </div>
+            </div>
+
+            <div class="cs-cjm__row" id="cjm-cytaty">
+              <div class="cs-cjm__label"><h3>Cytaty</h3><span class="cs-cjm__hint">[uczestnicy badania, z&nbsp;transkrypcji]</span></div>
+              <div class="cs-cjm__cols cs-cjm__quotes">
+                <blockquote>„To&nbsp;jest ten moment, w&nbsp;którym ja jednak wybieram dzwonienie od&nbsp;robienia samodzielnie (…) bo to&nbsp;nie&nbsp;jest codzienna sytuacja.”</blockquote>
+                <blockquote>„Przeszukałem całą stronę (…) i&nbsp;nie&nbsp;znalazłem przycisku na&nbsp;zgłoś szkodę.”</blockquote>
+                <blockquote>„Najgorzej, że&nbsp;nie&nbsp;ma live chat. To&nbsp;by było najlepsze dla&nbsp;mnie, tak szczerze.”</blockquote>
+                <blockquote>„Zgłosiłbym reklamację w&nbsp;końcu i&nbsp;uznał, że&nbsp;to&nbsp;jest jedyny formularz, który ktoś faktycznie przeczyta i&nbsp;przekieruje dalej.”</blockquote>
+                <blockquote>„Zgłaszam szkodę do&nbsp;konkretnego numeru ubezpieczenia. Więc oni już mają te dane.”</blockquote>
+                <blockquote>„Dwa razy źle zaznaczyłem (…) i&nbsp;dwa razy została mi od&nbsp;razu wydana decyzja odmowna.”</blockquote>
+              </div>
+            </div>
+
+            <div class="cs-cjm__row cs-cjm__row--dark" id="cjm-szanse">
+              <div class="cs-cjm__label"><h3>Szanse</h3></div>
+              <div class="cs-cjm__cols">
+                <ul><li>–&nbsp;Komunikat: „Nie&nbsp;musisz zgłaszać od&nbsp;razu, po&nbsp;kilku dniach też jest w&nbsp;porządku”</li></ul>
+                <ul><li>–&nbsp;Stały, pływający przycisk „Zgłoś szkodę” (jak czat)</li><li>–&nbsp;SEO prowadzące wprost do&nbsp;formularzy</li></ul>
+                <ul><li>–&nbsp;Czat łączący zalety formularza i&nbsp;infolinii: pisemny, natychmiastowy, z&nbsp;eskalacją do&nbsp;człowieka</li></ul>
+                <ul><li>–&nbsp;Chat-router lub kreator: opisz sprawę swoimi słowami, a&nbsp;system sam ją zakwalifikuje</li><li>–&nbsp;Przykłady sytuacji przy każdej kategorii</li></ul>
+                <ul><li>–&nbsp;Prefill po&nbsp;numerze polisy albo PESEL; opcja „nie&nbsp;wiem / oceni rzeczoznawca”</li><li>–&nbsp;Checklista na&nbsp;starcie i&nbsp;rzetelny pasek postępu</li></ul>
+                <ul><li>–&nbsp;Mapa procesu po&nbsp;wysłaniu i&nbsp;tracker statusu online</li><li>–&nbsp;Przekierowanie źle skategoryzowanych zgłoszeń zamiast odmowy</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="cs-cjm__foot label">Mapa podróży klienta · zanonimizowana</p>
+        <script>
+          document.querySelectorAll('.cs-cjm__tabs').forEach(function (tabs) {
+            tabs.addEventListener('click', function (e) {
+              var tab = e.target.closest('.cs-cjm__tab');
+              if (!tab) return;
+              tabs.querySelectorAll('.cs-cjm__tab').forEach(function (t) {
+                t.classList.toggle('is-active', t === tab);
+                if (t === tab) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+              });
+            });
+          });
+        </script>
+      </section>
+
+      <section class="cs-next">
+        <div class="cs-next__main">
+          <div class="cs-next__text">
+            <p class="cs-next__meta"><span>Następne:</span> <span class="muted">Badania w&nbsp;terenie · Produkt fizyczny i&nbsp;cyfrowy · Dostęp i&nbsp;bezpieczeństwo</span></p>
+            <h2 class="cs-next__title"><a href="case-sportdata.html">Wyjście na&nbsp;mecz było nauczką <em>dla&nbsp;wszystkich</em></a></h2>
+          </div>
+          <a class="link" href="case-sportdata.html" aria-label="Czytaj case study: Wyjście na mecz było nauczką dla wszystkich">Czytaj case study →</a>
+        </div>
+        <a class="link" href="case-studies.html">Zobacz wszystkie case studies</a>
+      </section>
+    </article>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="kontakt">
     <div class="footer__top">
       <a href="index.html" class="footer__logo"><img src="assets/logo.svg" alt="Kręczkowska" width="232" height="34"></a>
       <nav class="footer__links" aria-label="Nawigacja w stopce">
@@ -139,22 +325,22 @@
       </nav>
     </div>
     <div class="footer__contact">
-      <a href="mailto:agata@quale.agency">
+      <a href="mailto:agata.kreczkowska@gmail.com">
         <span class="footer__label">E-mail</span>
-        <span class="footer__value">agata@quale.agency</span>
+        <span class="footer__value">agata.kreczkowska@gmail.com</span>
       </a>
-      <a href="https://quale.agency" target="_blank" rel="noopener">
-        <span class="footer__label">Agencja</span>
-        <span class="footer__value">quale.agency</span>
+      <a href="assets/Agata_Kreczkowska_CV.pdf">
+        <span class="footer__label">CV</span>
+        <span class="footer__value">pobierz PDF ↗</span>
       </a>
-      <a href="#">
+      <a href="https://www.linkedin.com/in/akreczkowska" target="_blank" rel="noopener">
         <span class="footer__label">LinkedIn</span>
         <span class="footer__value">przejdź do profilu ↗</span>
       </a>
     </div>
     <div class="footer__bottom">
       <span>© 2026 Agata Kręczkowska</span>
-      <span>UX Researcher &amp; Product Builder</span>
+      <span>Lead Product Designer</span>
       <span>Polityka prywatności</span>
     </div>
   </footer>

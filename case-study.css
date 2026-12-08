@@ -1,0 +1,134 @@
+/* Style podstron case studies (uzupełnia styles.css).
+   Cała treść podstrony siedzi w <article class="cs">; nadpisania klas ze styles.css
+   są ograniczone do .cs, nowe komponenty mają prefiks cs-. */
+
+/* ---------- Nadpisania klas wspólnych w obrębie case study ---------- */
+.cs .h2 { font-size: 32px; }
+.cs .cs-head__main { align-items: flex-start; }
+.cs .cs-head__main .h1 { font-size: clamp(36px, 5vw, 48px); }
+.cs .cs-head__main .lead { padding-bottom: 0; color: var(--body); font-size: 16px; letter-spacing: 0.01em; }
+.cs .dark { gap: 40px; }
+.cs .finding { gap: 12px 40px; }
+.cs .finding__num { width: auto; font-size: 24px; line-height: 1.2; }
+.cs .finding__title { font-size: 24px; line-height: 1.2; }
+.cs .finding .text { letter-spacing: 0; }
+.cs .pullquote { max-width: none; }
+
+/* .split z mniejszym odstępem u góry (sekcja tuż pod paskiem cs-bar) */
+.cs-split--top-40 { padding-top: 40px; }
+
+/* ---------- Pasek NDA / statusu (pełna szerokość) ---------- */
+.cs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px var(--pad);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* ---------- „W skrócie": ciemna sekcja z kartami ---------- */
+.cs-brief { padding-block: 64px; }
+.cs-brief__cards .card { gap: 40px; padding: 20px; }
+.cs-brief__text { font-size: 20px; font-weight: 500; line-height: 30px; }
+.cs-brief__label { display: block; color: var(--dim); font-size: 11px; font-weight: 400; letter-spacing: 0.08em; line-height: 32px; text-transform: uppercase; }
+
+/* ---------- Wizual w ramce (komórki + opcjonalny podpis) ---------- */
+.cs-visual { padding: 40px var(--pad); }
+.cs-visual__frame { border: 1px solid var(--ink); }
+.cs-visual__cells { display: flex; }
+.cs-visual__cell { flex: 1 1 0; display: flex; flex-direction: column; gap: 40px; min-width: 0; padding: 28px; border-right: 1px solid var(--ink); }
+.cs-visual__cell:last-child { border-right: 0; }
+.cs-visual__cell--wide { flex: 0 0 420px; }
+.cs-visual__cell--dark { background: var(--ink); color: var(--paper); }
+.cs-visual__cell .eyebrow { color: var(--muted); }
+.cs-visual__cell--dark .eyebrow { color: var(--dim); }
+.cs-visual__head { display: flex; flex-direction: column; gap: 8px; }
+.cs-visual__sub { color: var(--body); font-family: var(--inter); font-size: 16px; line-height: 24px; }
+.cs-visual__note { color: var(--body); font-family: var(--inter); font-size: 14px; line-height: 20px; }
+.cs-visual__cell--dark .cs-visual__sub, .cs-visual__cell--dark .cs-visual__note { color: rgba(239, 236, 230, 0.8); }
+.cs-visual__dots { display: block; flex-shrink: 0; max-width: 100%; height: auto; }
+.cs-visual__caption { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 14px 28px; border-top: 1px solid var(--ink); color: var(--body); font-family: var(--inter); font-size: 14px; line-height: 20px; }
+.cs-visual__caption .eyebrow { flex-shrink: 0; font-family: var(--sans); }
+
+/* ---------- Mapa podróży klienta (CJM) ---------- */
+.cs-cjm__tabs { display: flex; padding: 40px var(--pad) 0; }
+.cs-cjm__tab { padding: 10px 18px; border: 1px solid var(--ink); border-left-width: 0; font-size: 12px; letter-spacing: 0.08em; line-height: 16px; text-transform: uppercase; white-space: nowrap; }
+.cs-cjm__tab:first-child { border-left-width: 1px; }
+.cs-cjm__tab:hover, .cs-cjm__tab.is-active { background: var(--ink); color: var(--paper); }
+.cs-cjm__scroll { padding: 0 var(--pad) 56px; overflow-x: auto; }
+.cs-cjm__grid { min-width: 1100px; border: 1px solid var(--ink); }
+.cs-cjm__cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cs-cjm__cols > * { display: flex; flex-direction: column; gap: 12px; padding: 18px 16px 28px; border-right: 1px solid var(--ink); font-family: var(--inter); font-size: 15px; line-height: 22px; }
+.cs-cjm__cols > :last-child { border-right: 0; }
+.cs-cjm__stages { margin: 0; padding: 0; border-top: 1px solid var(--ink); list-style: none; }
+.cs-cjm__stages > li { gap: 10px; padding-top: 20px; color: var(--body); font-size: 14px; line-height: 21px; }
+.cs-cjm__stages .eyebrow { font-family: var(--sans); }
+.cs-cjm__stage { color: var(--ink); font-family: var(--sans); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 26px; }
+.cs-cjm__row { border-top: 1px solid var(--ink); scroll-margin-top: 16px; }
+.cs-cjm__row--tint { background: #E3DFD6; }
+.cs-cjm__row--dark { border-top: 0; background: var(--ink); color: var(--paper); }
+.cs-cjm__row--dark .cs-cjm__cols > * { border-right-color: var(--line-dark); }
+.cs-cjm__label { display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; border-bottom: 1px solid #C9C4BA; }
+.cs-cjm__row--dark .cs-cjm__label { border-bottom-color: var(--line-dark); }
+.cs-cjm__label h3 { font-size: 12px; font-weight: 400; letter-spacing: 0.08em; line-height: 16px; text-transform: uppercase; }
+.cs-cjm__hint { color: var(--muted); font-size: 12px; letter-spacing: 0.02em; line-height: 16px; }
+.cs-cjm__quotes > blockquote { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 25px; }
+.cs-cjm__curve { padding-bottom: 28px; background: var(--ink); color: var(--paper); }
+.cs-cjm__curve .cs-cjm__label { padding-block: 14px; border-bottom: 0; }
+.cs-cjm__curve .cs-cjm__hint { color: var(--dim); }
+.cs-cjm__chart { position: relative; height: 120px; }
+.cs-cjm__chart svg { display: block; width: 100%; height: 100%; }
+/* punkty krzywej: środek każdej z 6 kolumn, wysokość w --y */
+.cs-cjm__chart i { position: absolute; top: var(--y); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--paper); }
+.cs-cjm__chart i.is-low { width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid var(--paper); background: var(--ink); }
+.cs-cjm__chart i:nth-of-type(1) { left: 8.3333%; }
+.cs-cjm__chart i:nth-of-type(2) { left: 25%; }
+.cs-cjm__chart i:nth-of-type(3) { left: 41.6667%; }
+.cs-cjm__chart i:nth-of-type(4) { left: 58.3333%; }
+.cs-cjm__chart i:nth-of-type(5) { left: 75%; }
+.cs-cjm__chart i:nth-of-type(6) { left: 91.6667%; }
+.cs-cjm__emotions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 26px; text-align: center; }
+.cs-cjm__foot { padding: 20px var(--pad); border-top: 1px solid var(--ink); }
+
+/* ---------- Następne case study ---------- */
+.cs-next { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px 64px; padding: 80px var(--pad); }
+.cs-next__main { display: flex; flex-direction: column; align-items: flex-start; gap: 40px; min-width: 0; }
+.cs-next__text { display: flex; flex-direction: column; gap: 12px; }
+.cs-next__meta { display: flex; flex-direction: column; gap: 4px; font-family: var(--inter); font-size: 12px; letter-spacing: 0.08em; line-height: 16px; text-transform: uppercase; }
+.cs-next__title { font-size: 28px; font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+.cs-next__title em { letter-spacing: -0.01em; }
+.cs-next__title a:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
+
+/* ---------- Responsywność (progi jak w styles.css) ---------- */
+@media (max-width: 1100px) {
+  .cs-visual__cells { flex-direction: column; }
+  .cs-visual__cell { flex: none; gap: 24px; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .cs-visual__cell:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 860px) {
+  .cs .h2 { font-size: 28px; }
+  .cs .finding { gap: 8px 16px; }
+  .cs .finding__num { width: auto; }
+  .cs .finding__title { font-size: 22px; }
+  .cs .finding .text { padding-left: 0; }
+  .cs-split--top-40 { padding-top: 40px; }
+  .cs-brief { padding-block: 48px; }
+  .cs-brief__cards .card { gap: 24px; padding: 20px; }
+  .cs-visual { padding-block: 24px; }
+  .cs-visual__cell { padding: 20px; }
+  .cs-visual__caption { flex-direction: column; align-items: flex-start; padding: 14px 20px; }
+  .cs-cjm__tabs { padding-top: 24px; }
+  .cs-cjm__tab { flex: 1 1 0; padding-inline: 4px; text-align: center; }
+  .cs-cjm__scroll { padding-bottom: 40px; }
+  .cs-next { flex-direction: column; align-items: flex-start; padding-block: 56px; }
+}
+
+@media (max-width: 420px) {
+  .cs-cjm__tab { font-size: 11px; letter-spacing: 0.06em; }
+}

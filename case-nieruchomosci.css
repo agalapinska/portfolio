@@ -1,0 +1,57 @@
+/* Style tylko dla case-nieruchomosci.html (uzupełnia case-study.css). */
+
+/* ---------- Okładka: skala badania (wielka liczba + podpis + hasło) ---------- */
+.cs-cover { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 290px; padding: 28px; border: 1px solid var(--ink); }
+.cs-cover__top { display: flex; justify-content: space-between; gap: 16px; }
+.cs-cover__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; }
+.cs-cover__scale { display: flex; align-items: flex-end; gap: 28px; min-width: 0; }
+.cs-cover__num { flex-shrink: 0; font-size: 200px; font-weight: 500; letter-spacing: -0.06em; line-height: 160px; }
+.cs-cover__text { max-width: 440px; }
+.cs-cover__word { font-family: var(--serif); font-size: 56px; font-style: italic; line-height: 1; }
+
+@media (max-width: 1100px) {
+  .cs-cover__bottom { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 860px) {
+  .cs-cover { min-height: 0; padding: 20px; }
+  .cs-cover__scale { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .cs-cover__num { font-size: 144px; line-height: 116px; }
+  .cs-cover__word { font-size: 44px; }
+}
+
+/* ---------- Wizual: pętla iteracji (panel „Pętla" + ciemny panel „Wersje") ---------- */
+.cs-loop { display: flex; }
+.cs-loop__main { flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 28px; }
+.cs-loop__steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cs-loop__step { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 16px; border: 1px solid var(--ink); }
+.cs-loop__key { color: var(--muted); font-size: 14px; line-height: 18px; }
+.cs-loop__name { font-size: 18px; font-weight: 500; line-height: 22px; }
+/* strzałka powrotna: od środka 4. kroku do środka 1. (proporcje stałe, skaluje się z szerokością) */
+.cs-loop__arrow { display: block; width: 100%; height: auto; }
+.cs-loop__versions { flex: 0 0 330px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px; background: var(--ink); color: var(--paper); }
+.cs-loop__versions .eyebrow { color: var(--dim); }
+.cs-loop__list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-weight: 500; }
+.cs-loop__list li:nth-child(1) { color: var(--muted); font-size: 24px; line-height: 30px; }
+.cs-loop__list li:nth-child(2) { color: var(--dim); font-size: 32px; line-height: 38px; }
+.cs-loop__list li:nth-child(3) { font-size: 48px; letter-spacing: -0.03em; line-height: 52px; }
+.cs-loop__note { color: rgba(239, 236, 230, 0.8); font-family: var(--inter); font-size: 18px; line-height: 27px; }
+
+@media (max-width: 1100px) {
+  .cs-loop { flex-direction: column; }
+  .cs-loop__versions { flex: none; }
+}
+
+@media (max-width: 860px) {
+  .cs-loop__main, .cs-loop__versions { padding: 20px; }
+  /* kroki w kolumnie; pętla jako klamra po prawej, od środka ostatniego kroku do środka pierwszego */
+  .cs-loop__steps { position: relative; flex-direction: column; padding-right: 36px; }
+  .cs-loop__step { flex: none; gap: 8px; }
+  .cs-loop__steps::after { content: ""; position: absolute; top: 33px; right: 8px; bottom: 33px; width: 20px; border: 1.5px dashed var(--ink); border-left: 0; border-radius: 0 12px 12px 0; }
+  .cs-loop__steps::before { content: ""; position: absolute; top: 28px; right: 22px; width: 9px; height: 9px; border-left: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); }
+  .cs-loop__arrow { display: none; }
+}
+
+/* „Następne case study" jak w projekcie: meta w jednym wierszu, tytuł 40 px */
+.cs .cs-next__meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-family: var(--sans); }
+.cs .cs-next__title { font-size: clamp(28px, 4vw, 40px); }

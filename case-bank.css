@@ -1,0 +1,34 @@
+/* Style tylko dla case-bank.html (uzupełnia case-study.css). */
+
+/* ---------- Okładka: skala badania (wielka liczba + podpis + hasło) ---------- */
+.cs-cover { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 290px; padding: 28px; border: 1px solid var(--ink); }
+.cs-cover__top { display: flex; justify-content: space-between; gap: 16px; }
+.cs-cover__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; }
+.cs-cover__scale { display: flex; align-items: flex-end; gap: 28px; min-width: 0; }
+.cs-cover__num { flex-shrink: 0; font-size: 200px; font-weight: 500; letter-spacing: -0.06em; line-height: 160px; }
+.cs-cover__text { width: 440px; max-width: 100%; }
+.cs-cover__word { font-family: var(--serif); font-size: 56px; font-style: italic; line-height: 1; }
+
+/* ---------- „W skrócie": etykieta karty jak w projekcie ---------- */
+.cs--bank .cs-brief__label { line-height: 28px; }
+
+/* ---------- Następne case study: meta w jednym wierszu, tytuł 40 px ---------- */
+.cs--bank .cs-next__meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-family: var(--sans); }
+.cs--bank .cs-next__title { font-size: 40px; }
+
+/* ---------- Zdanie podsumowujące wnioski: do prawej, jak w projekcie ---------- */
+.cs--bank .pullquote { text-align: right; }
+
+@media (max-width: 1100px) {
+  .cs-cover__bottom { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 860px) {
+  .cs-cover { min-height: 0; padding: 20px; }
+  .cs-cover__scale { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .cs-cover__num { font-size: 144px; line-height: 116px; }
+  .cs-cover__text { width: auto; }
+  .cs-cover__word { font-size: 44px; }
+  .cs--bank .cs-next__title { font-size: 32px; }
+  .cs--bank .pullquote { text-align: left; }
+}

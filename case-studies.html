@@ -10,8 +10,9 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case-study.css">
 </head>
 <body>
 
@@ -25,135 +26,267 @@
     <a class="logo" href="index.html" aria-label="Kręczkowska — strona główna">Kręczko<em>w</em>ska</a>
     <nav class="nav__links" aria-label="Główna nawigacja">
       <a href="case-studies.html" aria-current="page">Case studies</a>
-      <a href="referencje.html">Referencje</a>
       <a href="o-mnie.html">O mnie</a>
+      <a href="#kontakt">Kontakt</a>
       <a href="eksperymenty.html">Eksperymenty</a>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--outline btn--sm nav__cv" href="#"><span class="u">CV (PDF)</span> ↗</a>
-      <a class="btn btn--solid btn--sm" href="mailto:agata@quale.agency">Porozmawiajmy</a>
+      <a class="btn btn--outline btn--sm nav__cv" href="assets/Agata_Kreczkowska_CV.pdf"><span class="u">CV (PDF)</span> ↗</a>
+      <a class="btn btn--solid btn--sm" href="mailto:agata.kreczkowska@gmail.com">Porozmawiajmy</a>
     </div>
   </header>
 
   <main>
-    <section class="page-head">
+    <section class="page-head page-head--list">
       <div class="page-head__main">
-        <p class="eyebrow eyebrow--row"><span>Case studies</span><span class="muted">3 projekty · 2023 — 2026</span></p>
         <h1 class="h1">Od pytania <em>do decyzji.</em></h1>
-      </div>
-      <p class="lead page-head__lead">Każdy projekt opisuję tak samo: jakie pytanie postawił zespół, jak szukałam odpowiedzi i jaką decyzję udało się dzięki temu podjąć.</p>
-    </section>
-
-    <div class="filterbar">
-      <p class="filterbar__label">Pokaż:</p>
-      <div class="filters" role="group" aria-label="Filtruj case studies">
-        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Wszystkie <small>03</small></button>
-        <button type="button" class="filter" data-filter="badania" aria-pressed="false">Badania <small>02</small></button>
-        <button type="button" class="filter" data-filter="strategia" aria-pressed="false">Strategia <small>02</small></button>
-        <button type="button" class="filter" data-filter="design" aria-pressed="false">Design <small>01</small></button>
+        <p class="page-head__sub">Wybrane projekty</p>
       </div>
       <p class="status">[część projektów pod NDA]</p>
-    </div>
+    </section>
 
     <section class="cases__list cases__list--page" aria-label="Lista case studies">
-        <article class="case" data-cat="badania">
+        <article class="case">
           <figure class="case__media">
-            <img src="assets/case.jpg" alt="" width="853" height="1280" loading="lazy">
+            <img src="assets/dither-ripple.png" alt="" width="858" height="638" loading="lazy">
             <figcaption class="nda">[NDA] Zanimizowane na potrzeby Case Study *</figcaption>
           </figure>
           <div class="case__content">
             <div class="case__top">
-              <p class="eyebrow eyebrow--row"><span>01</span><span class="muted">Badania jakościowe · Testy użyteczności · [Branża]</span></p>
-              <h3 class="h3">Czasami to nie formularz jest <em>problemem</em></h3>
-              <p class="text">Zespół chciał poprawić formularz. Badania pokazały, że ludzie odpadają wcześniej i z innego powodu. [Dwa zdania o tym, co odkryłaś i co z tego wynikło.]</p>
+              <p class="eyebrow muted">Badania jakościowe · Testy użyteczności · B2C · ubezpieczenia</p>
+              <h3 class="case__title">Czasami to nie formularz jest problemem</h3>
+              <p class="text">Zespół chciał poprawić formularz. Badania pokazały, że ludzie odpadają wcześniej i z innego powodu.</p>
             </div>
             <div class="case__bottom">
               <dl class="case__facts">
-                <div><dt class="label">Pytanie</dt><dd>Dlaczego ludzie nie kończą procesu?</dd></div>
-                <div><dt class="label">Metoda</dt><dd>[X] wywiadów, [X] testów, analiza lejka</dd></div>
-                <div><dt class="label">Efekt</dt><dd>[+X% ukończeń / decyzja biznesowa]</dd></div>
+                <div><dt class="label">Pytanie</dt><dd>Dlaczego ludzie wybierają błędny formularz?</dd></div>
+                <div><dt class="label">Metoda</dt><dd>20 wywiadów, 20 testów, analiza lejka.</dd></div>
+                <div><dt class="label">Efekt</dt><dd>CJM, Checklista i warsztaty dla klienta.</dd></div>
               </dl>
               <a class="link" href="case-formularz.html">Czytaj case study →</a>
             </div>
           </div>
         </article>
 
-        <article class="case" data-cat="badania strategia">
-          <figure class="case__media">
-            <img src="assets/case-2.jpg" alt="" width="900" height="1350" loading="lazy">
+        <article class="case">
+          <figure class="case__media case__media--photo">
+            <img src="assets/case-bank.jpg" alt="" width="860" height="600" loading="lazy">
             <figcaption class="nda">[NDA] Zanimizowane na potrzeby Case Study *</figcaption>
           </figure>
           <div class="case__content">
             <div class="case__top">
-              <p class="eyebrow eyebrow--row"><span>02</span><span class="muted">Discovery · Strategia produktu · [Branża]</span></p>
-              <h3 class="h3">Od warsztatów do innowacji</h3>
-              <p class="text">[Jak badania eksploracyjne zmieniły priorytety i co zespół zbudował zamiast pierwotnego planu.]</p>
+              <p class="eyebrow muted">Badania jakościowe · Testy użyteczności · B2C · BANKOWOŚĆ</p>
+              <h3 class="case__title">Najpierw usługa, a potem produkt</h3>
+              <p class="text">Zespół chciał poprawić formularz. Badania pokazały, że ludzie odpadają wcześniej i z innego powodu. [Dwa zdania o tym, co odkryłaś i co z tego wynikło.]</p>
             </div>
             <div class="case__bottom">
               <dl class="case__facts">
-                <div><dt class="label">Pytanie</dt><dd>[Pytanie badawcze]</dd></div>
-                <div><dt class="label">Metoda</dt><dd>[Metody i skala badania]</dd></div>
-                <div><dt class="label">Efekt</dt><dd>[Wynik biznesowy]</dd></div>
+                <div><dt class="label">Pytanie</dt><dd>Jaka wizytówka jest dla użytkownika zrozumiała?</dd></div>
+                <div><dt class="label">Metoda</dt><dd>20 wywiadów, 20 testów, analiza lejka.</dd></div>
+                <div><dt class="label">Efekt</dt><dd>CJM, Checklista i warsztaty dla klienta.</dd></div>
               </dl>
-              <span class="link is-soon">Case study wkrótce</span>
+              <a class="link" href="case-bank.html">Czytaj case study →</a>
             </div>
           </div>
         </article>
 
-        <article class="case" data-cat="strategia design">
-          <figure class="case__media case__media--tall">
-            <img src="assets/case.jpg" alt="" width="853" height="1280" loading="lazy">
+        <article class="case">
+          <figure class="case__media">
+            <img src="assets/dither-sphere.png" alt="" width="858" height="638" loading="lazy">
+            <figcaption class="nda">[NDA] Zanimizowane na potrzeby Case Study *</figcaption>
           </figure>
           <div class="case__content">
             <div class="case__top">
-              <p class="eyebrow eyebrow--row"><span>03</span><span class="muted">Discovery · Strategia produktu · [Branża]</span></p>
-              <h3 class="h3">Wyjście na mecz było nauczką dla wszystkich</h3>
+              <p class="eyebrow muted">Discovery · Strategia produktu · B2b · prawo i administracja</p>
+              <h3 class="case__title">Od warsztatów do zmiany sposobu myślenia</h3>
               <p class="text">[Jak badania eksploracyjne zmieniły priorytety i co zespół zbudował zamiast pierwotnego planu.]</p>
             </div>
             <div class="case__bottom">
               <dl class="case__facts">
-                <div><dt class="label">Pytanie</dt><dd>[Pytanie badawcze]</dd></div>
-                <div><dt class="label">Metoda</dt><dd>[Metody i skala badania]</dd></div>
-                <div><dt class="label">Efekt</dt><dd>[Wynik biznesowy]</dd></div>
+                <div><dt class="label">Pytanie</dt><dd>Co jest kluczową informacją dla uytkownika?</dd></div>
+                <div><dt class="label">Metoda</dt><dd>Focus, Warsztaty</dd></div>
+                <div><dt class="label">Efekt</dt><dd>Skrócenie ścieżki z 4 do 1 kroku.</dd></div>
               </dl>
-              <span class="link is-soon">Case study wkrótce</span>
+              <a class="link" href="case-dane-produktowe.html">Czytaj case study →</a>
             </div>
           </div>
         </article>
+
+        <article class="case">
+          <figure class="case__media">
+            <img src="assets/dither-warp.png" alt="" width="858" height="638" loading="lazy">
+          </figure>
+          <div class="case__content">
+            <div class="case__top">
+              <p class="eyebrow muted">badania w terenie · Discovery · Strategia produktu · b2c · dostęp i bezpieczeństwo</p>
+              <h3 class="case__title">Wyjście na mecz było nauczką dla wszystkich</h3>
+              <p class="text">Firma chciała przeprojektować swoje urządzenie żeby zoptymalizować koszta produkcji i poprawić widoczność komunikatów podczas kontroli wejścia/wyjścia do/z obiektu. Namówiłam CEO na wstrzymanie się i przeprowadzenie szybkich badań przed etapem projektowym.</p>
+            </div>
+            <div class="case__bottom">
+              <dl class="case__facts">
+                <div><dt class="label">Pytanie</dt><dd>Dlaczego użytkownik nie wie co musi zrobić żeby przejść przez bramki?</dd></div>
+                <div><dt class="label">Metoda</dt><dd>Obserwacja, Badania w terenie, Rozmowy z obsługą stadionu</dd></div>
+                <div><dt class="label">Efekt</dt><dd>Wykluczenie ścieżki, kilkaset tysięcy złotych oszczędności</dd></div>
+              </dl>
+              <a class="link" href="case-sportdata.html">Czytaj case study →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="case__media">
+            <img src="assets/dither-hero.png" alt="" width="912" height="554" loading="lazy">
+          </figure>
+          <div class="case__content">
+            <div class="case__top">
+              <p class="eyebrow muted">Zarządzanie produktem · Strategia · Ochrona zdrowia</p>
+              <h3 class="case__title">Exura: produkt wokół jednego problemu</h3>
+              <p class="text">Startup miał działające demo i&nbsp;listę funkcji do&nbsp;zbudowania. Ustawiłam produkt wokół jednego problemu: pacjent wypada z&nbsp;leczenia.</p>
+            </div>
+            <div class="case__bottom">
+              <dl class="case__facts">
+                <div><dt class="label">Zgłoszony problem</dt><dd>Lista funkcji do&nbsp;zbudowania.</dd></div>
+                <div><dt class="label">Rozwiązanie</dt><dd>Jedna miara i&nbsp;inicjatywy z&nbsp;celem.</dd></div>
+                <div><dt class="label">Efekt na&nbsp;dziś</dt><dd>Zespół pracuje na&nbsp;inicjatywach z&nbsp;mierzalnym celem.</dd></div>
+              </dl>
+              <a class="link" href="case-exura.html">Czytaj case study →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="case__media">
+            <img src="assets/dither-ripple.png" alt="" width="858" height="638" loading="lazy">
+            <figcaption class="nda">[NDA] Zanonimizowane na potrzeby case study *</figcaption>
+          </figure>
+          <div class="case__content">
+            <div class="case__top">
+              <p class="eyebrow muted">Badania · Cennik · Nieruchomości · NDA</p>
+              <h3 class="case__title">Dwa modele w&nbsp;miejscu jednej ścieżki</h3>
+              <p class="text">Portal nieruchomości przyszedł z&nbsp;gotowym pytaniem. W&nbsp;16&nbsp;moderowanych sesjach prototyp zmieniał się między rozmowami, więc jedno badanie zastąpiło kilka rund testów.</p>
+            </div>
+            <div class="case__bottom">
+              <dl class="case__facts">
+                <div><dt class="label">Zgłoszony problem</dt><dd>Klient miał gotowe pytanie.</dd></div>
+                <div><dt class="label">Rozwiązanie</dt><dd>Dwa modele sprzedaży i&nbsp;zasady cennika.</dd></div>
+                <div><dt class="label">Efekt</dt><dd>Rekomendacje dla&nbsp;każdej grupy użytkowników.</dd></div>
+              </dl>
+              <a class="link" href="case-nieruchomosci.html">Czytaj case study →</a>
+            </div>
+          </div>
+        </article>
+
+      <article class="case case--compact">
+        <figure class="case__media case__media--fill">
+          <img src="assets/case-longevity.png" alt="" width="858" height="684" loading="lazy">
+        </figure>
+        <div class="case__content">
+          <div class="case__top">
+            <p class="eyebrow eyebrow--row"><span>04</span><span class="muted">warsztaty i sprint · design · B2C</span></p>
+            <h2 class="case__title">Longevity zaprojektowane w 1,5 tygodnia</h2>
+            <p class="text">Klient wymagając konkretnych kompetencji zwrócił się do nas znając fakt, że mam background projektantki. Potrzebne było szybkie zaprojektowanie prototypu na podstawie wcześniej przeprowadzonej serii warsztatów, które miały za zadanie zebranie i usystematyzowanie wiedzy na temat potrzeb użytkownika.</p>
+          </div>
+          <div class="case__bottom">
+            <dl class="case__facts case__facts--sm">
+              <div><dt class="label">Pytanie</dt><dd>Jak utrzymać pacjenta w procesie leczenia?</dd></div>
+              <div><dt class="label">wyzwanie</dt><dd>Ograniczony czas na zaprojektowanie flow i makiet dla aplikacji mobilnej</dd></div>
+              <div><dt class="label">Efekt</dt><dd>Warsztaty, kluczowe widoki aplikacji</dd></div>
+            </dl>
+            <!-- TODO: w projekcie nie ma podstrony tego case study; po jej dodaniu zamień na <a class="link" href="…"> -->
+            <span class="link">Czytaj case study →</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="projs">
+      <article class="proj">
+        <p class="nda">[NDA] Case Study niedostępne *</p>
+        <dl class="case__facts case__facts--sm">
+          <div><dt class="label">KLient</dt><dd>mBank</dd></div>
+          <div><dt class="label">zakres</dt><dd>IDI i testy użyteczności</dd></div>
+          <div><dt class="label">zakres</dt><dd>IDI i testy użyteczności</dd></div>
+          <div><dt class="label">Efekt</dt><dd>Podsumowanie, że żadne z testowanych flow nie spełnia warunków w czystej postaci. Wskazanie, że potrzebna jest ich synteza i wypunktowanie co musi zawierać zrozumiała wersja.</dd></div>
+        </dl>
+      </article>
+      <article class="proj">
+        <p class="nda">[NDA] Case Study niedostępne *</p>
+        <dl class="case__facts case__facts--sm">
+          <div><dt class="label">KLient</dt><dd>PayU</dd></div>
+          <div><dt class="label">zakres</dt><dd>Badania eksploracyjne, IDI i testy użyteczności</dd></div>
+          <div><dt class="label">zakres</dt><dd>Badania eksploracyjne, IDI i testy użyteczności</dd></div>
+          <div><dt class="label">Efekt</dt><dd>Jasne rekomendacje dot. tego jak można podejść do odkrytych potrzeb użytkowników</dd></div>
+        </dl>
+      </article>
+      <article class="proj">
+        <div class="proj__head">
+          <p class="proj__client"><span class="label">KLient</span><span>Stalpunkt</span></p>
+          <a class="proj__link" href="#">zobacz video ↗</a> <!-- TODO: docelowy adres linku (brak w projekcie) -->
+        </div>
+        <dl class="case__facts case__facts--sm">
+          <div><dt class="label">Pytanie</dt><dd>Jak poinformować użytkownika o różnych możliwościach, a tym samym kosztach (czasami bardzo wysokich) zamówienia, wiadomych dopiero po określeniu lokalizacji użytkownika?</dd></div>
+          <div><dt class="label">zakres</dt><dd>Projekt makiety strony internetowej. Po drodze jednak zaszła potrzeba wyjaśnienia i zaplanowania procesu, więc dodatkowo wykonałam warsztaty analizy biznesowej.</dd></div>
+          <div><dt class="label">zakres</dt><dd>Projekt makiety strony internetowej. Po drodze jednak zaszła potrzeba wyjaśnienia i zaplanowania procesu, więc dodatkowo wykonałam warsztaty analizy biznesowej.</dd></div>
+          <div><dt class="label">Efekt</dt><dd>Spójny proces zamawiania produktów i opracowane flow do zbudowania w systemie firmy.</dd></div>
+        </dl>
+      </article>
+      <article class="proj">
+        <div class="proj__head">
+          <p class="proj__client"><span class="label">KLient</span><span>GS1 x Story of your product</span></p>
+          <a class="proj__link" href="#">zobacz stronę ↗</a> <!-- TODO: docelowy adres linku (brak w projekcie) -->
+        </div>
+        <dl class="case__facts case__facts--sm">
+          <div><dt class="label">Pytanie</dt><dd>Co musi być pokazane żeby pokazać całą podróż produktu od powstania po obecność na półce?</dd></div>
+          <div><dt class="label">zakres</dt><dd>Analiza targów innowacji, potrzeb, ograniczeń i zaproponowanie nowego mechanizmu dla tego produktu.</dd></div>
+          <div><dt class="label">zakres</dt><dd>Analiza targów innowacji, potrzeb, ograniczeń i zaproponowanie nowego mechanizmu dla tego produktu.</dd></div>
+          <div><dt class="label">Efekt</dt><dd>LINK</dd></div>
+        </dl>
+      </article>
+      <article class="proj">
+        <div class="proj__head">
+          <p class="proj__client"><span class="label">KLient</span><span>LPP</span><span>SINSAY</span></p>
+          <a class="proj__link" href="#">zobacz video ↗</a> <!-- TODO: docelowy adres linku (brak w projekcie) -->
+        </div>
+        <dl class="case__facts case__facts--sm case__facts--cols-3">
+          <div><dt class="label">zakres</dt><dd>Produkty dla działu HOME i Akcesorii</dd></div>
+          <div><dt class="label">Efekt</dt><dd>Bestsellery</dd></div>
+        </dl>
+      </article>
+      <article class="proj">
+        <div class="proj__head">
+          
+          <a class="proj__link" href="https://quale.agency" target="_blank" rel="noopener">przejdź na stronę agencji ↗</a>
+        </div>
+        <div class="case__facts case__facts--sm case__facts--cols-3">
+          <div><p>I inne projekty prowadzone w Agencji Quale</p></div>
+          <div>
+            <svg class="proj__logo" viewBox="12.788 4 102.432 32" width="102" height="32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quale">
+              <path transform="translate(0 1.86)" d="M36.565 25.742C36.565 25.742 34.125 28.229 34.125 28.229 34.125 28.229 34.809 28.926 34.809 28.926 34.809 28.926 40.423 34.644 40.423 34.644 40.423 34.644 42.863 32.16 42.863 32.16 42.863 32.16 36.565 25.742 36.565 25.742ZM39.947 13.903C39.319 11.473 38.082 9.316 36.233 7.432 34.385 5.549 32.269 4.285 29.885 3.645 27.498 3.005 25.111 3.019 22.718 3.687 20.324 4.358 18.183 5.65 16.298 7.574 14.433 9.475 13.171 11.646 12.514 14.087 11.859 16.526 11.849 18.956 12.487 21.376 13.125 23.796 14.367 25.948 16.216 27.831 18.064 29.716 20.175 30.984 22.549 31.634 24.926 32.281 27.31 32.274 29.704 31.604 31.565 31.085 33.268 30.192 34.809 28.926 35.252 28.564 35.681 28.169 36.095 27.747 36.511 27.323 36.896 26.888 37.249 26.44 38.51 24.853 39.395 23.108 39.906 21.207 40.564 18.768 40.576 16.332 39.947 13.903ZM28.928 28.241C28.397 28.387 27.866 28.492 27.335 28.552 26.066 28.695 24.8 28.589 23.536 28.229 21.741 27.72 20.134 26.74 18.712 25.29 17.29 23.841 16.354 22.22 15.855 20.373 15.463 18.921 15.375 17.474 15.595 16.03 15.653 15.635 15.736 15.241 15.841 14.848 16.332 13.012 17.278 11.378 18.683 9.947 20.087 8.515 21.69 7.549 23.493 7.05 25.294 6.551 27.097 6.551 28.898 7.05 30.701 7.549 32.315 8.525 33.737 9.974 35.143 11.406 36.095 13.046 36.594 14.89 37.09 16.738 37.095 18.579 36.606 20.415 36.116 22.252 35.16 23.895 33.737 25.345 32.332 26.777 30.73 27.742 28.928 28.241Z" fill="#000"/>
+              <path transform="translate(101.87 9.59)" d="M-1.889 21.765C-3.511 20.832-4.785 19.553-5.712 17.928-6.64 16.302-7.106 14.49-7.106 12.492-7.106 10.494-6.643 8.682-5.712 7.057-4.785 5.433-3.511 4.153-1.889 3.22-0.27 2.287 1.535 1.822 3.522 1.822 5.51 1.822 7.311 2.289 8.933 3.22 10.553 4.153 11.828 5.431 12.757 7.057 13.685 8.682 14.15 10.494 14.15 12.492 14.15 13.026 14.111 13.493 14.033 13.889 14.033 13.889-4.317 13.889-4.317 13.889-4.317 13.889-4.317 10.894-4.317 10.894-4.317 10.894 11.483 10.894 11.483 10.894 11.483 10.894 10.815 12.492 10.815 12.492 10.815 12.492 10.815 12.172 10.815 12.172 10.762 10.787 10.417 9.541 9.776 8.436 9.136 7.332 8.266 6.459 7.167 5.821 6.069 5.182 4.854 4.862 3.522 4.862 2.19 4.862 0.887 5.195-0.224 5.86-1.334 6.528-2.203 7.439-2.831 8.598-3.46 9.757-3.772 11.055-3.772 12.494-3.772 13.934-3.453 15.232-2.813 16.391-2.172 17.55-1.298 18.463-0.185 19.129 0.926 19.794 2.16 20.129 3.519 20.129 5.034 20.129 6.388 19.769 7.577 19.049 8.765 18.329 9.634 17.372 10.185 16.173 10.185 16.173 13.714 16.173 13.714 16.173 12.981 18.278 11.7 19.968 9.871 21.248 8.042 22.526 5.923 23.166 3.519 23.166 1.532 23.166-0.27 22.7-1.891 21.77-1.891 21.77-1.889 21.765-1.889 21.765Z" fill="#000"/>
+              <path transform="translate(37.78 10.17)" d="M19.705 1.72C19.705 1.72 19.705 13.509 19.705 13.509 19.705 14.681 19.457 15.705 18.962 16.587 18.466 17.465 17.771 18.151 16.883 18.644 15.994 19.136 14.961 19.382 13.785 19.382 12.085 19.382 10.721 18.858 9.689 17.806 8.656 16.753 8.14 15.346 8.14 13.588 8.14 13.588 8.14 1.72 8.14 1.72 8.14 1.72 4.925 1.72 4.925 1.72 4.925 1.72 4.925 14.507 4.925 14.507 4.925 16.106 5.252 17.518 5.904 18.744 6.557 19.97 7.48 20.915 8.669 21.58 9.859 22.246 11.223 22.579 12.767 22.579 14.311 22.579 15.726 22.234 16.941 21.541 17.709 21.104 18.38 20.546 18.96 19.863 19.398 19.349 19.737 18.756 19.988 18.124 19.988 18.124 20.808 18.124 20.808 18.124 20.808 18.124 19.705 22.027 19.705 22.027 19.705 22.027 19.705 22.097 19.705 22.097 19.705 22.097 22.961 22.097 22.961 22.097 22.961 22.097 22.961 1.72 22.961 1.72 22.961 1.72 19.705 1.72 19.705 1.72Z" fill="#000"/>
+              <path transform="translate(62.82 9.59)" d="M18.142 2.301C18.142 2.301 18.142 6.341 18.142 6.341 17.373 5.053 16.372 4.01 15.143 3.222 13.693 2.289 12.066 1.822 10.262 1.822 8.457 1.822 6.675 2.289 5.146 3.222 3.616 4.152 2.413 5.433 1.539 7.056 0.663 8.681 0.224 10.493 0.224 12.491 0.224 14.489 0.663 16.301 1.539 17.925 2.413 19.55 3.616 20.829 5.146 21.762 6.675 22.692 8.379 23.159 10.262 23.159 12.144 23.159 13.693 22.692 15.143 21.762 16.375 20.97 17.376 19.995 18.142 18.704 18.142 18.704 18.964 18.704 18.964 18.704 18.964 18.704 17.844 22.675 17.844 22.675 17.844 22.675 17.844 22.68 17.844 22.68 17.844 22.68 21.399 22.68 21.399 22.68 21.399 22.68 21.399 2.301 21.399 2.301 21.399 2.301 18.145 2.301 18.145 2.301 18.145 2.301 18.142 2.301 18.142 2.301ZM17.203 16.306C16.575 17.44 15.705 18.331 14.594 18.984 13.484 19.637 12.235 19.962 10.849 19.962 9.463 19.962 8.255 19.637 7.145 18.984 6.034 18.331 5.158 17.433 4.517 16.286 3.877 15.142 3.558 13.876 3.558 12.491 3.558 11.107 3.877 9.806 4.517 8.674 5.158 7.542 6.034 6.651 7.145 5.999 8.255 5.346 9.49 5.018 10.849 5.018 12.208 5.018 13.477 5.346 14.575 5.999 15.673 6.651 16.541 7.55 17.183 8.694 17.824 9.841 18.142 11.107 18.142 12.491 18.142 13.876 17.829 15.174 17.203 16.306Z" fill="#000"/>
+              <path transform="translate(93.28 0)" d="M-2.279 29.235C-2.279 29.235-2.279 3.5-2.279 3.5-2.279 3.5-5.493 3.5-5.493 3.5-5.493 3.5-5.493 32.271-5.493 32.271-5.493 32.271 0.531 32.271 0.531 32.271 0.531 32.271 1.398 29.235 1.398 29.235 1.398 29.235-2.279 29.235-2.279 29.235Z" fill="#000"/>
+              <path transform="translate(5.84 20.58)" d="M21.35-0.102C21.35-0.102 21.35 8.592 21.35 8.592 20.244 8.714 19.126 8.62 18.023 8.305 16.442 7.857 15.001 6.976 13.735 5.683 12.486 4.412 11.63 2.943 11.19 1.315 11.063 0.843 10.971 0.37 10.92-0.102 10.92-0.102 21.35-0.102 21.35-0.102Z" fill="#B49EFF"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+      </div>
     </section>
 
 
     <section class="dark cta">
       <div class="cta__text">
-        <h2 class="h2">Masz pytanie, na które zespół <em>nie zna</em> odpowiedzi?</h2>
+        <h2 class="cta__title">Masz pytanie, na które zespół <em>nie zna</em> odpowiedzi?</h2>
         <p>Opowiedz mi o nim. Odpiszę, jak bym do niego podeszła i ile to zajmie.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn--light" href="mailto:agata@quale.agency">Porozmawiajmy</a>
-        <a class="btn btn--ghost" href="mailto:agata@quale.agency">agata@quale.agency ↗</a>
+        <a class="btn btn--light" href="mailto:agata.kreczkowska@gmail.com">Porozmawiajmy</a>
+        <a class="btn btn--ghost" href="mailto:agata.kreczkowska@gmail.com">agata.kreczkowska@gmail.com ↗</a>
       </div>
     </section>
-
-    <script>
-      const filters = document.querySelectorAll('.filter');
-      const cases = document.querySelectorAll('.case');
-      filters.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const f = btn.dataset.filter;
-          filters.forEach((b) => {
-            const on = b === btn;
-            b.classList.toggle('is-active', on);
-            b.setAttribute('aria-pressed', on);
-          });
-          cases.forEach((c) => {
-            c.hidden = !(f === 'all' || c.dataset.cat.split(' ').includes(f));
-          });
-        });
-      });
-    </script>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="kontakt">
     <div class="footer__top">
       <a href="index.html" class="footer__logo"><img src="assets/logo.svg" alt="Kręczkowska" width="232" height="34"></a>
       <nav class="footer__links" aria-label="Nawigacja w stopce">
@@ -164,22 +297,22 @@
       </nav>
     </div>
     <div class="footer__contact">
-      <a href="mailto:agata@quale.agency">
+      <a href="mailto:agata.kreczkowska@gmail.com">
         <span class="footer__label">E-mail</span>
-        <span class="footer__value">agata@quale.agency</span>
+        <span class="footer__value">agata.kreczkowska@gmail.com</span>
       </a>
-      <a href="https://quale.agency" target="_blank" rel="noopener">
-        <span class="footer__label">Agencja</span>
-        <span class="footer__value">quale.agency</span>
+      <a href="assets/Agata_Kreczkowska_CV.pdf">
+        <span class="footer__label">CV</span>
+        <span class="footer__value">pobierz PDF ↗</span>
       </a>
-      <a href="#">
+      <a href="https://www.linkedin.com/in/akreczkowska" target="_blank" rel="noopener">
         <span class="footer__label">LinkedIn</span>
         <span class="footer__value">przejdź do profilu ↗</span>
       </a>
     </div>
     <div class="footer__bottom">
       <span>© 2026 Agata Kręczkowska</span>
-      <span>UX Researcher &amp; Product Builder</span>
+      <span>Lead Product Designer</span>
       <span>Polityka prywatności</span>
     </div>
   </footer>

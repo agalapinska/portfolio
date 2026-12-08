@@ -1,0 +1,74 @@
+/* Style tylko dla case-dane-produktowe.html (uzupełnia case-study.css). */
+
+/* ---------- Sloty na materiał (notatki projektowe: przerywana ramka) ---------- */
+.cs-slots { display: flex; gap: 20px; padding: 0 var(--pad) 80px; }
+.cs-slots--hero { padding-block: 40px; }
+.cs-slots--tight { padding-bottom: 64px; }
+.cs-slot { flex: 1 1 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; min-height: 260px; padding: 20px; border: 1px dashed var(--ink); background: #E3DFD6; }
+.cs-slot--hero { min-height: 290px; padding: 28px; }
+.cs-slot__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.cs-slot__body { display: flex; flex-direction: column; gap: 8px; max-width: 480px; }
+.cs-slot--hero .cs-slot__body { max-width: 760px; }
+.cs-slot__desc { color: var(--body); font-family: var(--inter); font-size: 14px; line-height: 20px; }
+.cs-slot--hero .cs-slot__desc { font-size: 16px; line-height: 24px; }
+
+/* ---------- Tabela: ustalenie → decyzja → widok ---------- */
+.cs-map-wrap { padding: 0 var(--pad) 80px; }
+.cs-map { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cs-map th { padding: 0 16px 12px 0; border-bottom: 1px solid var(--ink); color: var(--muted); font-weight: 400; text-align: left; }
+.cs-map td { padding: 20px 16px 20px 0; border-bottom: 1px solid var(--ink); color: var(--body); font-family: var(--inter); font-size: 18px; line-height: 27px; vertical-align: top; }
+.cs-map td.cs-map__decision { color: var(--ink); font-family: var(--sans); font-size: 20px; font-weight: 500; }
+
+/* ---------- Wizual „4 kroki i 1 krok" (w ramce .cs-visual__frame) ---------- */
+.cs3-flow { display: flex; }
+.cs3-flow__tracks { flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; }
+.cs3-flow__track { display: flex; flex-direction: column; gap: 16px; padding: 28px; }
+.cs3-flow__track--dark { flex: 1 1 0; background: var(--ink); color: var(--paper); }
+.cs3-flow__track--dark .eyebrow { color: var(--dim); }
+.cs3-flow__steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cs3-flow__steps--one { flex: 0 0 192px; }
+.cs3-step { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 16px; border: 1px solid var(--ink); color: var(--ink); font-size: 18px; font-weight: 500; line-height: 22px; }
+.cs3-step--light { border: 0; background: var(--paper); }
+.cs3-step__num { color: var(--muted); font-size: 14px; font-weight: 400; line-height: 18px; }
+.cs3-flow__after { display: flex; align-items: center; gap: 24px; }
+.cs3-flow__note { font-size: 20px; font-weight: 500; line-height: 26px; }
+.cs3-flow__effect { flex: 0 0 330px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px; border-left: 1px solid var(--ink); }
+.cs3-flow__result { display: flex; flex-direction: column; gap: 12px; }
+.cs3-flow__value { font-size: 104px; font-weight: 500; letter-spacing: -0.05em; line-height: 100px; white-space: nowrap; }
+.cs3-flow__label { color: var(--body); font-family: var(--inter); font-size: 18px; line-height: 27px; }
+
+/* ---------- Następne case study: wariant z tej strony ---------- */
+.cs .cs-next__meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-family: var(--sans); }
+.cs .cs-next__title { font-size: 40px; }
+
+@media (max-width: 1100px) {
+  .cs3-flow { flex-direction: column; }
+  .cs3-flow__effect { flex: none; border-top: 1px solid var(--ink); border-left: 0; }
+  .cs3-flow__value { font-size: 80px; line-height: 80px; }
+}
+
+@media (max-width: 860px) {
+  .cs-slots { flex-direction: column; padding-bottom: 56px; }
+  .cs-slots--hero { padding-block: 24px; }
+  .cs-slots--tight { padding-bottom: 40px; }
+  .cs-slot { flex: none; min-height: 220px; }
+  .cs-slot--hero { padding: 20px; }
+  .cs-map-wrap { padding-bottom: 56px; }
+  .cs-map, .cs-map tbody, .cs-map tr, .cs-map td { display: block; }
+  .cs-map thead { display: none; }
+  .cs-map tr { padding-block: 16px; border-bottom: 1px solid var(--ink); }
+  .cs-map tbody tr:first-child { border-top: 1px solid var(--ink); }
+  .cs-map td { padding: 4px 0; border-bottom: 0; }
+  .cs3-flow__track, .cs3-flow__effect { padding: 20px; }
+  .cs3-flow__steps:not(.cs3-flow__steps--one) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs3-flow__after { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .cs3-flow__steps--one { flex: none; width: 192px; max-width: 100%; }
+  .cs3-flow__value { font-size: 64px; line-height: 64px; }
+  .cs .cs-next__title { font-size: 28px; }
+  .cs-map td::before { content: attr(data-label); display: block; color: var(--muted); font-family: var(--sans); font-size: 12px; letter-spacing: 0.08em; line-height: 16px; text-transform: uppercase; }
+}
+
+@media (max-width: 420px) {
+  .cs3-flow__steps:not(.cs3-flow__steps--one) { grid-template-columns: minmax(0, 1fr); }
+  .cs3-step { gap: 12px; }
+}

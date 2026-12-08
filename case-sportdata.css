@@ -1,0 +1,47 @@
+/* Style tylko dla case-sportdata.html (uzupełnia case-study.css). */
+
+/* Dopisek pod wartością w metryczce */
+.cs-meta__note { color: var(--body); font-family: var(--inter); font-size: 12px; letter-spacing: 0.01em; line-height: 1.5; }
+
+/* Slot na materiał (notatka projektowa: przerywana ramka) */
+.cs-slot { padding: 40px var(--pad); }
+.cs-slot__frame { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 290px; padding: 28px; border: 1px dashed var(--ink); background: #E3DFD6; }
+.cs-slot__top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; }
+.cs-slot__body { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+.cs-slot__desc { color: var(--body); font-family: var(--inter); font-size: 16px; line-height: 24px; }
+
+/* Zdjęcie w pełnej szerokości treści */
+.cs-shot { padding: 40px var(--pad); }
+.cs-shot img { display: block; width: 100%; height: auto; aspect-ratio: 1190 / 440; object-fit: cover; border-radius: 8px 8px 0 0; }
+
+/* Pasek „Skala firmy": pierwsza komórka z etykietą i dopiskiem, bez dolnej linii
+   (linię daje następna sekcja .split--line) */
+.cs-scale { border-bottom: 0; }
+.cs-scale__intro { justify-content: space-between; }
+.cs-scale__note { color: var(--muted); font-family: var(--inter); font-size: 14px; line-height: 20px; }
+
+/* Wizual „sylwetka przy sprawdzarce": dwa panele Przed / Po */
+.cs-sight .cs-visual__cell { gap: 12px; }
+.cs-sight__svg { display: block; width: 100%; max-width: 538px; height: auto; }
+.cs-sight__text { font-size: 20px; font-weight: 500; line-height: 26px; }
+
+/* Rząd czterech slotów w sekcji „Efekt" */
+.cs-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 0 var(--pad) 64px; }
+.cs-slots .cs-slot__frame { min-height: 260px; padding: 20px; }
+.cs-slots .cs-slot__desc { font-size: 14px; line-height: 20px; }
+
+/* „Następne case study": metryczka w jednym wierszu, tytuł 40 px (jak na artboardzie) */
+.cs-next--sd .cs-next__meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-family: var(--sans); }
+.cs-next--sd .cs-next__title { font-size: clamp(28px, 4vw, 40px); }
+
+@media (max-width: 1100px) {
+  .cs-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .cs-slot, .cs-shot { padding-block: 24px; }
+  .cs-slot__frame { min-height: 240px; padding: 20px; }
+  .cs-shot img { aspect-ratio: 16 / 9; }
+  .cs-slots { grid-template-columns: minmax(0, 1fr); padding-bottom: 40px; }
+  .cs-slots .cs-slot__frame { min-height: 200px; }
+}

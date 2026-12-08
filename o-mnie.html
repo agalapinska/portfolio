@@ -10,8 +10,9 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case-study.css">
 </head>
 <body>
 
@@ -25,13 +26,13 @@
     <a class="logo" href="index.html" aria-label="Kręczkowska — strona główna">Kręczko<em>w</em>ska</a>
     <nav class="nav__links" aria-label="Główna nawigacja">
       <a href="case-studies.html">Case studies</a>
-      <a href="referencje.html">Referencje</a>
       <a href="o-mnie.html" aria-current="page">O mnie</a>
+      <a href="#kontakt">Kontakt</a>
       <a href="eksperymenty.html">Eksperymenty</a>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--outline btn--sm nav__cv" href="#"><span class="u">CV (PDF)</span> ↗</a>
-      <a class="btn btn--solid btn--sm" href="mailto:agata@quale.agency">Porozmawiajmy</a>
+      <a class="btn btn--outline btn--sm nav__cv" href="assets/Agata_Kreczkowska_CV.pdf"><span class="u">CV (PDF)</span> ↗</a>
+      <a class="btn btn--solid btn--sm" href="mailto:agata.kreczkowska@gmail.com">Porozmawiajmy</a>
     </div>
   </header>
 
@@ -46,8 +47,8 @@
         <div class="about__foot">
           <p class="status">[<span class="status__dot" aria-hidden="true"></span>otwarta na role researcherskie · [gdynia] / zdalnie ]</p>
           <div class="btn-row">
-            <a class="btn btn--solid" href="#">Pobierz CV (PDF)</a>
-            <a class="btn btn--outline" href="#">LinkedIn ↗</a>
+            <a class="btn btn--solid" href="assets/Agata_Kreczkowska_CV.pdf">Pobierz CV (PDF)</a>
+            <a class="btn btn--outline" href="https://www.linkedin.com/in/akreczkowska" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
         </div>
       </div>
@@ -100,6 +101,19 @@
         <div class="card"><p class="eyebrow">04</p><div class="card__bottom"><h3 class="step-word">Buduję</h3><p class="text">Działające prototypy i MVP, które można od razu sprawdzić z ludźmi.</p></div></div>
       </div>
       <p class="aside-note">I chodzę z psem :)</p>
+    </section>
+
+    <section class="story">
+      <div class="story__inner">
+        <div class="story__photo">
+          <img src="assets/about-relacje.jpg" alt="Dwie osoby w fioletowych bluzach obejmują się i śmieją" width="2216" height="1050" loading="lazy">
+        </div>
+        <div class="story__text">
+          <h2 class="h3">Moją najważniejszą wartością są relacje. Dzięki temu udało się zbudować Quale.</h2>
+          <p class="text">Prototyp platformy dla pracowni ceramicznych. [Jedno zdanie: jakie pytanie chciałaś sprawdzić.]</p>
+        </div>
+        <a class="link" href="https://quale.agency" target="_blank" rel="noopener">quale.agency ↗</a>
+      </div>
     </section>
 
     <section class="split">
@@ -155,17 +169,17 @@
 
     <section class="dark cta">
       <div class="cta__text">
-        <h2 class="h2">Masz pytanie, na które zespół <em>nie zna</em> odpowiedzi?</h2>
+        <h2 class="cta__title">Masz pytanie, na które zespół <em>nie zna</em> odpowiedzi?</h2>
         <p>Opowiedz mi o nim. Odpiszę, jak bym do niego podeszła i ile to zajmie.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn--light" href="mailto:agata@quale.agency">Porozmawiajmy</a>
-        <a class="btn btn--ghost" href="mailto:agata@quale.agency">agata@quale.agency ↗</a>
+        <a class="btn btn--light" href="mailto:agata.kreczkowska@gmail.com">Porozmawiajmy</a>
+        <a class="btn btn--ghost" href="mailto:agata.kreczkowska@gmail.com">agata.kreczkowska@gmail.com ↗</a>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="kontakt">
     <div class="footer__top">
       <a href="index.html" class="footer__logo"><img src="assets/logo.svg" alt="Kręczkowska" width="232" height="34"></a>
       <nav class="footer__links" aria-label="Nawigacja w stopce">
@@ -176,22 +190,22 @@
       </nav>
     </div>
     <div class="footer__contact">
-      <a href="mailto:agata@quale.agency">
+      <a href="mailto:agata.kreczkowska@gmail.com">
         <span class="footer__label">E-mail</span>
-        <span class="footer__value">agata@quale.agency</span>
+        <span class="footer__value">agata.kreczkowska@gmail.com</span>
       </a>
-      <a href="https://quale.agency" target="_blank" rel="noopener">
-        <span class="footer__label">Agencja</span>
-        <span class="footer__value">quale.agency</span>
+      <a href="assets/Agata_Kreczkowska_CV.pdf">
+        <span class="footer__label">CV</span>
+        <span class="footer__value">pobierz PDF ↗</span>
       </a>
-      <a href="#">
+      <a href="https://www.linkedin.com/in/akreczkowska" target="_blank" rel="noopener">
         <span class="footer__label">LinkedIn</span>
         <span class="footer__value">przejdź do profilu ↗</span>
       </a>
     </div>
     <div class="footer__bottom">
       <span>© 2026 Agata Kręczkowska</span>
-      <span>UX Researcher &amp; Product Builder</span>
+      <span>Lead Product Designer</span>
       <span>Polityka prywatności</span>
     </div>
   </footer>
