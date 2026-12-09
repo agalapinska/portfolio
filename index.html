@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=6d6ac15c">
   <link rel="stylesheet" href="case-study.css">
 </head>
 <body>
@@ -37,7 +37,17 @@
   </header>
 
   <main>
+    <script>
+      // Animacja wejścia: bez niej (brak JS, ograniczony ruch) hero wygląda od razu docelowo.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro');
+        setTimeout(() => document.documentElement.classList.remove('intro', 'intro-reveal'), 6000);
+      }
+    </script>
     <section class="hero">
+      <div class="hero-intro" aria-hidden="true">
+        <div class="dither" data-dither="ripple,4x4,2.4,1.3,0.05,2066680.42"><img src="assets/dither-hero.png" alt=""></div>
+      </div>
       <div class="hero__copy">
         <div class="hero__text">
           <h1 class="h1">Zadaję <em>pytania</em> <br>i pokazuję <em>kierunek</em>.</h1>
@@ -51,7 +61,7 @@
       <div class="hero__feature">
         <a class="feature-card" href="case-formularz.html">
           <div class="feature-card__media">
-            <img src="assets/dither-hero.png" alt="" width="912" height="554">
+            <div class="dither" data-dither="ripple,4x4,2.4,1.3,0.05,2066680.42"><img src="assets/dither-hero.png" alt="" width="912" height="554"></div>
             <span class="feature-card__badge">Obejrzyj</span>
           </div>
           <div class="feature-card__body">
@@ -70,7 +80,7 @@
         </div>
         <div class="stat">
           <p class="stat__value">Prowadząca</p>
-          <p class="stat__label">uczę "Projektowania UXUI" na uczelni i prowadzę mentoring</p>
+          <p class="stat__label">uczę „Projektowania UX/UI” na uczelni i prowadzę mentoring</p>
         </div>
         <div class="stat">
           <p class="stat__value">Doświadczenie</p>
@@ -78,10 +88,10 @@
         </div>
       </div>
       <div class="clients">
-        <p class="clients__label">Pracowałam M.in z:</p>
+        <p class="clients__label">Pracowałam m.in. z:</p>
         <ul class="clients__list">
           <li>Bardzo duży ubezpieczyciel :) (NDA case study)</li>
-          <li>Bardzo duży bank Polski :) (NDA case study)</li>
+          <li>Bardzo duży polski bank :) (NDA case study)</li>
           <li>mObywatel</li>
           <li>Otodom</li>
           <li>PayU</li>
@@ -94,7 +104,7 @@
     <section class="dark services" aria-label="Czym się zajmuję">
       <div class="services__head">
         <h2 class="h2 w-480">Produkt bez badań to <em>zgadywanie</em> z budżetem.</h2>
-        <p>Ja pokazuję Ci jak wykorzystać wiedzę o Twoich użytkownikach żeby budować produkty.</p>
+        <p>Ja pokazuję Ci, jak wykorzystać wiedzę o Twoich użytkownikach, żeby budować produkty.</p>
       </div>
       <div class="services__list">
         <details class="service" open>
@@ -127,7 +137,7 @@
           </summary>
           <div class="service__body">
             <div class="service__text">
-              <p class="text">Sprawdzam, czy to, co zaprojektowaliśmy, działa. Testuję prototypy i gotowe ścieżki, a wyniki podaję w taki sposób, żeby zespół wiedział konkretnie co ma zrobić.</p>
+              <p class="text">Sprawdzam, czy to, co zaprojektowaliśmy, działa. Testuję prototypy i gotowe ścieżki, a wyniki podaję w taki sposób, żeby zespół wiedział konkretnie, co ma zrobić.</p>
               <ul>
                 <li>Moderowane i niemoderowane testy użyteczności</li>
                 <li>Metryki UX: skuteczność zadań, czas, [SUS / CSAT]</li>
@@ -202,7 +212,7 @@
                 <li>Działające prototypy do testów z użytkownikami</li>
                 <li>Automatyzacja powtarzalnych kroków w procesie</li>
                 <li>Weryfikacja wniosków AI na danych źródłowych</li>
-                <li>*Zanim użyję narzędzi AI weryfikuję możliwość osobami odpowiadającymi bezpieczeństwu firmy.</li>
+                <li>*Zanim użyję narzędzi AI, weryfikuję taką możliwość z osobami odpowiadającymi za bezpieczeństwo firmy.</li>
               </ul>
             </div>
             <div class="service__role">
@@ -221,20 +231,20 @@
       <div class="cases__list cases__list--home">
         <article class="case">
           <figure class="case__media">
-            <img src="assets/dither-ripple.png" alt="" width="858" height="638" loading="lazy">
-            <figcaption class="nda">[NDA] Zanimizowane na potrzeby Case Study *</figcaption>
+            <div class="dither" data-dither="ripple,4x4,2.4,1.3,0.05,2094509.43"><img src="assets/dither-ripple.png" alt="" width="858" height="638" loading="lazy"></div>
+            <figcaption class="nda">[NDA] Zanonimizowane na potrzeby case study *</figcaption>
           </figure>
           <div class="case__content">
             <div class="case__top">
-              <p class="eyebrow muted">Badania jakościowe · Testy użyteczności · B2C · ubezpieczenia</p>
+              <p class="eyebrow muted">Badania jakościowe · Testy użyteczności · B2C · Ubezpieczenia</p>
               <h3 class="case__title">Czasami to nie formularz jest problemem</h3>
-              <p class="text">Zespół chciał poprawić formularz. Badania pokazały, że ludzie odpadają wcześniej i z innego powodu.</p>
+              <p class="text">Zespół chciał poprawić formularz. Badania pokazały, że ludzie odpadają wcześniej i z innego powodu. Klienci wybierają złą kategorię przez swoją nieuwagę spowodowaną silnymi emocjami. Najważniejszą rekomendacją było to, żeby kategoryzację przejął system.</p>
             </div>
             <div class="case__bottom">
               <dl class="case__facts">
                 <div><dt class="label">Pytanie</dt><dd>Dlaczego ludzie wybierają błędny formularz?</dd></div>
                 <div><dt class="label">Metoda</dt><dd>20 wywiadów, 20 testów, analiza lejka.</dd></div>
-                <div><dt class="label">Efekt</dt><dd>CJM, Checklista i warsztaty dla klienta.</dd></div>
+                <div><dt class="label">Efekt</dt><dd>CJM, checklista i warsztaty dla klienta.</dd></div>
               </dl>
               <a class="link" href="case-formularz.html">Czytaj case study →</a>
             </div>
@@ -242,21 +252,21 @@
         </article>
 
         <article class="case">
-          <figure class="case__media case__media--photo">
-            <img src="assets/case-bank.jpg" alt="" width="860" height="600" loading="lazy">
-            <figcaption class="nda">[NDA] Zanimizowane na potrzeby Case Study *</figcaption>
+          <figure class="case__media">
+            <div class="dither dither--dark" data-dither="wave,8x8,2.4,2.24,0.21,2228709.56"></div>
+            <figcaption class="nda">[NDA] Zanonimizowane na potrzeby case study *</figcaption>
           </figure>
           <div class="case__content">
             <div class="case__top">
-              <p class="eyebrow muted">Badania jakościowe · Testy użyteczności · B2C · BANKOWOŚĆ</p>
-              <h3 class="case__title">Najpierw usługa, a potem produkt</h3>
-              <p class="text">Zespół chciał poprawić formularz. Badania pokazały, że ludzie odpadają wcześniej i z innego powodu. [Dwa zdania o tym, co odkryłaś i co z tego wynikło.]</p>
+              <p class="eyebrow muted">Badania jakościowe · Testy użyteczności · B2C · Bankowość</p>
+              <h3 class="case__title">Najpierw usługa, potem produkt</h3>
+              <p class="text">Celem badania było zweryfikowanie, która wersja wizytówki przedstawiciela jest dla klienta informacją o specjalizacji opiekuna i czy ma to znaczenie. Badania wykazały, że usługa w głowie użytkownika działa zupełnie inaczej, niż zakładała aplikacja.</p>
             </div>
             <div class="case__bottom">
               <dl class="case__facts">
                 <div><dt class="label">Pytanie</dt><dd>Jaka wizytówka jest dla użytkownika zrozumiała?</dd></div>
                 <div><dt class="label">Metoda</dt><dd>20 wywiadów, 20 testów, analiza lejka.</dd></div>
-                <div><dt class="label">Efekt</dt><dd>CJM, Checklista i warsztaty dla klienta.</dd></div>
+                <div><dt class="label">Efekt</dt><dd>CJM, checklista i warsztaty dla klienta.</dd></div>
               </dl>
               <a class="link" href="case-bank.html">Czytaj case study →</a>
             </div>
@@ -265,19 +275,19 @@
 
         <article class="case">
           <figure class="case__media">
-            <img src="assets/dither-sphere.png" alt="" width="858" height="638" loading="lazy">
-            <figcaption class="nda">[NDA] Zanimizowane na potrzeby Case Study *</figcaption>
+            <div class="dither" data-dither="sphere,8x8,0.4,0.84,1.15,2959921.72"><img src="assets/dither-sphere.png" alt="" width="858" height="638" loading="lazy"></div>
+            <figcaption class="nda">[NDA] Zanonimizowane na potrzeby case study *</figcaption>
           </figure>
           <div class="case__content">
             <div class="case__top">
-              <p class="eyebrow muted">Discovery · Strategia produktu · B2b · prawo i administracja</p>
+              <p class="eyebrow muted">Discovery · Strategia produktu · B2B · Prawo i administracja</p>
               <h3 class="case__title">Od warsztatów do zmiany sposobu myślenia</h3>
-              <p class="text">[Jak badania eksploracyjne zmieniły priorytety i co zespół zbudował zamiast pierwotnego planu.]</p>
+              <p class="text">Platforma danych produktowych. Źródłem problemu jest widok ułożony według produktu, bo z badań wyszło, że użytkownik szuka statusów. W efekcie zaprojektowałam inaczej ułożony dashboard, który prowadzi użytkownika przez status i samouzupełnianie danych.</p>
             </div>
             <div class="case__bottom">
               <dl class="case__facts">
-                <div><dt class="label">Pytanie</dt><dd>Co jest kluczową informacją dla uytkownika?</dd></div>
-                <div><dt class="label">Metoda</dt><dd>Focus, Warsztaty</dd></div>
+                <div><dt class="label">Pytanie</dt><dd>Co jest kluczową informacją dla użytkownika?</dd></div>
+                <div><dt class="label">Metoda</dt><dd>Focus, warsztaty</dd></div>
                 <div><dt class="label">Efekt</dt><dd>Skrócenie ścieżki z 4 do 1 kroku.</dd></div>
               </dl>
               <a class="link" href="case-dane-produktowe.html">Czytaj case study →</a>
@@ -287,18 +297,18 @@
 
         <article class="case">
           <figure class="case__media">
-            <img src="assets/dither-warp.png" alt="" width="858" height="638" loading="lazy">
+            <div class="dither dither--dark" data-dither="warp,2x2,3.8,3.27,0.17,2191826.65"><img src="assets/dither-warp.png" alt="" width="858" height="638" loading="lazy"></div>
           </figure>
           <div class="case__content">
             <div class="case__top">
-              <p class="eyebrow muted">badania w terenie · Discovery · Strategia produktu · b2c · dostęp i bezpieczeństwo</p>
+              <p class="eyebrow muted">Badania w terenie · Discovery · Strategia produktu · B2C · Dostęp i bezpieczeństwo</p>
               <h3 class="case__title">Wyjście na mecz było nauczką dla wszystkich</h3>
-              <p class="text">Firma chciała przeprojektować swoje urządzenie żeby zoptymalizować koszta produkcji i poprawić widoczność komunikatów podczas kontroli wejścia/wyjścia do/z obiektu. Namówiłam CEO na wstrzymanie się i przeprowadzenie szybkich badań przed etapem projektowym.</p>
+              <p class="text">Firma chciała przeprojektować swoje urządzenie, żeby zoptymalizować koszty produkcji i poprawić widoczność komunikatów podczas kontroli wejścia/wyjścia do/z obiektu. Namówiłam CEO na wstrzymanie się i przeprowadzenie szybkich badań przed etapem projektowym.</p>
             </div>
             <div class="case__bottom">
               <dl class="case__facts">
-                <div><dt class="label">Pytanie</dt><dd>Dlaczego użytkownik nie wie co musi zrobić żeby przejść przez bramki?</dd></div>
-                <div><dt class="label">Metoda</dt><dd>Obserwacja, Badania w terenie, Rozmowy z obsługą stadionu</dd></div>
+                <div><dt class="label">Pytanie</dt><dd>Dlaczego użytkownik nie wie, co musi zrobić, żeby przejść przez bramki?</dd></div>
+                <div><dt class="label">Metoda</dt><dd>Obserwacja, badania w terenie, rozmowy z obsługą stadionu</dd></div>
                 <div><dt class="label">Efekt</dt><dd>Wykluczenie ścieżki, kilkaset tysięcy złotych oszczędności</dd></div>
               </dl>
               <a class="link" href="case-sportdata.html">Czytaj case study →</a>
@@ -306,7 +316,7 @@
           </div>
         </article>
       </div>
-      <a class="btn btn--outline" href="case-studies.html">Zobacz wszystkie case study</a>
+      <a class="btn btn--outline" href="case-studies.html">Zobacz wszystkie case studies</a>
     </section>
 
     <section class="dark" id="referencje">
@@ -323,7 +333,7 @@
           </figcaption>
         </figure>
         <figure class="card quote">
-          <blockquote>„Współpraca z nią należy do czystej przyjemności. Nie stara się narzucać swojego rozwiązania na siłę a zamiast tego stara się zrozumieć drugą stronę i idące za tym ograniczenia w projektowaniu.”</blockquote>
+          <blockquote>„Współpraca z nią należy do czystej przyjemności. Nie stara się narzucać swojego rozwiązania na siłę, a zamiast tego stara się zrozumieć drugą stronę i idące za tym ograniczenia w projektowaniu.”</blockquote>
           <figcaption>
             <span class="h4">Piotr Wiatr</span>
             <span class="quote__role">Lead Software Engineer/Sportdata</span>
@@ -342,7 +352,7 @@
       <div class="about__content">
         <div class="about__intro">
           <h2 class="h2">Najpierw <em>rozumiem.</em><br>Potem buduję.</h2>
-          <p class="text">Wykorzystując doświadczenie w projektowaniu zarządzam produktami wspomagając się kodowaniem AI.</p>
+          <p class="text">Wykorzystując doświadczenie w projektowaniu, zarządzam produktami, wspomagając się kodowaniem AI.</p>
         </div>
         <ul class="timeline">
           <li>
@@ -352,7 +362,7 @@
           </li>
           <li>
             <span class="timeline__date">10.2026 — obecnie</span>
-            <span class="timeline__role">Prowadząca "Projektowanie UX/UI"</span>
+            <span class="timeline__role">Prowadząca „Projektowanie UX/UI”</span>
             <span class="timeline__org">VIAMODA</span>
           </li>
           <li>
@@ -409,7 +419,7 @@
 
     <section class="dark cta">
       <div class="cta__text">
-        <h2 class="cta__title">Zespół <em>nie wie co</em> zrobić ?</h2>
+        <h2 class="cta__title">Zespół <em>nie wie, co</em> zrobić?</h2>
         <p>Opowiedz mi o nim, a ja Wam pomogę znaleźć drogę.</p>
       </div>
       <div class="btn-row">
@@ -449,5 +459,6 @@
       <span>Polityka prywatności</span>
     </div>
   </footer>
+  <script defer src="assets/dither.js?v=6d6ac15c"></script>
 </body>
 </html>

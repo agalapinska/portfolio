@@ -1,4 +1,14 @@
+    <script>
+      // Animacja wejścia: bez niej (brak JS, ograniczony ruch) hero wygląda od razu docelowo.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro');
+        setTimeout(() => document.documentElement.classList.remove('intro', 'intro-reveal'), 6000);
+      }
+    </script>
     <section class="hero">
+      <div class="hero-intro" aria-hidden="true">
+        <div class="dither" data-dither="ripple,4x4,2.4,1.3,0.05,2066680.42"><img src="assets/dither-hero.png" alt=""></div>
+      </div>
       <div class="hero__copy">
         <div class="hero__text">
           <h1 class="h1">Zadaję <em>pytania</em> <br>i pokazuję <em>kierunek</em>.</h1>
@@ -12,7 +22,7 @@
       <div class="hero__feature">
         <a class="feature-card" href="case-formularz.html">
           <div class="feature-card__media">
-            <img src="assets/dither-hero.png" alt="" width="912" height="554">
+            <div class="dither" data-dither="ripple,4x4,2.4,1.3,0.05,2066680.42"><img src="assets/dither-hero.png" alt="" width="912" height="554"></div>
             <span class="feature-card__badge">Obejrzyj</span>
           </div>
           <div class="feature-card__body">
@@ -31,7 +41,7 @@
         </div>
         <div class="stat">
           <p class="stat__value">Prowadząca</p>
-          <p class="stat__label">uczę "Projektowania UXUI" na uczelni i prowadzę mentoring</p>
+          <p class="stat__label">uczę „Projektowania UX/UI” na uczelni i prowadzę mentoring</p>
         </div>
         <div class="stat">
           <p class="stat__value">Doświadczenie</p>
@@ -46,7 +56,7 @@
     <section class="dark services" aria-label="Czym się zajmuję">
       <div class="services__head">
         <h2 class="h2 w-480">Produkt bez badań to <em>zgadywanie</em> z budżetem.</h2>
-        <p>Ja pokazuję Ci jak wykorzystać wiedzę o Twoich użytkownikach żeby budować produkty.</p>
+        <p>Ja pokazuję Ci, jak wykorzystać wiedzę o Twoich użytkownikach, żeby budować produkty.</p>
       </div>
       <div class="services__list">
         <details class="service" open>
@@ -79,7 +89,7 @@
           </summary>
           <div class="service__body">
             <div class="service__text">
-              <p class="text">Sprawdzam, czy to, co zaprojektowaliśmy, działa. Testuję prototypy i gotowe ścieżki, a wyniki podaję w taki sposób, żeby zespół wiedział konkretnie co ma zrobić.</p>
+              <p class="text">Sprawdzam, czy to, co zaprojektowaliśmy, działa. Testuję prototypy i gotowe ścieżki, a wyniki podaję w taki sposób, żeby zespół wiedział konkretnie, co ma zrobić.</p>
               <ul>
                 <li>Moderowane i niemoderowane testy użyteczności</li>
                 <li>Metryki UX: skuteczność zadań, czas, [SUS / CSAT]</li>
@@ -154,7 +164,7 @@
                 <li>Działające prototypy do testów z użytkownikami</li>
                 <li>Automatyzacja powtarzalnych kroków w procesie</li>
                 <li>Weryfikacja wniosków AI na danych źródłowych</li>
-                <li>*Zanim użyję narzędzi AI weryfikuję możliwość osobami odpowiadającymi bezpieczeństwu firmy.</li>
+                <li>*Zanim użyję narzędzi AI, weryfikuję taką możliwość z osobami odpowiadającymi za bezpieczeństwo firmy.</li>
               </ul>
             </div>
             <div class="service__role">
@@ -173,7 +183,7 @@
       <div class="cases__list cases__list--home">
 {{cases}}
       </div>
-      <a class="btn btn--outline" href="case-studies.html">Zobacz wszystkie case study</a>
+      <a class="btn btn--outline" href="case-studies.html">Zobacz wszystkie case studies</a>
     </section>
 
     <section class="dark" id="referencje">
@@ -189,7 +199,7 @@
       <div class="about__content">
         <div class="about__intro">
           <h2 class="h2">Najpierw <em>rozumiem.</em><br>Potem buduję.</h2>
-          <p class="text">Wykorzystując doświadczenie w projektowaniu zarządzam produktami wspomagając się kodowaniem AI.</p>
+          <p class="text">Wykorzystując doświadczenie w projektowaniu, zarządzam produktami, wspomagając się kodowaniem AI.</p>
         </div>
 {{timeline-home}}
         <div class="btn-row">

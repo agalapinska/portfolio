@@ -5,9 +5,12 @@ Użycie:  python3 build.py
 Treść stron edytuj w src/, a nie w plikach .html w katalogu głównym.
 """
 from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).parent
 EMAIL = "agata.kreczkowska@gmail.com"
+# Wersja w adresach styli i skryptu: przeglądarka nie pokaże starej kopii z pamięci.
+VER = hashlib.md5((ROOT / "styles.css").read_bytes() + (ROOT / "assets/dither.js").read_bytes()).hexdigest()[:8]
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
 LINKEDIN_URL = "https://www.linkedin.com/in/akreczkowska"
 
@@ -69,7 +72,7 @@ def cta(heading, text):
 
 CTA = cta("Masz pytanie, na które zespół <em>nie zna</em> odpowiedzi?",
           "Opowiedz mi o nim. Odpiszę, jak bym do niego podeszła i ile to zajmie.")
-CTA_HOME = cta("Zespół <em>nie wie co</em> zrobić ?",
+CTA_HOME = cta("Zespół <em>nie wie, co</em> zrobić?",
                "Opowiedz mi o nim, a ja Wam pomogę znaleźć drogę.")
 
 
@@ -120,7 +123,7 @@ def render(name, title, desc, active, announce):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v={VER}">
   <link rel="stylesheet" href="case-study.css">{own_css}
 </head>
 <body>
@@ -167,6 +170,7 @@ def render(name, title, desc, active, announce):
       <span>Polityka prywatności</span>
     </div>
   </footer>
+  <script defer src="assets/dither.js?v={VER}"></script>
 </body>
 </html>
 """
