@@ -130,7 +130,7 @@ a.link:hover, .nav__links a:hover, .footer__links a:hover { text-decoration: und
 .page-head__lead { flex-shrink: 0; width: 420px; padding-bottom: 10px; }
 .page-head--halves { gap: 80px; }
 .page-head--halves .page-head__lead { flex: 1; width: auto; }
-.page-head--list { gap: 24px; padding: 64px calc(var(--pad) + 40px) 20px var(--pad); }
+.page-head--list { gap: 24px; padding: 80px calc(var(--pad) + 40px) 40px var(--pad); }
 .page-head--list .page-head__main { gap: 12px; }
 .page-head--list .h1 { font-size: clamp(36px, 3.8vw, 48px); }
 .page-head--list .status { flex-shrink: 0; }
@@ -208,6 +208,9 @@ a.link:hover, .nav__links a:hover, .footer__links a:hover { text-decoration: und
 .feature-card h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 28px; }
 .feature-card__link { padding-top: 4px; font-size: 15px; font-weight: 500; line-height: 18px; }
 .feature-card:hover .feature-card__link { text-decoration: underline 1px; text-underline-offset: 4px; }
+/* wariant na całą szerokość: pierwsza pozycja listy case studies */
+.feature-card--wide .feature-card__media { height: 320px; }
+.feature-card--wide .feature-card__body { gap: 20px; }
 
 /* ---------- Stats + clients ---------- */
 .stats__row { display: flex; border-block: 1px solid var(--ink); }
@@ -249,6 +252,8 @@ a.link:hover, .nav__links a:hover, .footer__links a:hover { text-decoration: und
 .cases__head { width: 100%; padding-bottom: 40px; }
 .cases__list { width: 100%; }
 .cases__list--page { padding: 0 var(--pad) 80px; }
+.cases__rest { display: flex; flex-direction: column; gap: 20px; padding-block: 20px; }
+.cases__rest .case { border-bottom: 0; }
 .case { display: flex; gap: 80px; padding-block: 40px; border-bottom: 1px solid var(--ink); }
 .cases__list--home .case:last-child { border-bottom: 0; }
 .case[hidden] { display: none; }
@@ -260,8 +265,6 @@ a.link:hover, .nav__links a:hover, .footer__links a:hover { text-decoration: und
 .dither img { width: 100%; height: 100%; object-fit: cover; }
 .dither.is-live img { visibility: hidden; }
 .feature-card__media .dither { height: 100%; }
-.case__media--fill { align-self: stretch; }
-.case__media--fill img { height: 100%; min-height: 342px; object-position: top; }
 .nda {
   display: flex;
   align-items: center;
@@ -277,11 +280,6 @@ a.link:hover, .nav__links a:hover, .footer__links a:hover { text-decoration: und
 .case__content { flex: 1 1 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-width: 0; padding-right: 40px; }
 .case__top { display: flex; flex-direction: column; gap: 12px; }
 .case__title { font-size: 28px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.1; }
-.case--compact .case__content { gap: 40px; }
-.case--compact .text { font-size: 14px; }
-.case--compact .case__facts > div { padding-block: 12px; }
-.case--compact .case__facts > div:not(:first-child) { padding-left: 12px; }
-.case--compact .case__facts > div:not(:last-child) { padding-right: 12px; }
 .case__bottom { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .case__facts { display: flex; width: 100%; border-block: 1px solid var(--ink); }
 .case__facts > div { flex: 1 1 0; display: flex; flex-direction: column; gap: 4px; padding: 16px; border-right: 1px solid var(--ink); }
@@ -289,17 +287,21 @@ a.link:hover, .nav__links a:hover, .footer__links a:hover { text-decoration: und
 .case__facts > div:last-child { padding-right: 0; border-right: 0; }
 .case__facts dd { font-size: 15px; line-height: 21px; }
 .case__facts--sm dd, .case__facts--sm p { font-family: var(--inter); font-size: 14px; letter-spacing: 0.01em; line-height: 1.5; }
-.case__facts--cols-3 > div { flex: 0 0 calc(100% / 3); justify-content: center; }
-.case__facts--cols-3 > div:last-child { padding-left: 16px; }
 
-/* Pozostałe projekty (lista case studies): pasek NDA lub nagłówek z klientem + tabela faktów */
-.projs { display: flex; flex-direction: column; gap: 64px; padding-top: 80px; }
-.proj__head { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 8px; padding-block: 8px; border-top: 1px solid var(--ink); }
-.proj__client { display: flex; flex-wrap: wrap; column-gap: 6px; font-family: var(--inter); font-size: 16px; line-height: 1.5; }
-.proj__client .label { flex-basis: 100%; }
-.proj__link { margin-left: auto; font-family: var(--inter); font-size: 14px; font-weight: 500; line-height: 1.5; text-align: right; }
+/* Skrót pozostałych projektów (lista case studies): nagłówek sekcji + wpisy z tabelą faktów */
+.projs__head { display: flex; flex-direction: column; gap: 12px; max-width: 940px; padding-top: 60px; }
+.projs__head .h1 { font-size: clamp(36px, 3.8vw, 48px); }
+.projs { display: flex; flex-direction: column; gap: 40px; padding-top: 40px; }
+.proj { display: flex; flex-direction: column; gap: 40px; padding: 20px 40px 40px 0; }
+.proj:last-child { padding-bottom: 0; }
+.proj__top { display: flex; flex-direction: column; gap: 12px; }
+.proj__top .text { font-size: 14px; }
+.proj__row { display: flex; align-items: flex-start; gap: 16px; }
+.proj__link { flex-shrink: 0; margin-left: auto; font-family: var(--inter); font-size: 14px; font-weight: 500; line-height: 1.5; text-align: right; }
 .proj__link:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
 .proj__logo { display: block; }
+.proj .case__facts > div { padding: 12px; }
+.proj .case__facts > div:first-child { padding-left: 0; }
 
 /* ---------- Case study detail ---------- */
 .cs-head { display: flex; flex-direction: column; gap: 48px; padding: 48px var(--pad) 64px; }
@@ -468,7 +470,7 @@ details[open] .faq__icon::after { display: none; }
   .page-head__lead, .split__aside, .faq__intro, .cs-head__main .h1 { width: auto; }
   .hero__copy, .hero__feature { flex: none; }
   .hero__lead { font-size: 18px; }
-  .page-head--list { gap: 16px; padding-block: 40px 16px; }
+  .page-head--list { gap: 16px; padding-block: 40px 24px; }
   .page-head--halves .page-head__lead { flex: none; }
 
   .stats__row, .meta, .cards, .footer__contact, .case__facts { flex-direction: column; }
@@ -489,13 +491,15 @@ details[open] .faq__icon::after { display: none; }
   .case { flex-direction: column; gap: 24px; }
   .case__media { width: 100%; }
   .case__media img, .case__media--photo img { height: auto; aspect-ratio: 429 / 319; }
-  .case__media--fill img { min-height: 0; aspect-ratio: 429 / 342; }
   .case__title { font-size: 24px; }
-  .case--compact .case__content { gap: 24px; }
-  .case--compact .case__facts > div:not(:first-child), .case--compact .case__facts > div:not(:last-child), .case__facts--cols-3 > div:last-child { padding-inline: 0; }
-  .case__facts--cols-3 > div { flex: none; }
-  .projs { gap: 48px; padding-top: 56px; }
-  .proj__head { flex-wrap: wrap; }
+  .cases__rest { gap: 0; padding-block: 8px 0; }
+  .cases__rest .case { padding-block: 32px; }
+  .feature-card--wide .feature-card__media { height: 220px; }
+  .projs__head { padding-top: 40px; }
+  .projs { gap: 24px; padding-top: 24px; }
+  .proj { gap: 24px; padding: 16px 0 24px; }
+  .proj__row { flex-wrap: wrap; }
+  .proj .case__facts > div { padding-inline: 0; }
   .case__facts > div { padding-inline: 0; border-right: 0; border-bottom: 1px solid var(--ink); }
   .case__facts > div:last-child { border-bottom: 0; }
 

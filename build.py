@@ -97,6 +97,8 @@ def partials():
             parts[name] = ""
         elif name:
             parts[name] += line
+    # lista case studies: pierwszy projekt jest tam wyróżnioną kartą, reszta idzie zwykłymi kartami
+    parts["cases-rest"] = parts["cases"].split("</article>", 1)[1].lstrip("\n")
     parts.update({"cta": CTA, "cta-home": CTA_HOME, "email": EMAIL, "cv": CV_URL, "linkedin": LINKEDIN_URL})
     return parts
 
