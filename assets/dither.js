@@ -8,43 +8,6 @@ const LIB_CDN = 'https://cdn.jsdelivr.net/npm/@paper-design/shaders@0.0.84/+esm'
 const els = [...document.querySelectorAll('[data-dither]')];
 const mounts = new Map();
 
-// Animacja wejścia na stronie głównej — trzy klatki z projektu:
-// 1) dithering na cały hero (margines 20 px), 2) ramka w marginesach hero,
-// 3) ramka zmniejsza się do karty case study, a tekst się pojawia.
-const intro = document.querySelector('.hero-intro');
-const root = document.documentElement;
-if (intro && root.classList.contains('intro')) {
-  const hero = intro.parentElement;
-  const slot = hero.querySelector('.feature-card__media');
-  const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v + 'px']));
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const reach = (a, b) => Math.max(...Object.keys(a).map((k) => Math.abs(a[k] - b[k])));
-  (async () => {
-    // Czekamy na fonty (najwyżej chwilę), żeby pozycja karty była już ostateczna.
-    await Promise.race([document.fonts.ready, wait(700)]);
-    await wait(200);
-    const cs = getComputedStyle(hero);
-    const full = { top: 20, right: 20, bottom: 20, left: 20 };
-    const framed = { top: parseFloat(cs.paddingTop), right: parseFloat(cs.paddingRight),
-                     bottom: parseFloat(cs.paddingBottom), left: parseFloat(cs.paddingLeft) };
-    const h = hero.getBoundingClientRect(), s = slot.getBoundingClientRect();
-    const card = { top: s.top - h.top - 1, right: h.right - s.right - 1,
-                   bottom: h.bottom - s.bottom - 1, left: s.left - h.left - 1 };
-    // Jeden ciągły ruch przez wszystkie trzy klatki: środkowa wypada w takim momencie,
-    // żeby ramka zmniejszała się równym tempem, bez zatrzymań i zmian prędkości.
-    const d1 = reach(full, framed), d2 = reach(framed, card);
-    const move = intro.animate(
-      [px(full), { ...px(framed), offset: d1 / (d1 + d2 || 1) }, px(card)],
-      { duration: 1100, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' });
-    setTimeout(() => root.classList.add('intro-reveal'), 350);
-    await move.finished;
-  })().catch(() => {}).finally(() => {
-    root.classList.remove('intro', 'intro-reveal');
-    mounts.get(intro.firstElementChild)?.m.dispose();
-    intro.remove();
-  });
-}
-
 if (els.length) {
   import(LIB).catch(() => import(LIB_CDN)).then((lib) => {
     const { ShaderMount, ditheringFragmentShader, getShaderColorFromString,

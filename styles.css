@@ -15,7 +15,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--top); }
+/* Wysokość przypiętej góry strony (pasek + nawigacja): od niej liczą się kotwice i przypięte kafle. */
+:root { --top: 76px; }
+:root:has(.announce) { --top: 112px; }
 
 body {
   margin: 0;
@@ -88,6 +91,15 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
 /* ---------- Announcement + nav ---------- */
+/* Góra strony jest zawsze przypięta. Szkło: lekko przezroczyste tło + rozmycie tego, co pod spodem.
+   Szkło nawigacji siedzi w ::before, żeby panele menu (też ze szkła) nadal rozmywały stronę. */
+.top { position: sticky; top: 0; z-index: 30; --top-glass: rgba(239, 236, 230, 0.66); --top-blur: 16px; }
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--top-glass);
+  -webkit-backdrop-filter: blur(var(--top-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--top-blur)) saturate(1.2);
+}
 .announce {
   display: flex;
   align-items: center;
@@ -95,7 +107,9 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
   gap: 12px;
   min-height: 36px;
   padding: 6px 16px;
-  background: var(--ink);
+  background: rgba(26, 26, 26, 0.86);
+  -webkit-backdrop-filter: blur(var(--top-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--top-blur)) saturate(1.2);
   color: var(--paper);
   font-family: var(--inter);
   font-size: 13px;
@@ -225,7 +239,7 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .split__aside { flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; width: 420px; }
 .split__main { flex: 1 1 0; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 
-.dark { display: flex; flex-direction: column; gap: 64px; padding: 80px var(--pad); background: var(--ink); color: var(--paper); --bd: var(--paper); }
+.dark { display: flex; flex-direction: column; gap: 64px; padding: 80px var(--pad); background: var(--ink); color: var(--paper); --bd: var(--paper); --surface: var(--ink); }
 .dark .eyebrow, .dark .label { color: var(--dim); }
 .dark .text { color: rgba(239, 236, 230, 0.8); }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px 64px; }
@@ -255,11 +269,10 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .hero { display: flex; align-items: center; gap: 40px; padding: 80px var(--pad) 64px 80px; }
 .hero { position: relative; }
 /* Animacja wejścia (klatki z Paper): dithering wypełnia hero, zwęża się do ramki i ląduje w karcie. */
-.hero-intro { display: none; position: absolute; inset: 20px; z-index: 2; overflow: hidden; border: 1px solid var(--ink); background: var(--paper); }
-.hero-intro .dither { height: 100%; }
-.intro .hero-intro { display: block; }
-.intro .hero__copy, .intro .hero__feature { opacity: 0; }
-.intro.intro-reveal .hero__copy, .intro.intro-reveal .hero__feature { opacity: 1; transition: opacity 0.6s ease; }
+/* Wejście: czyste tło na cały ekran, nad nim samo koło z shotami (ruch w assets/reel.js). */
+.hero-intro { display: none; }
+.intro .hero-intro { display: block; position: fixed; inset: 0; z-index: 60; background: var(--paper); }
+.intro .reel { z-index: 61; opacity: 0; }
 .hero__copy { flex: 654 1 0; display: flex; flex-direction: column; gap: 48px; min-width: 0; }
 .hero__text { display: flex; flex-direction: column; gap: 12px; }
 .hero .h1 { font-size: clamp(44px, 5.35vw, 68px); }
@@ -269,6 +282,29 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .status { font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 24px; }
 .status__dot { display: inline-block; width: 6px; height: 6px; margin: 0 6px 3px 4px; border-radius: 50%; background: var(--green); }
 .hero__feature { flex: 456 1 0; min-width: 0; }
+/* Koło z nagraniem w hero: obracający się napis, w środku zapętlony podgląd shotów z projektów. */
+.hero__feature--reel { display: flex; justify-content: center; }
+.reel { position: relative; display: grid; place-items: center; width: min(100%, 400px); aspect-ratio: 1; border-radius: 50%; }
+.reel__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: reel-spin 26s linear infinite; }
+.reel__ring text { fill: var(--ink); font-family: var(--sans); font-size: 13.5px; font-weight: 500; }
+.reel__disc { position: relative; width: 64%; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.reel__video { width: 100%; height: 100%; object-fit: cover; }
+.reel__play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); transition: background-color .15s, box-shadow .15s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.reel__play::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -36% -50%; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--ink); transition: border-color .15s; }
+.reel:hover .reel__disc, .reel:focus-visible .reel__disc { transform: scale(1.04); }
+.reel:hover .reel__play, .reel:focus-visible .reel__play { background: var(--ink); box-shadow: 0 0 0 1px var(--paper); transform: scale(1.08); }
+.reel:hover .reel__play::after, .reel:focus-visible .reel__play::after { border-left-color: var(--paper); }
+.reel:hover .reel__ring { animation-duration: 12s; }
+@keyframes reel-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .reel__ring { animation: none; } }
+
+.reel-dialog { width: min(1120px, calc(100vw - 2 * var(--pad))); max-width: none; padding: 0; border: 1px solid var(--paper); background: var(--ink); color: var(--paper); }
+.reel-dialog::backdrop { background: rgba(26, 26, 26, 0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.reel-dialog__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px 12px 20px; border-bottom: 1px solid var(--line-dark); }
+.reel-dialog__close { font-size: 15px; font-weight: 500; line-height: 18px; padding: 6px 4px; }
+.reel-dialog__close:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
+.reel-dialog video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); }
+
 .feature-card { display: flex; flex-direction: column; border: 1px solid var(--ink); }
 .feature-card__media { position: relative; height: 277px; }
 .feature-card__media img { width: 100%; height: 100%; object-fit: cover; }
@@ -296,6 +332,10 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .feature-card--wide .feature-card__media { height: 320px; }
 .feature-card--wide .feature-card__body { gap: 20px; }
 
+/* ---------- Wiersze wjeżdżające „schodkami” (postęp --slide podaje assets/rows.js) ---------- */
+main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
+.rows :is(.service, .faq__item, .timeline li) { translate: calc(var(--slide, 0) * var(--slide-max)) 0; transition: translate .15s linear; }
+
 /* ---------- Stats + clients ---------- */
 .stats__row { display: flex; border-block: 1px solid var(--ink); }
 .stat { flex: 1 1 0; display: flex; flex-direction: column; gap: 12px; padding: 24px 32px; border-right: 1px solid var(--ink); }
@@ -312,6 +352,8 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .clients--top { border-top: 1px solid var(--ink); border-bottom: 0; }
 .clients__label { flex-shrink: 0; color: var(--muted); font-family: var(--inter); font-size: 14px; line-height: 18px; letter-spacing: 0.04em; text-transform: uppercase; }
 .clients__list { display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 18px; font-weight: 500; line-height: 22px; }
+.clients__marquee, .clients__track { display: contents; }
+.clients__list[aria-hidden="true"] { display: none; }
 
 /* ---------- Services accordion (dark) ---------- */
 .services { gap: 40px; }
@@ -426,7 +468,7 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .about__photo { flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; width: 420px; }
 .about--home { gap: 80px; }
 .about--home .about__intro { gap: 12px; }
-.about__frame { position: relative; aspect-ratio: 3 / 4; overflow: clip; mix-blend-mode: luminosity; }
+.about__frame { position: relative; aspect-ratio: 3 / 4; overflow: clip; }
 .about__frame img { position: absolute; top: -12.86%; left: -5.95%; width: 111.9%; max-width: none; height: 125.71%; object-fit: cover; }
 .about__caption { display: flex; justify-content: space-between; gap: 16px; }
 .about__content { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 40px; padding-block: 20px; min-width: 0; }
@@ -473,6 +515,11 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .faq__icon::before, .faq__icon::after { content: ""; position: absolute; top: 9px; left: 0; width: 100%; height: 2px; background: currentColor; }
 .faq__icon::after { rotate: 90deg; }
 details[open] .faq__icon::after { display: none; }
+@supports (interpolate-size: allow-keywords) {
+  .service, .faq__item { interpolate-size: allow-keywords; }
+  .service::details-content, .faq__item::details-content { height: 0; overflow: clip; transition: height .32s cubic-bezier(.2, .7, .2, 1), content-visibility .32s allow-discrete; }
+  .service[open]::details-content, .faq__item[open]::details-content { height: auto; }
+}
 
 /* ---------- Experiments ---------- */
 .exp-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
@@ -553,7 +600,46 @@ details[open] .faq__icon::after { display: none; }
   .dark { gap: 40px; }
   .page-head__lead, .split__aside, .faq__intro, .cs-head__main .h1 { width: auto; }
   .hero__copy, .hero__feature { flex: none; }
-  .hero__lead { font-size: 18px; }
+
+  /* Hero na telefonie: status zaraz pod tekstem, koło nachodzi na ten blok od prawej,
+     a przycisk do case studies siedzi na stałe przy dolnej krawędzi ekranu. */
+  .hero { gap: 0; padding-bottom: 20px; overflow-x: clip; }
+  .hero__copy { gap: 16px; }
+  .hero__lead { font-size: 16px; line-height: 1.5; }
+  .hero__cta { padding-top: 0; }
+  .hero__cta .btn {
+    position: fixed; left: var(--pad); right: var(--pad); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+    justify-content: center; height: 52px; box-shadow: 0 0 0 1px var(--paper);
+  }
+  .hero__cta .btn:hover { background: var(--paper); color: var(--ink); }
+  /* Przycisk wjeżdża dopiero po lekkim przewinięciu (klasa z reel.js; bez JS jest widoczny od razu). */
+  .js .hero__cta .btn { opacity: 0; translate: 0 14px; pointer-events: none; transition: opacity .25s ease, translate .3s cubic-bezier(.2, .7, .2, 1), background-color .15s, color .15s; }
+  .js.scrolled .hero__cta .btn { opacity: 1; translate: none; pointer-events: auto; }
+  body:has(.hero__cta) .footer__bottom { padding-bottom: 104px; }
+  .hero__feature--reel { justify-content: flex-end; margin: -10px -22px 0 0; }
+  .reel { width: 264px; max-width: none; flex-shrink: 0; }
+  .reel__ring text { font-size: 15px; }
+  .reel__play { width: 52px; height: 52px; }
+
+  /* Mikrointerakcja przy przewijaniu: kolejny kafelek nasuwa się na poprzedni. */
+  main { --slide-max: 36%; }
+  .stat { position: sticky; top: var(--top); background: var(--surface); box-shadow: -1px 0 0 var(--ink); }
+  .stat + .stat { margin-top: -1px; border-top: 1px solid var(--ink); }
+  .stat:nth-child(2) { top: calc(var(--top) + 10px); }
+  .stat:nth-child(3) { top: calc(var(--top) + 20px); }
+  .stat:nth-child(4) { top: calc(var(--top) + 30px); }
+  .stat:nth-child(5) { top: calc(var(--top) + 40px); }
+  .rows .stat { translate: calc(var(--slide, 0) * 40%) 0; transition: translate .15s linear; }
+  .stats__row { overflow-x: clip; }
+  .service:not([open]) { position: sticky; top: var(--top); background: var(--ink); }
+  .faq__item:not([open]) { position: sticky; top: var(--top); background: var(--paper); }
+
+  /* Nazwy firm w jednej linii, jadą w prawo. */
+  .clients { overflow: hidden; }
+  .clients__marquee { display: block; align-self: stretch; margin-inline: calc(-1 * var(--pad)); overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .clients__track { display: flex; width: max-content; animation: clients-right 34s linear infinite; }
+  .clients__list, .clients__list[aria-hidden="true"] { display: flex; flex-wrap: nowrap; gap: 0 36px; padding-right: 36px; white-space: nowrap; }
   .page-head--list { gap: 16px; padding-block: 40px 24px; }
   .page-head--halves .page-head__lead { flex: none; }
 
@@ -564,7 +650,6 @@ details[open] .faq__icon::after { display: none; }
   .card:last-child { border-bottom: 0; }
   .stats--home .stat, .stats--home .stat:first-child, .stats--home .stat:last-child { padding-inline: var(--pad); }
   .clients { flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 24px; }
-  .clients__list { gap: 8px 24px; }
 
   .service__head { padding-right: 0; }
   .service__num, .service__title { font-size: 22px; line-height: 28px; }
@@ -629,7 +714,19 @@ details[open] .faq__icon::after { display: none; }
   .btn--sm.btn--solid { padding-inline: 14px; }
 }
 
+@keyframes clients-right { from { translate: -50% 0; } to { translate: 0 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .clients__track { animation: none; }
+  .clients__marquee { -webkit-mask-image: none; mask-image: none; margin-inline: 0; }
+  .clients__track, .clients__marquee { display: contents; }
+  .clients__list { flex-wrap: wrap; white-space: normal; gap: 8px 24px; padding-right: 0; }
+  .clients__list[aria-hidden="true"] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }

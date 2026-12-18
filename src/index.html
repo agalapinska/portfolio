@@ -1,4 +1,5 @@
     <script>
+      document.documentElement.classList.add('js');
       // Animacja wejścia: bez niej (brak JS, ograniczony ruch) hero wygląda od razu docelowo.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('intro');
@@ -6,9 +7,7 @@
       }
     </script>
     <section class="hero">
-      <div class="hero-intro" aria-hidden="true">
-        <div class="dither" data-dither="ripple,4x4,2.4,1.3,0.05,2066680.42"><img src="assets/dither-hero.png" alt=""></div>
-      </div>
+      <div class="hero-intro" aria-hidden="true"></div>
       <div class="hero__copy">
         <div class="hero__text">
           <h1 class="h1">Zadaję <em>pytania</em> <br>i pokazuję <em>kierunek</em>.</h1>
@@ -19,18 +18,25 @@
           <p class="status">[<span class="status__dot" aria-hidden="true"></span>otwarta na nowe projekty]</p>
         </div>
       </div>
-      <div class="hero__feature">
-        <a class="feature-card" href="case-formularz.html">
-          <div class="feature-card__media">
-            <div class="dither" data-dither="ripple,4x4,2.4,1.3,0.05,2066680.42"><img src="assets/dither-hero.png" alt="" width="912" height="554"></div>
-            <span class="feature-card__badge">Obejrzyj</span>
-          </div>
-          <div class="feature-card__body">
-            <h2>Czasami to nie formularz jest <em>problemem</em></h2>
-            <span class="feature-card__link">Czytaj case study →</span>
-          </div>
+      <div class="hero__feature hero__feature--reel">
+        <a class="reel" href="assets/reel/reel.mp4" aria-haspopup="dialog" aria-controls="reel-dialog" aria-label="Obejrzyj shoty z projektów (nagranie, 22 s)">
+          <svg class="reel__ring" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+            <defs><path id="reel-path" d="M200,200 m-174,0 a174,174 0 1,1 348,0 a174,174 0 1,1 -348,0"/></defs>
+            <text><textPath href="#reel-path" textLength="1090" lengthAdjust="spacing">OBEJRZYJ SHOTY Z PROJEKTÓW —&#160;OBEJRZYJ SHOTY Z PROJEKTÓW —&#160;</textPath></text>
+          </svg>
+          <span class="reel__disc">
+            <video class="reel__video" src="assets/reel/reel-preview.mp4" poster="assets/reel/reel-preview.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+            <span class="reel__play" aria-hidden="true"></span>
+          </span>
         </a>
       </div>
+      <dialog class="reel-dialog" id="reel-dialog" aria-label="Shoty z projektów">
+        <div class="reel-dialog__bar">
+          <span class="eyebrow">Shoty z projektów · 22 s</span>
+          <button class="reel-dialog__close" type="button">Zamknij <span aria-hidden="true">✕</span></button>
+        </div>
+        <video src="assets/reel/reel.mp4" poster="assets/reel/reel-poster.jpg" width="1280" height="720" controls loop muted playsinline preload="none"></video>
+      </dialog>
     </section>
 
     <section class="stats stats--home" aria-label="W liczbach">
@@ -59,7 +65,7 @@
         <p>Ja pokazuję Ci, jak wykorzystać wiedzę o Twoich użytkownikach, żeby budować produkty.</p>
       </div>
       <div class="services__list">
-        <details class="service" open>
+        <details class="service">
           <summary class="service__head">
             <span class="service__num">01</span>
             <h3 class="service__title">Badania eksploracyjne</h3>
@@ -81,7 +87,7 @@
             </div>
           </div>
         </details>
-        <details class="service" open>
+        <details class="service">
           <summary class="service__head">
             <span class="service__num">02</span>
             <h3 class="service__title">Testy użyteczności i ewaluacja</h3>
@@ -103,7 +109,7 @@
             </div>
           </div>
         </details>
-        <details class="service" open>
+        <details class="service">
           <summary class="service__head">
             <span class="service__num">03</span>
             <h3 class="service__title">Synteza i wdrożenie</h3>
@@ -127,7 +133,7 @@
             </div>
           </div>
         </details>
-        <details class="service" open>
+        <details class="service">
           <summary class="service__head">
             <span class="service__num">04</span>
             <h3 class="service__title">Od wniosku do projektu</h3>
@@ -150,7 +156,7 @@
             </div>
           </div>
         </details>
-        <details class="service" open>
+        <details class="service">
           <summary class="service__head">
             <span class="service__num">05</span>
             <h3 class="service__title">AI w badaniach i prototypowaniu</h3>
@@ -215,27 +221,27 @@
         <p class="text w-360">Odpowiedzi na pytania, które najczęściej słyszę od rekruterów i liderów produktu.</p>
       </div>
       <div class="faq__list">
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary><span>Czym się zajmuję?</span><i class="faq__icon" aria-hidden="true"></i></summary>
           <p class="text">Systemami i złożonymi usługami, które dzieją się na wielu płaszczyznach naraz, często na styku świata cyfrowego i fizycznego. Przykłady z tego dokumentu: dane produktowe w organizacji standardów danych, zgłoszenie sprawy u ubezpieczyciela, usługa opiekuna w banku, urządzenia do kontroli biletów czy ścieżka pacjenta.</p>
         </details>
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary><span>Jakiej roli szukam?</span><i class="faq__icon" aria-hidden="true"></i></summary>
           <p class="text">Roli Product Designera z elementami badań w produkcie B2C. Chcę móc podejmować decyzje na podstawie badań jakościowych i ilościowych, a obok tego porządkować proces: narzędzia, repozytorium i komunikację wyników. Najbliżej mi do fintechu, bankowości i inwestycji.</p>
         </details>
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary><span>Jak łączę badania z budowaniem produktu?</span><i class="faq__icon" aria-hidden="true"></i></summary>
           <p class="text">Roli UX Researcher z elementami ResearchOps w produkcie B2C. Chcę samodzielnie prowadzić badania jakościowe i ilościowe, a obok tego porządkować proces: narzędzia, repozytorium i komunikację wyników. Najbliżej mi do fintechu, bankowości i inwestycji.</p>
         </details>
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary><span>Jakimi metodami pracuję najczęściej?</span><i class="faq__icon" aria-hidden="true"></i></summary>
           <p class="text">Roli UX Researcher z elementami ResearchOps w produkcie B2C. Chcę samodzielnie prowadzić badania jakościowe i ilościowe, a obok tego porządkować proces: narzędzia, repozytorium i komunikację wyników. Najbliżej mi do fintechu, bankowości i inwestycji.</p>
         </details>
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary><span>Jak pokazuję wpływ badań na biznes?</span><i class="faq__icon" aria-hidden="true"></i></summary>
           <p class="text">Roli UX Researcher z elementami ResearchOps w produkcie B2C. Chcę samodzielnie prowadzić badania jakościowe i ilościowe, a obok tego porządkować proces: narzędzia, repozytorium i komunikację wyników. Najbliżej mi do fintechu, bankowości i inwestycji.</p>
         </details>
-        <details class="faq__item" open>
+        <details class="faq__item">
           <summary><span>Jak pracuję z zespołem produktowym i developerami?</span><i class="faq__icon" aria-hidden="true"></i></summary>
           <p class="text">Roli UX Researcher z elementami ResearchOps w produkcie B2C. Chcę samodzielnie prowadzić badania jakościowe i ilościowe, a obok tego porządkować proces: narzędzia, repozytorium i komunikację wyników. Najbliżej mi do fintechu, bankowości i inwestycji.</p>
         </details>

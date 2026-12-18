@@ -11,7 +11,7 @@ import re
 ROOT = Path(__file__).parent
 EMAIL = "agata.kreczkowska@gmail.com"
 # Wersja w adresach styli i skryptu: przeglądarka nie pokaże starej kopii z pamięci.
-VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("styles.css", "assets/dither.js", "assets/nav.js"))).hexdigest()[:8]
+VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("styles.css", "assets/dither.js", "assets/nav.js", "assets/reel.js", "assets/rows.js"))).hexdigest()[:8]
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
 LINKEDIN_URL = "https://www.linkedin.com/in/akreczkowska"
 
@@ -165,6 +165,12 @@ def partials():
             parts[name] = ""
         elif name:
             parts[name] += line
+    # nazwy firm: na telefonie lista jedzie w jednej linii, więc dostaje drugą kopię (tylko dla oka),
+    # żeby pętla nie miała przerwy
+    ul = re.search(r'[ \t]*<ul class="clients__list">.*?</ul>\n', parts["clients"], re.S).group(0)
+    copy = ul.replace('<ul class="clients__list">', '<ul class="clients__list" aria-hidden="true">')
+    parts["clients"] = parts["clients"].replace(
+        ul, f'        <div class="clients__marquee"><div class="clients__track">\n{ul}{copy}        </div></div>\n')
     # lista case studies: pierwszy projekt jest tam wyróżnioną kartą, reszta idzie zwykłymi kartami
     parts["cases-rest"] = parts["cases"].split("</article>", 1)[1].lstrip("\n")
     parts.update({"cta": CTA, "cta-home": CTA_HOME, "email": EMAIL, "cv": CV_URL, "linkedin": LINKEDIN_URL})
@@ -199,6 +205,7 @@ def render(name, title, desc, active, announce):
   <link rel="stylesheet" href="case-study.css">{own_css}
 </head>
 <body>
+  <div class="top">
 {ANNOUNCE if announce else ""}
   <header class="nav">
     <a class="logo" href="index.html" aria-label="Kręczkowska — strona główna">Kręczko<em>w</em>ska</a>
@@ -210,6 +217,7 @@ def render(name, title, desc, active, announce):
       <a class="btn btn--solid btn--sm" href="mailto:{EMAIL}">Porozmawiajmy</a>
     </div>
   </header>
+  </div>
 
   <main>
 {body.rstrip()}
@@ -244,6 +252,8 @@ def render(name, title, desc, active, announce):
   </footer>
   <script defer src="assets/dither.js?v={VER}"></script>
   <script defer src="assets/nav.js?v={VER}"></script>
+  <script defer src="assets/reel.js?v={VER}"></script>
+  <script defer src="assets/rows.js?v={VER}"></script>
 </body>
 </html>
 """
