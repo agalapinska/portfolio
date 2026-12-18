@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=b70176f0">
+  <link rel="stylesheet" href="styles.css?v=01c6cdbb">
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="case-nieruchomosci.css">
 </head>
@@ -20,10 +20,60 @@
   <header class="nav">
     <a class="logo" href="index.html" aria-label="Kręczkowska — strona główna">Kręczko<em>w</em>ska</a>
     <nav class="nav__links" aria-label="Główna nawigacja">
-      <a href="case-studies.html" aria-current="page">Case studies</a>
+      <a href="case-studies.html" aria-current="page" data-mega="mega-cases" aria-controls="mega-cases" aria-expanded="false">Case studies</a>
+      <div class="mega" id="mega-cases" hidden>
+        <div class="mega__links">
+          <a href="case-studies.html">Case studies<sup>6</sup></a>
+          <a href="case-studies.html#pozostale">Pozostałe projekty</a>
+          <a href="referencje.html">Referencje</a>
+        </div>
+        <a class="mega__feature" href="case-bank.html">
+          <div class="dither dither--dark" data-dither="wave,8x8,2.4,2.24,0.21,2228709.56"></div>
+          <span class="mega__caption">
+            <span class="label">Case study · Bankowość</span>
+            <span class="mega__caption-title">Najpierw usługa, potem produkt <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <figure class="mega__quote mega__glass">
+          <blockquote>„Współpraca z nią należy do czystej przyjemności. Nie stara się narzucać swojego rozwiązania na siłę, a zamiast tego stara się zrozumieć drugą stronę i idące za tym ograniczenia w projektowaniu.”</blockquote>
+          <figcaption><span class="mega__name">Piotr Wiatr</span><span class="label">Lead Software Engineer/Sportdata</span></figcaption>
+        </figure>
+        <div class="mega__stats mega__glass">
+          <div class="mega__stat"><p class="mega__value">8 lat</p><p class="mega__note">w badaniach i projektowaniu produktów fizycznych i cyfrowych</p></div>
+          <div class="mega__stat"><p class="mega__value">200h +</p><p class="mega__note">rozmów z użytkownikami i klientami</p></div>
+        </div>
+      </div>
       <a href="o-mnie.html">O mnie</a>
       <a href="#kontakt">Kontakt</a>
-      <a href="eksperymenty.html">Eksperymenty</a>
+      <a href="eksperymenty.html" data-mega="mega-exp" aria-controls="mega-exp" aria-expanded="false">Eksperymenty</a>
+      <div class="mega mega--exp" id="mega-exp" hidden>
+        <div class="mega__links">
+          <a href="eksperymenty.html">Eksperymenty<sup>4</sup></a>
+          <a href="eksperymenty.html#jak">Jak eksperymentuję</a>
+        </div>
+        <div class="mega__tiles mega__glass">
+          <a class="mega__tile" href="https://agalapinska.github.io/panel-ceramika/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>01</span><span class="muted">Prototyp · Next.js · shadcn/ui</span></span>
+            <span class="mega__tile-title">Panel Ceramika</span>
+            <span class="mega__go">Zobacz <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="https://agalapinska.github.io/ogrod-od-zera/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>02</span><span class="muted">Przewodnik · Treść · AI</span></span>
+            <span class="mega__tile-title">Ogród od zera</span>
+            <span class="mega__go">Zobacz <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="https://agalapinska.github.io/budzet-domowy/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>03</span><span class="muted">Narzędzie · Dashboard · HTML</span></span>
+            <span class="mega__tile-title">Budżet domowy</span>
+            <span class="mega__go">Zobacz <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="https://agalapinska.github.io/wedding-todo/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>04</span><span class="muted">Narzędzie · Lista zadań</span></span>
+            <span class="mega__tile-title">Ślubna lista zadań</span>
+            <span class="mega__go">Zobacz <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--outline btn--sm nav__cv" href="assets/Agata_Kreczkowska_CV.pdf"><span class="u">CV (PDF)</span> ↗</a>
@@ -215,6 +265,7 @@
       <span>Polityka prywatności</span>
     </div>
   </footer>
-  <script defer src="assets/dither.js?v=b70176f0"></script>
+  <script defer src="assets/dither.js?v=01c6cdbb"></script>
+  <script defer src="assets/nav.js?v=01c6cdbb"></script>
 </body>
 </html>

@@ -58,7 +58,7 @@ h1 em, h2 em, h3 em, .logo em, .serif {
 .muted { color: var(--muted); }
 .u { text-decoration: underline 1px; text-underline-position: from-font; }
 .link { font-size: 16px; font-weight: 500; line-height: 20px; }
-a.link:hover, .nav__links a:hover, .footer__links a:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
+a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
 .w-480 { max-width: 480px; }
 .w-360 { max-width: 360px; }
 
@@ -114,9 +114,93 @@ a.link:hover, .nav__links a:hover, .footer__links a:hover { text-decoration: und
 }
 .logo { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; line-height: 32px; }
 .nav__links { display: flex; gap: 36px; font-size: 16px; line-height: 20px; }
-.logo, .nav__links a { white-space: nowrap; }
-.nav__links a[aria-current="page"] { text-decoration: underline 1px; text-underline-offset: 6px; }
+.logo, .nav__links > a { white-space: nowrap; }
+.nav__links > a[aria-current="page"] { text-decoration: underline 1px; text-underline-offset: 6px; }
+.nav__links > a[aria-expanded="true"] { text-decoration: underline 1px; text-underline-offset: 6px; }
 .nav__actions { display: flex; align-items: center; gap: 20px; }
+
+/* ---------- Panel pod nawigacją (po najechaniu na „Case studies” i „Eksperymenty”) ---------- */
+/* Lewa kolumna i kafel są prawie kryjące. Prawa część to szkło: rozmywa to, co pod spodem,
+   więc ruch ditheringu z hero widać tylko jako miękką, wolno płynącą plamę. */
+.nav { position: relative; z-index: 30; }
+.mega {
+  --glass: rgba(239, 236, 230, 0.6);      /* krycie szkła: mniej = wyraźniejszy ruch pod spodem */
+  --glass-blur: 22px;                      /* rozmycie: więcej = spokojniej */
+  --hair: rgba(26, 26, 26, 0.16);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: minmax(264px, 24%) minmax(0, 1fr) minmax(0, 1.3fr) minmax(210px, 18%);
+  min-height: 340px;
+  margin-top: 1px;
+  border-bottom: 1px solid var(--ink);
+  background: rgba(239, 236, 230, 0.97);
+  box-shadow: 0 24px 40px -32px rgba(26, 26, 26, 0.22);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .18s ease, transform .24s cubic-bezier(.2, .7, .2, 1);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .mega {
+    background: none;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  }
+}
+.mega[hidden] { display: none; }
+.mega.is-open { opacity: 1; transform: none; }
+.mega--exp { grid-template-columns: minmax(264px, 24%) minmax(0, 1fr); }
+
+.mega__links { display: flex; flex-direction: column; gap: 14px; padding: 36px 24px 36px var(--pad); background: rgba(239, 236, 230, 0.96); }
+.mega__links a { align-self: flex-start; font-size: 30px; font-weight: 500; letter-spacing: -0.025em; line-height: 38px; }
+.mega__links a:hover, .mega__links a:focus-visible { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 32px; letter-spacing: -0.01em; }
+.mega__links sup { margin-left: 4px; font-family: var(--sans); font-style: normal; font-size: 12px; font-weight: 500; letter-spacing: 0; line-height: 1; vertical-align: 16px; }
+
+.mega__feature { display: flex; flex-direction: column; min-width: 0; border-inline: 1px solid var(--ink); background: var(--paper); }
+.mega__feature .dither { flex: 1; height: auto; min-height: 200px; }
+.mega__caption { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; border-top: 1px solid var(--ink); }
+.mega__caption-title { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; line-height: 24px; }
+.mega__feature:hover .mega__caption-title { text-decoration: underline 1px; text-underline-offset: 4px; }
+
+/* Szkło: delikatny połysk od góry i cienkie linie zamiast pełnych obramowań. */
+.mega__glass {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 38%),
+    var(--glass);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.mega__quote { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 36px 40px; min-width: 0; }
+.mega__quote blockquote { color: var(--ink); font-family: var(--inter); font-style: italic; font-weight: 300; font-size: clamp(17px, 1.6vw, 20px); letter-spacing: 0.005em; line-height: 1.45; }
+.mega__quote figcaption { display: flex; flex-direction: column; gap: 6px; }
+.mega__name { font-size: 16px; font-weight: 500; line-height: 20px; }
+.mega__stats { display: flex; flex-direction: column; border-left: 1px solid var(--hair); }
+.mega__stat { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 24px var(--pad) 24px 28px; }
+.mega__stat + .mega__stat { border-top: 1px solid var(--hair); }
+.mega__value { font-size: 36px; font-weight: 500; letter-spacing: -0.03em; line-height: 40px; }
+.mega__note { color: var(--body); font-family: var(--inter); font-size: 14px; line-height: 1.45; }
+
+.mega__tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 1px solid var(--ink); }
+.mega__tile { display: flex; flex-direction: column; gap: 12px; padding: 36px 28px; min-width: 0; transition: background-color .15s; }
+.mega__tile + .mega__tile { border-left: 1px solid var(--hair); }
+.mega__tile:hover, .mega__tile:focus-visible { background: rgba(239, 236, 230, 0.6); }
+.mega__tile-title { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 28px; }
+.mega__go { margin-top: auto; font-size: 15px; font-weight: 500; line-height: 18px; }
+.mega__tile:hover .mega__go { text-decoration: underline 1px; text-underline-offset: 4px; }
+
+@media (max-width: 1100px) {
+  .mega { grid-template-columns: minmax(240px, 26%) minmax(0, 1fr) minmax(0, 1.3fr); }
+  .mega__stats { display: none; }
+  .mega--exp { grid-template-columns: minmax(240px, 26%) minmax(0, 1fr); }
+  .mega__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mega__tile:nth-child(3) { border-left: 0; }
+  .mega__tile:nth-child(n+3) { border-top: 1px solid var(--hair); }
+  .mega__tile { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mega { transform: none; transition: opacity .12s ease; }
+}
 
 /* ---------- Shared layout ---------- */
 .page-head {

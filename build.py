@@ -6,11 +6,12 @@ Treść stron edytuj w src/, a nie w plikach .html w katalogu głównym.
 """
 from pathlib import Path
 import hashlib
+import re
 
 ROOT = Path(__file__).parent
 EMAIL = "agata.kreczkowska@gmail.com"
 # Wersja w adresach styli i skryptu: przeglądarka nie pokaże starej kopii z pamięci.
-VER = hashlib.md5((ROOT / "styles.css").read_bytes() + (ROOT / "assets/dither.js").read_bytes()).hexdigest()[:8]
+VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("styles.css", "assets/dither.js", "assets/nav.js"))).hexdigest()[:8]
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
 LINKEDIN_URL = "https://www.linkedin.com/in/akreczkowska"
 
@@ -76,12 +77,79 @@ CTA_HOME = cta("Zespół <em>nie wie, co</em> zrobić?",
                "Opowiedz mi o nim, a ja Wam pomogę znaleźć drogę.")
 
 
-def nav_links(active, indent, links=NAV):
+# Panel rozwijany po najechaniu na pozycję menu: plik strony -> identyfikator panelu.
+MEGA = {"case-studies.html": "mega-cases", "eksperymenty.html": "mega-exp"}
+
+# Case study pokazywane w panelu „Case studies” (okładka jak na liście).
+MEGA_CASE = {
+    "href": "case-bank.html",
+    "label": "Case study · Bankowość",
+    "title": "Najpierw usługa, potem produkt",
+    "dither": "wave,8x8,2.4,2.24,0.21,2228709.56",
+}
+
+
+def nav_links(active, indent, links=NAV, panels=None):
     out = []
     for href, label in links:
         cur = ' aria-current="page"' if href == active else ""
-        out.append(f'{indent}<a href="{href}"{cur}>{label}</a>')
+        pid = MEGA.get(href) if panels else None
+        ctl = f' data-mega="{pid}" aria-controls="{pid}" aria-expanded="false"' if pid else ""
+        out.append(f'{indent}<a href="{href}"{cur}{ctl}>{label}</a>')
+        if pid:
+            out.append(panels[pid])
     return "\n".join(out)
+
+
+def mega_panels(parts, n_cases):
+    """Panele pod nawigacją. Treść bierze się z istniejących fragmentów
+    (referencje, liczby, lista eksperymentów), żeby nie trzymać jej w dwóch miejscach."""
+    # cytat: druga, krótsza referencja z src/_partials.html
+    q = re.findall(r'<blockquote>(.*?)</blockquote>.*?<span class="h4">(.*?)</span>.*?<span class="quote__role">(.*?)</span>',
+                   parts["quotes"], re.S)[1]
+    stats = re.findall(r'<p class="stat__value">(.*?)</p>\s*<p class="stat__label">(.*?)</p>', parts["stats"], re.S)
+    stats = [stats[0], stats[-1]]
+    exps = re.findall(r'<a class="exp" href="(.*?)".*?<span>(\d+)</span><span class="muted">(.*?)</span>.*?<h2 class="h3">(.*?)</h2>',
+                      (ROOT / "src/eksperymenty.html").read_text(encoding="utf-8"), re.S)
+    c = MEGA_CASE
+    stat_html = "\n".join(
+        f'          <div class="mega__stat"><p class="mega__value">{v}</p><p class="mega__note">{l}</p></div>' for v, l in stats)
+    tiles = "\n".join(f"""          <a class="mega__tile" href="{href}" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>{num}</span><span class="muted">{tags}</span></span>
+            <span class="mega__tile-title">{name}</span>
+            <span class="mega__go">Zobacz <span aria-hidden="true">↗</span></span>
+          </a>""" for href, num, tags, name in exps)
+    cases = f"""      <div class="mega" id="mega-cases" hidden>
+        <div class="mega__links">
+          <a href="case-studies.html">Case studies<sup>{n_cases}</sup></a>
+          <a href="case-studies.html#pozostale">Pozostałe projekty</a>
+          <a href="referencje.html">Referencje</a>
+        </div>
+        <a class="mega__feature" href="{c['href']}">
+          <div class="dither dither--dark" data-dither="{c['dither']}"></div>
+          <span class="mega__caption">
+            <span class="label">{c['label']}</span>
+            <span class="mega__caption-title">{c['title']} <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <figure class="mega__quote mega__glass">
+          <blockquote>{q[0]}</blockquote>
+          <figcaption><span class="mega__name">{q[1]}</span><span class="label">{q[2]}</span></figcaption>
+        </figure>
+        <div class="mega__stats mega__glass">
+{stat_html}
+        </div>
+      </div>"""
+    exp = f"""      <div class="mega mega--exp" id="mega-exp" hidden>
+        <div class="mega__links">
+          <a href="eksperymenty.html">Eksperymenty<sup>{len(exps)}</sup></a>
+          <a href="eksperymenty.html#jak">Jak eksperymentuję</a>
+        </div>
+        <div class="mega__tiles mega__glass">
+{tiles}
+        </div>
+      </div>"""
+    return {"mega-cases": cases, "mega-exp": exp}
 
 
 def partials():
@@ -105,7 +173,9 @@ def partials():
 
 def render(name, title, desc, active, announce):
     body = (ROOT / "src" / name).read_text(encoding="utf-8")
-    for key, value in partials().items():
+    parts = partials()
+    panels = mega_panels(parts, len(case_pages()))
+    for key, value in parts.items():
         body = body.replace("{{" + key + "}}", value.rstrip("\n"))
     assert "{{" not in body, f"nieznany fragment w {name}"
     t = title.replace("&", "&amp;")
@@ -133,7 +203,7 @@ def render(name, title, desc, active, announce):
   <header class="nav">
     <a class="logo" href="index.html" aria-label="Kręczkowska — strona główna">Kręczko<em>w</em>ska</a>
     <nav class="nav__links" aria-label="Główna nawigacja">
-{nav_links(active, "      ")}
+{nav_links(active, "      ", panels=panels)}
     </nav>
     <div class="nav__actions">
       <a class="btn btn--outline btn--sm nav__cv" href="{CV_URL}"><span class="u">CV (PDF)</span> ↗</a>
@@ -173,6 +243,7 @@ def render(name, title, desc, active, announce):
     </div>
   </footer>
   <script defer src="assets/dither.js?v={VER}"></script>
+  <script defer src="assets/nav.js?v={VER}"></script>
 </body>
 </html>
 """
