@@ -51,3 +51,36 @@ if (triggers.length) {
     if (header.contains(document.activeElement)) t.focus({ preventScroll: true });
   });
 }
+
+// Pasek nad nawigacją: chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę
+// i zawsze na samej górze strony. Sam ruch (z easingiem) jest w CSS, tu tylko klasa.
+const bar = document.querySelector('.announce');
+if (bar) {
+  const root = document.documentElement;
+  const SLOP = 10;                    // tyle px w jedną stronę, zanim uznamy to za zmianę kierunku
+  let last = Math.max(0, window.scrollY);
+  let turn = last;                    // miejsce, w którym ostatnio zmienił się kierunek
+  let dir = 0;
+  let hidden = false;
+  let queued = false;
+
+  const set = (h) => {
+    if (h === hidden) return;
+    hidden = h;
+    root.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+    root.classList.toggle('bar-hidden', h);
+  };
+  const update = () => {
+    queued = false;
+    const y = Math.max(0, window.scrollY);
+    const d = Math.sign(y - last);
+    if (d && d !== dir) { dir = d; turn = last; }
+    last = y;
+    if (y <= bar.offsetHeight || document.activeElement === bar) set(false);
+    else if (y - turn > SLOP) set(true);
+    else if (turn - y > SLOP) set(false);
+  };
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  bar.addEventListener('focus', () => set(false));   // z klawiatury pasek zawsze wraca na ekran
+  update();
+}

@@ -17,8 +17,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--top); }
 /* Wysokość przypiętej góry strony (pasek + nawigacja): od niej liczą się kotwice i przypięte kafle. */
-:root { --top: 76px; }
+/* Zarejestrowana jako długość, żeby dało się ją płynnie animować, gdy pasek się chowa. */
+@property --top { syntax: "<length>"; inherits: true; initial-value: 76px; }
+:root { --top: 76px; --top-ease: .42s cubic-bezier(.2, .7, .2, 1); transition: --top var(--top-ease); }
 :root:has(.announce) { --top: 112px; }
+:root.bar-hidden:has(.announce) { --top: 76px; }
 
 body {
   margin: 0;
@@ -93,7 +96,9 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 /* ---------- Announcement + nav ---------- */
 /* Góra strony jest zawsze przypięta. Szkło: lekko przezroczyste tło + rozmycie tego, co pod spodem.
    Szkło nawigacji siedzi w ::before, żeby panele menu (też ze szkła) nadal rozmywały stronę. */
-.top { position: sticky; top: 0; z-index: 30; --top-glass: rgba(239, 236, 230, 0.66); --top-blur: 16px; }
+.top { position: sticky; top: 0; z-index: 30; --top-glass: rgba(239, 236, 230, 0.66); --top-blur: 16px; transition: translate var(--top-ease); }
+/* Przy przewijaniu w dół pasek wyjeżdża nad ekran, a nawigacja podjeżdża na jego miejsce (klasę ustawia nav.js). */
+.bar-hidden .top { translate: 0 calc(-1 * var(--bar-h, 36px)); }
 .nav::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: var(--top-glass);
