@@ -11,7 +11,7 @@ import re
 ROOT = Path(__file__).parent
 EMAIL = "agata.kreczkowska@gmail.com"
 # Wersja w adresach styli i skryptu: przeglądarka nie pokaże starej kopii z pamięci.
-VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("styles.css", "assets/dither.js", "assets/nav.js", "assets/reel.js", "assets/rows.js"))).hexdigest()[:8]
+VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("styles.css", "assets/dither.js", "assets/nav.js", "assets/reel.js", "assets/rows.js", "assets/compare.js"))).hexdigest()[:8]
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
 LINKEDIN_URL = "https://www.linkedin.com/in/akreczkowska"
 
@@ -254,6 +254,7 @@ def render(name, title, desc, active, announce):
   <script defer src="assets/nav.js?v={VER}"></script>
   <script defer src="assets/reel.js?v={VER}"></script>
   <script defer src="assets/rows.js?v={VER}"></script>
+  <script defer src="assets/compare.js?v={VER}"></script>
 </body>
 </html>
 """

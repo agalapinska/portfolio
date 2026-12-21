@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1727a062">
+  <link rel="stylesheet" href="styles.css?v=985c62bc">
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="case-dane-produktowe.css">
 </head>
@@ -106,177 +106,156 @@
         <div><dt class="label">Warsztaty z</dt><dd class="title">Product owner, VP of Engineering, CEO</dd></div>
       </dl>
 
-      <div class="cs-slots cs-slots--hero">
-        <div class="cs-slot cs-slot--hero">
-          <div class="cs-slot__top">
-            <p class="eyebrow">Animacja · 3&nbsp;sekundy</p>
-            <p class="eyebrow muted">Miejsce na&nbsp;materiał</p>
-          </div>
-          <div class="cs-slot__body">
-            <p class="h4">Stara tabela układa się w&nbsp;dashboard według statusu</p>
-            <p class="cs-slot__desc">Wiersze grupują się według statusu, grupy stają się kolumnami dashboardu, na&nbsp;końcu pojawia się lista 7&nbsp;ostatnio dodanych produktów. Dane wymyślone, kolor zmieniony względem wdrożonej wersji.</p>
-          </div>
-        </div>
-      </div>
-
-      <section class="dark cs-brief">
-        <h2 class="h2">W&nbsp;skrócie: <em>problem, źródło, rozwiązanie, efekt.</em></h2>
-        <div class="cards cs-brief__cards">
-          <div class="card"><p class="cs-brief__text"><span class="cs-brief__label">Zgłoszony problem</span>Tabela produktów wymaga poprawy.</p></div>
-          <div class="card"><p class="cs-brief__text"><span class="cs-brief__label">Źródło problemu</span>Widok pokazuje produkty, a&nbsp;użytkownik szuka statusu.</p></div>
-          <div class="card"><p class="cs-brief__text"><span class="cs-brief__label">Rozwiązanie</span>Dashboard prowadzony przez status.</p></div>
-          <div class="card"><p class="cs-brief__text"><span class="cs-brief__label">Efekt</span>Sprawdzenie statusu: 4&nbsp;kroki → 1.</p></div>
-        </div>
+      <section class="cs-intro">
+        <div><h2 class="h4">O&nbsp;kliencie</h2><p class="text">Organizacja standardów danych prowadzi platformę, w&nbsp;której firmy rejestrują dane swoich produktów, a&nbsp;administratorzy je weryfikują. Nazwa klienta i&nbsp;ekrany są zanonimizowane.</p></div>
+        <div><h2 class="h4">O&nbsp;projekcie</h2><p class="text">Produkty były pokazane jako tabela z&nbsp;listą pozycji i&nbsp;zespół zakładał, że&nbsp;trzeba ją ulepszyć. Zaczęłam od&nbsp;pracy z&nbsp;użytkownikami i&nbsp;zarządem, żeby sprawdzić, czego ludzie naprawdę szukają w&nbsp;tym widoku.</p></div>
       </section>
 
-      <section>
-        <div class="split">
-          <div class="split__aside">
-            <p class="eyebrow muted">Zgłoszony problem</p>
-            <h2 class="h2">Od czego <em>zaczęliśmy</em></h2>
-          </div>
-          <div class="split__main">
-            <p class="h4">Zespół zakładał, że&nbsp;tabelę z&nbsp;listą produktów trzeba ulepszyć.</p>
-            <p class="text">Firmy rejestrują w&nbsp;platformie dane swoich produktów, a&nbsp;administratorzy je weryfikują. Produkty były pokazane jako tabela z&nbsp;listą pozycji.</p>
-            <p class="text">Do&nbsp;statusu produktu prowadziły cztery kroki: wejście, odszukanie tabeli, wejście w&nbsp;produkt i&nbsp;wyszukanie statusu.</p>
-          </div>
-        </div>
-        <div class="cs-slots">
-          <div class="cs-slot">
-            <p class="eyebrow">Grafika</p>
-            <div class="cs-slot__body">
-              <p class="title">Stara tabela z&nbsp;adnotacjami</p>
-              <p class="cs-slot__desc">Zrzut w&nbsp;odcieniach szarości i&nbsp;cztery ponumerowane znaczniki w&nbsp;miejscach kolejnych kroków. Czytający sam widzi problem. Nazwy wymyślone.</p>
-            </div>
-          </div>
-          <div class="cs-slot">
-            <p class="eyebrow">Zdjęcie</p>
-            <div class="cs-slot__body">
-              <p class="title">Tablica warsztatowa</p>
-              <p class="cs-slot__desc">Potrzeby rozpisane na&nbsp;cztery role: osoba publikująca, biznes, odbiorcy danych, panel konfiguracji. Treść zamazana, jedna kartka powiększona.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="split split--line">
-        <div class="split__aside">
-          <p class="eyebrow muted">Proces</p>
-          <h2 class="h2">Jak szukałam <em>odpowiedzi</em></h2>
-          <p class="text w-360">Dzień z&nbsp;użytkownikami, dzień z&nbsp;zarządem, potem trzy iteracje testów.</p>
-        </div>
-        <div class="split__main rows">
-          <div class="row"><span class="row__key">Dzień 1</span><div class="row__body"><h3 class="title">Grupy fokusowe z&nbsp;użytkownikami</h3><p class="text">Użytkownicy szukali statusu produktu w&nbsp;procesie weryfikacji, a&nbsp;tabela była ułożona według produktów.</p></div></div>
-          <div class="row"><span class="row__key">Dzień 2</span><div class="row__body"><h3 class="title">Warsztat z&nbsp;product ownerem, VP of&nbsp;Engineering i&nbsp;CEO</h3><p class="text">Zaprojektowałam go i&nbsp;poprowadziłam sama, po&nbsp;angielsku. Potrzeby rozpisałam osobno dla&nbsp;każdej roli w&nbsp;systemie.</p></div></div>
-          <div class="row"><span class="row__key">Analiza</span><div class="row__body"><h3 class="title">Stary widok rozłożony na&nbsp;części</h3><p class="text">Przy liście statusów postawiłam pytanie, czy wszystkie są potrzebne.</p></div></div>
-          <div class="row"><span class="row__key">Testy</span><div class="row__body"><h3 class="title">Trzy iteracje testów z&nbsp;użytkownikami</h3><p class="text">Sprawdzałam w&nbsp;nich flow i&nbsp;interfejs.</p></div></div>
-        </div>
-      </section>
-
-      <div class="cs-map-wrap">
-        <table class="cs-map">
-          <thead>
-            <tr><th scope="col" class="eyebrow">Ustalenie</th><th scope="col" class="eyebrow">→ Decyzja</th><th scope="col" class="eyebrow">→ Widok</th></tr>
-          </thead>
-          <tbody>
-            <tr><td data-label="Ustalenie">Użytkownik szuka statusu</td><td data-label="→ Decyzja" class="cs-map__decision">Dashboard prowadzony przez status</td><td data-label="→ Widok">Widok startowy</td></tr>
-            <tr><td data-label="Ustalenie">Wiele produktów naraz</td><td data-label="→ Decyzja" class="cs-map__decision">Import masowy</td><td data-label="→ Widok">Kreator importu w&nbsp;4&nbsp;krokach</td></tr>
-            <tr><td data-label="Ustalenie">Ręczne wpisywanie danych</td><td data-label="→ Decyzja" class="cs-map__decision">Dane ze&nbsp;zdjęcia produktu</td><td data-label="→ Widok">Rejestracja w&nbsp;10&nbsp;krótkich krokach</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <section class="dark">
-        <div class="sec-head">
-          <h2 class="h2 w-480">Czego się <em>dowiedzieliśmy</em></h2>
-          <p class="eyebrow">Źródło problemu · 3&nbsp;ustalenia</p>
-        </div>
-        <div class="findings">
-          <div class="finding"><span class="finding__num">01</span><h3 class="finding__title">Wartością jest status produktu.</h3><p class="text">Biblioteka produktów jest narzędziem. Użytkownik chce wiedzieć, na&nbsp;jakim etapie procesu jest produkt, zanim zobaczą go odbiorcy.</p></div>
-          <div class="finding"><span class="finding__num">02</span><h3 class="finding__title">Zawodziła hierarchia informacji.</h3><p class="text">Osoba publikująca potrzebowała przeglądu z&nbsp;lotu ptaka: statusu, wymaganych działań, podpowiedzi następnego kroku i&nbsp;powrotu do&nbsp;przerwanej pracy.</p></div>
-          <div class="finding"><span class="finding__num">03</span><h3 class="finding__title">Status działa jak sygnał społeczny.</h3><p class="text">Użytkownicy boją się, że&nbsp;system ocenia ich kompetencje. Zaproponowałam język, który oddziela jakość danych od&nbsp;kompetencji osoby.</p></div>
-        </div>
-        <p class="pullquote">Zaufanie w&nbsp;takim systemie to&nbsp;pewność operacyjna: jasność, przewidywalność i&nbsp;poczucie kontroli.</p>
-      </section>
-
-      <figure class="cs-visual">
+      <figure class="cs-visual cs-compare">
         <div class="cs-visual__frame">
-          <div class="cs3-flow">
-            <div class="cs3-flow__tracks">
-              <div class="cs3-flow__track">
-                <p class="eyebrow muted">Przed · tabela ułożona według produktów</p>
-                <ol class="cs3-flow__steps">
-                  <li class="cs3-step"><span class="cs3-step__num">1</span><span class="cs3-step__name">Wejście</span></li>
-                  <li class="cs3-step"><span class="cs3-step__num">2</span><span class="cs3-step__name">Odszukanie tabeli</span></li>
-                  <li class="cs3-step"><span class="cs3-step__num">3</span><span class="cs3-step__name">Wejście w&nbsp;produkt</span></li>
-                  <li class="cs3-step"><span class="cs3-step__num">4</span><span class="cs3-step__name">Wyszukanie statusu</span></li>
-                </ol>
-              </div>
-              <div class="cs3-flow__track cs3-flow__track--dark">
-                <p class="eyebrow">Po · dashboard prowadzony przez status</p>
-                <div class="cs3-flow__after">
-                  <ol class="cs3-flow__steps cs3-flow__steps--one">
-                    <li class="cs3-step cs3-step--light"><span class="cs3-step__num">1</span><span class="cs3-step__name">Wejście</span></li>
-                  </ol>
-                  <p class="cs3-flow__note">Po&nbsp;wejściu od&nbsp;razu widać statusy, a&nbsp;w&nbsp;nich produkty.</p>
-                </div>
-              </div>
+          <div class="cs-compare__stage">
+            <img class="cs-compare__img" src="assets/cs3-tabela-przed.webp" width="2400" height="1351" alt="Przed zmianami: katalog produktów jako tabela z&nbsp;kolumnami zdjęcie, numer, opis, marka, kategoria, status i&nbsp;data. Dane w&nbsp;wierszach zamazane." draggable="false">
+            <span class="cs-compare__tag cs-compare__tag--before" aria-hidden="true">Przed</span>
+            <div class="cs-compare__top">
+              <img class="cs-compare__img" src="assets/cs3-dashboard-po.webp" width="2400" height="1351" alt="Po zmianach: dashboard, w&nbsp;którym produkty leżą w&nbsp;kolumnach według statusu: szkic, wstrzymane, do&nbsp;akceptacji, zatwierdzone." draggable="false">
+              <span class="cs-compare__tag" aria-hidden="true">Po</span>
             </div>
-            <div class="cs3-flow__effect">
-              <p class="eyebrow muted">Efekt</p>
-              <div class="cs3-flow__result">
-                <p class="cs3-flow__value">4 → 1</p>
-                <p class="cs3-flow__label">kroków do&nbsp;sprawdzenia statusu produktu</p>
-              </div>
-            </div>
+            <input class="cs-compare__range" type="range" min="0" max="100" step="1" value="50" aria-label="Porównanie ekranów. W prawo: więcej wersji po zmianach, w lewo: więcej wersji sprzed zmian.">
+            <span class="cs-compare__line" aria-hidden="true"><span class="cs-compare__knob"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
           </div>
           <figcaption class="cs-visual__caption">
-            <span>Projekt wdrożony. Efekt policzony w&nbsp;samym rozwiązaniu.</span>
-            <span class="eyebrow muted">Animacja · klatka końcowa</span>
+            <span>Po&nbsp;lewej dashboard prowadzony przez status, po&nbsp;prawej stara tabela produktów. Dane wymyślone, w&nbsp;starej tabeli zamazane.</span>
+            <span class="eyebrow muted">Przesuń, żeby porównać</span>
           </figcaption>
         </div>
       </figure>
 
-      <section>
-        <div class="split cs-split--top-40">
-          <div class="split__aside">
-            <p class="eyebrow muted">Rozwiązanie i&nbsp;efekt</p>
-            <h2 class="h2">Co&nbsp;zespół <em>zrobił inaczej</em></h2>
-          </div>
-          <div class="split__main">
-            <p class="text">Po&nbsp;warsztatach i&nbsp;grupach fokusowych zapadła decyzja o&nbsp;odejściu od&nbsp;widoku tabelarycznego. Zaprojektowałam dashboard z&nbsp;7&nbsp;ostatnio dodanymi produktami i&nbsp;ich statusem, import XLSX/CSV w&nbsp;4&nbsp;krokach oraz rejestrację, w&nbsp;której zdjęcie produktu z&nbsp;kodem kreskowym uzupełnia dane.</p>
-            <p class="text">Projekt został wdrożony. Samouzupełnianie danych wymaga integracji baz, więc kierunek stał się decyzją strategiczną firmy, a&nbsp;jeden produkt rozpoczął budowę ekosystemu połączonych baz danych.</p>
-          </div>
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Proces</p>
+          <h2 class="h2">Jak szukałam <em>odpowiedzi</em></h2>
+          <p class="text">Dzień z&nbsp;użytkownikami, dzień z&nbsp;zarządem, potem trzy iteracje testów.</p>
         </div>
-        <div class="cs-slots cs-slots--tight">
-          <div class="cs-slot">
-            <p class="eyebrow">Interakcja</p>
-            <div class="cs-slot__body">
-              <p class="title">Język statusów</p>
-              <p class="cs-slot__desc">Przełącznik „Dotychczas / Propozycja” zmienia tylko słowa: „Rejected”, „Invalid”, „Error” ustępują językowi, który oddziela dane od&nbsp;osoby.</p>
+        <ol class="cards cs-steps">
+          <li class="card"><p class="cs-steps__key"><span>Dzień 1</span><span>01</span></p><h3 class="title">Grupy fokusowe z&nbsp;użytkownikami</h3><p class="text">Użytkownicy szukali statusu produktu w&nbsp;procesie weryfikacji, a&nbsp;tabela była ułożona według produktów.</p></li>
+          <li class="card"><p class="cs-steps__key"><span>Dzień 2</span><span>02</span></p><h3 class="title">Warsztat z&nbsp;product ownerem, VP of Engineering i&nbsp;CEO</h3><p class="text">Zaprojektowałam go i&nbsp;poprowadziłam sama, po&nbsp;angielsku. Potrzeby rozpisałam osobno dla&nbsp;każdej roli w&nbsp;systemie.</p></li>
+          <li class="card"><p class="cs-steps__key"><span>Analiza</span><span>03</span></p><h3 class="title">Stary widok rozłożony na&nbsp;części</h3><p class="text">Przy liście statusów postawiłam pytanie, czy wszystkie są potrzebne.</p></li>
+          <li class="card"><p class="cs-steps__key"><span>Testy</span><span>04</span></p><h3 class="title">Trzy iteracje testów z&nbsp;użytkownikami</h3><p class="text">Sprawdzałam w&nbsp;nich flow i&nbsp;interfejs.</p></li>
+        </ol>
+        <figure class="cs-visual">
+          <div class="cs-visual__frame cs-visual__frame--tint">
+            <img class="cs-img" src="assets/cs3-tablica.webp" alt="Schemat tablicy warsztatowej: cztery kolumny z kartkami dla ról „Osoba publikująca”, „Biznes”, „Odbiorcy danych” i „Panel konfiguracji”" width="2480" height="960" loading="lazy">
+          <figcaption class="cs-visual__caption"><span>Tablica z&nbsp;warsztatu: potrzeby rozpisane na&nbsp;cztery role. Schemat, treść kartek pominięta.</span></figcaption>
+          </div>
+        </figure>
+      </section>
+
+      <div class="stats__row">
+        <div class="stat"><p class="stat__value">7&nbsp;produktów</p><p class="stat__label">ostatnio dodanych, ze&nbsp;statusem, od&nbsp;razu na&nbsp;ekranie startowym</p></div>
+        <div class="stat"><p class="stat__value">2&nbsp;dni</p><p class="stat__label">pracy z&nbsp;użytkownikami i&nbsp;zarządem do&nbsp;decyzji o&nbsp;kierunku</p></div>
+        <div class="stat"><p class="stat__value">3&nbsp;iteracje</p><p class="stat__label">testów z&nbsp;użytkownikami</p></div>
+      </div>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Widok startowy</p>
+          <h2 class="h2">Tabela pokazywała produkty, a&nbsp;ludzie szukali <em>statusu</em></h2>
+        </div>
+        <div class="cs-ps">
+          <div><h3 class="h4">Problem</h3><p class="text">Zespół zakładał, że&nbsp;tabelę z&nbsp;listą produktów trzeba ulepszyć. Tymczasem do&nbsp;statusu produktu prowadziły cztery kroki: wejście, odszukanie tabeli, wejście w&nbsp;produkt i&nbsp;wyszukanie statusu.</p></div>
+          <div><h3 class="h4">Rozwiązanie</h3><p class="text">Po&nbsp;warsztatach i&nbsp;grupach fokusowych zapadła decyzja o&nbsp;odejściu od&nbsp;widoku tabelarycznego.</p><p class="text">Zaprojektowałam dashboard prowadzony przez status, z&nbsp;7&nbsp;ostatnio dodanymi produktami od&nbsp;razu na&nbsp;ekranie startowym.</p></div>
+        </div>
+        <figure class="cs-visual">
+          <div class="cs-visual__frame">
+            <div class="cs3-flow">
+              <div class="cs3-flow__tracks">
+                <div class="cs3-flow__track">
+                  <p class="eyebrow muted">Przed · tabela ułożona według produktów</p>
+                  <ol class="cs3-flow__steps">
+                    <li class="cs3-step"><span class="cs3-step__num">1</span><span class="cs3-step__name">Wejście</span></li>
+                    <li class="cs3-step"><span class="cs3-step__num">2</span><span class="cs3-step__name">Odszukanie tabeli</span></li>
+                    <li class="cs3-step"><span class="cs3-step__num">3</span><span class="cs3-step__name">Wejście w&nbsp;produkt</span></li>
+                    <li class="cs3-step"><span class="cs3-step__num">4</span><span class="cs3-step__name">Wyszukanie statusu</span></li>
+                  </ol>
+                </div>
+                <div class="cs3-flow__track cs3-flow__track--dark">
+                  <p class="eyebrow">Po · dashboard prowadzony przez status</p>
+                  <div class="cs3-flow__after">
+                    <ol class="cs3-flow__steps cs3-flow__steps--one">
+                      <li class="cs3-step cs3-step--light"><span class="cs3-step__num">1</span><span class="cs3-step__name">Wejście</span></li>
+                    </ol>
+                    <p class="cs3-flow__note">Po&nbsp;wejściu od&nbsp;razu widać statusy, a&nbsp;w&nbsp;nich produkty.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="cs3-flow__effect">
+                <p class="eyebrow muted">Efekt</p>
+                <div class="cs3-flow__result">
+                  <p class="cs3-flow__value">4 → 1</p>
+                  <p class="cs3-flow__label">kroków do&nbsp;sprawdzenia statusu produktu</p>
+                </div>
+              </div>
+            </div>
+            <figcaption class="cs-visual__caption">
+              <span>Projekt wdrożony. Efekt policzony w&nbsp;samym rozwiązaniu.</span>
+            </figcaption>
+          </div>
+        </figure>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Import i&nbsp;rejestracja</p>
+          <h2 class="h2">Wiele produktów naraz, <em>mniej</em> ręcznego wpisywania</h2>
+        </div>
+        <div class="cs-ps">
+          <div><h3 class="h4">Problem</h3><p class="text">Firmy dodają wiele produktów naraz, a&nbsp;dane wpisywały ręcznie. Jeden błąd potrafił zatrzymać całą pracę.</p></div>
+          <div><h3 class="h4">Rozwiązanie</h3><p class="text">Import XLSX/CSV w&nbsp;4&nbsp;krokach: poprawne wiersze idą dalej, błędne trafiają do&nbsp;poprawy.</p><p class="text">Rejestracja w&nbsp;10&nbsp;krótkich krokach, w&nbsp;której zdjęcie produktu z&nbsp;kodem kreskowym uzupełnia dane.</p></div>
+        </div>
+        <div class="cs-gallery cs-gallery--framed" style="--cols: 2">
+          <figure><p class="eyebrow">Import XLSX/CSV w&nbsp;4&nbsp;krokach</p><img class="cs-img" src="assets/cs3-import.webp" alt="Kreator importu, krok 3 z 4, walidacja: 812 nowych rekordów, 20 duplikatów, 24 błędy i opcja importu tylko poprawnych wierszy" width="1764" height="992" loading="lazy"><figcaption>Błąd w&nbsp;jednym wierszu nie&nbsp;zatrzymuje reszty. Kroki: Upload, Mapping, Validation, Result.</figcaption></figure>
+          <figure><p class="eyebrow">Zdjęcie staje się formularzem</p><img class="cs-img" src="assets/cs3-rejestracja.webp" alt="Rejestracja produktu, krok 1 z 7: pole numeru produktu i miejsce na zdjęcie z widocznym kodem kreskowym" width="1764" height="992" loading="lazy"><figcaption>Pola wypełniają się jedno po&nbsp;drugim. Integracja baz danych stała się decyzją strategiczną firmy.</figcaption></figure>
+        </div>
+        <p class="cs-note">Ekrany zanonimizowane. Dane wymyślone.</p>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Język statusów</p>
+          <h2 class="h2">Status działa jak sygnał <em>społeczny</em></h2>
+          <p class="text">Użytkownicy boją się, że&nbsp;system ocenia ich kompetencje. Zaproponowałam język, który oddziela jakość danych od&nbsp;kompetencji osoby.</p>
+        </div>
+        <figure class="cs-visual">
+          <div class="cs-visual__frame">
+            <div class="cs-lang">
+            <p class="eyebrow muted">Dotychczas</p><span></span><p class="eyebrow cs-lang__new">Propozycja</p>
+            <p class="cs-lang__old"><i></i>Rejected</p><span class="cs-lang__arrow" aria-hidden="true">→</span><p class="cs-lang__neu">Dane do&nbsp;poprawy</p>
+            <p class="cs-lang__old"><i></i>Invalid</p><span class="cs-lang__arrow" aria-hidden="true">→</span><p class="cs-lang__neu">Brakuje informacji</p>
+            <p class="cs-lang__old"><i></i>Error</p><span class="cs-lang__arrow" aria-hidden="true">→</span><p class="cs-lang__neu">Sprawdź to&nbsp;pole</p>
             </div>
           </div>
-          <div class="cs-slot">
-            <p class="eyebrow">Animacja</p>
-            <div class="cs-slot__body">
-              <p class="title">Zdjęcie staje się formularzem</p>
-              <p class="cs-slot__desc">Ramka skanowania zatrzymuje się na&nbsp;kodzie kreskowym, a&nbsp;pola formularza wypełniają się jedno po&nbsp;drugim. Opakowanie i&nbsp;dane wymyślone.</p>
-            </div>
-          </div>
-          <div class="cs-slot">
-            <p class="eyebrow">Grafika</p>
-            <div class="cs-slot__body">
-              <p class="title">Import z&nbsp;rozgałęzieniem</p>
-              <p class="cs-slot__desc">Cztery kroki importu w&nbsp;jednej linii. Poprawne wiersze idą dalej, błędne trafiają do&nbsp;poprawy. Błąd w&nbsp;jednym wierszu nie&nbsp;zatrzymuje reszty.</p>
-            </div>
-          </div>
+        </figure>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Źródło problemu · 3&nbsp;ustalenia</p>
+          <h2 class="h2">Czego się <em>dowiedzieliśmy</em></h2>
         </div>
-        <div class="stats__row">
-          <div class="stat"><p class="stat__value">7 produktów</p><p class="stat__label">ostatnio dodanych, ze&nbsp;statusem, od&nbsp;razu na&nbsp;ekranie startowym</p></div>
-          <div class="stat"><p class="stat__value">2 dni</p><p class="stat__label">pracy z&nbsp;użytkownikami i&nbsp;zarządem do&nbsp;decyzji o&nbsp;kierunku</p></div>
-          <div class="stat"><p class="stat__value">3 iteracje</p><p class="stat__label">testów z&nbsp;użytkownikami</p></div>
-          <div class="stat"><p class="stat__value">Wdrożone</p><p class="stat__label">wersja w&nbsp;produkcji w&nbsp;całości odpowiada mojemu projektowi</p></div>
-        </div>
+        <ol class="cs-finds">
+          <li><span class="cs-finds__num">01</span><h3 class="title">Wartością jest status produktu.</h3><p class="text">Biblioteka produktów jest narzędziem. Użytkownik chce wiedzieć, na&nbsp;jakim etapie procesu jest produkt, zanim zobaczą go odbiorcy.</p></li>
+          <li><span class="cs-finds__num">02</span><h3 class="title">Zawodziła hierarchia informacji.</h3><p class="text">Osoba publikująca potrzebowała przeglądu z&nbsp;lotu ptaka: statusu, wymaganych działań, podpowiedzi następnego kroku i&nbsp;powrotu do&nbsp;przerwanej pracy.</p></li>
+          <li><span class="cs-finds__num">03</span><h3 class="title">Status działa jak sygnał społeczny.</h3><p class="text">Zaufanie w&nbsp;takim systemie to&nbsp;pewność operacyjna: jasność, przewidywalność i&nbsp;poczucie kontroli.</p></li>
+        </ol>
+      </section>
+
+      <section class="dark cs-effect">
+        <p class="cs-effect__claim">Samouzupełnianie danych wymaga integracji baz, więc kierunek stał się decyzją <em>strategiczną firmy.</em></p>
+      </section>
+
+      <section class="cs-summary">
+        <div><h2 class="h2">Podsumowanie</h2><p class="text">Zespół przyszedł z&nbsp;prośbą o&nbsp;poprawę tabeli, a&nbsp;wyszedł z&nbsp;decyzją o&nbsp;zmianie widoku startowego i&nbsp;kierunku produktu. Jeden produkt rozpoczął budowę ekosystemu połączonych baz danych.</p></div>
+        <div><h2 class="h2">Mój wkład</h2><ul class="cs-list"><li>Grupy fokusowe i&nbsp;warsztat z&nbsp;zarządem, zaprojektowane i&nbsp;poprowadzone samodzielnie</li><li>Dashboard prowadzony przez status</li><li>Kreator importu XLSX/CSV w&nbsp;4&nbsp;krokach</li><li>Rejestracja produktu w&nbsp;10&nbsp;krokach, z&nbsp;danymi ze&nbsp;zdjęcia</li><li>Propozycja języka statusów</li><li>Pozostałe wymagane widoki aplikacji</li><li>Hand-off</li><li>Design Library and Foundations</li></ul></div>
       </section>
 
       <section class="cs-next">
@@ -322,9 +301,10 @@
       <span>Polityka prywatności</span>
     </div>
   </footer>
-  <script defer src="assets/dither.js?v=1727a062"></script>
-  <script defer src="assets/nav.js?v=1727a062"></script>
-  <script defer src="assets/reel.js?v=1727a062"></script>
-  <script defer src="assets/rows.js?v=1727a062"></script>
+  <script defer src="assets/dither.js?v=985c62bc"></script>
+  <script defer src="assets/nav.js?v=985c62bc"></script>
+  <script defer src="assets/reel.js?v=985c62bc"></script>
+  <script defer src="assets/rows.js?v=985c62bc"></script>
+  <script defer src="assets/compare.js?v=985c62bc"></script>
 </body>
 </html>
