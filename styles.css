@@ -351,12 +351,15 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .stats--home .stat:last-child { padding-right: 80px; }
 .stats--home .stat__value { font-size: clamp(28px, 3.15vw, 40px); }
 .stats--home .clients { padding-inline: 80px; }
-.clients { display: flex; align-items: center; gap: 12px 40px; min-height: 84px; padding: 16px var(--pad); border-bottom: 1px solid var(--ink); }
+.clients { --clients-gap: 40px; display: flex; align-items: center; gap: 12px 40px; min-height: 84px; padding: 16px var(--pad); border-bottom: 1px solid var(--ink); overflow: hidden; }
 .clients--top { border-top: 1px solid var(--ink); border-bottom: 0; }
 .clients__label { flex-shrink: 0; color: var(--muted); font-family: var(--inter); font-size: 14px; line-height: 18px; letter-spacing: 0.04em; text-transform: uppercase; }
-.clients__list { display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 18px; font-weight: 500; line-height: 22px; }
-.clients__marquee, .clients__track { display: contents; }
-.clients__list[aria-hidden="true"] { display: none; }
+/* Nazwy firm w jednym wierszu, jadą od prawej do lewej. Lista jest w HTML trzy razy (kopie tylko dla oka),
+   a tor przesuwa się o jedną kopię, więc pętla nie ma szwu także na bardzo szerokich ekranach. */
+.clients__marquee { flex: 1; min-width: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.clients__track { display: flex; width: max-content; animation: clients-left 34s linear infinite; }
+.clients__list { display: flex; flex-wrap: nowrap; gap: 0 var(--clients-gap); padding-right: var(--clients-gap); font-size: 18px; font-weight: 500; line-height: 22px; white-space: nowrap; }
 
 /* ---------- Services accordion (dark) ---------- */
 .services { gap: 40px; }
@@ -584,7 +587,7 @@ details[open] .faq__icon::after { display: none; }
   .finding__num { width: 96px; }
   .finding__title { width: 380px; }
   .pullquote { padding-left: 96px; }
-  .clients__list { gap: 8px 32px; }
+  .clients { --clients-gap: 32px; }
 }
 
 @media (max-width: 960px) {
@@ -637,12 +640,10 @@ details[open] .faq__icon::after { display: none; }
   .service:not([open]) { position: sticky; top: var(--top); background: var(--ink); }
   .faq__item:not([open]) { position: sticky; top: var(--top); background: var(--paper); }
 
-  /* Nazwy firm w jednej linii, jadą w prawo. */
-  .clients { overflow: hidden; }
-  .clients__marquee { display: block; align-self: stretch; margin-inline: calc(-1 * var(--pad)); overflow: hidden;
+  /* Nazwy firm pod podpisem, na całą szerokość ekranu. */
+  .clients { --clients-gap: 36px; }
+  .clients__marquee { flex: none; align-self: stretch; margin-inline: calc(-1 * var(--pad));
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-  .clients__track { display: flex; width: max-content; animation: clients-right 34s linear infinite; }
-  .clients__list, .clients__list[aria-hidden="true"] { display: flex; flex-wrap: nowrap; gap: 0 36px; padding-right: 36px; white-space: nowrap; }
   .page-head--list { gap: 16px; padding-block: 40px 24px; }
   .page-head--halves .page-head__lead { flex: none; }
 
@@ -717,17 +718,18 @@ details[open] .faq__icon::after { display: none; }
   .btn--sm.btn--solid { padding-inline: 14px; }
 }
 
-@keyframes clients-right { from { translate: -50% 0; } to { translate: 0 0; } }
+@keyframes clients-left { from { translate: 0 0; } to { translate: calc(-100% / 3) 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
-@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+/* Bez ruchu: nazwy stoją w miejscu i zawijają się do kolejnych wierszy. */
+@media (prefers-reduced-motion: reduce) {
   .clients__track { animation: none; }
   .clients__marquee { -webkit-mask-image: none; mask-image: none; margin-inline: 0; }
   .clients__track, .clients__marquee { display: contents; }
-  .clients__list { flex-wrap: wrap; white-space: normal; gap: 8px 24px; padding-right: 0; }
+  .clients__list { flex-wrap: wrap; white-space: normal; gap: 8px var(--clients-gap); padding-right: 0; }
   .clients__list[aria-hidden="true"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

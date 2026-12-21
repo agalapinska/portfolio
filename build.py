@@ -165,12 +165,12 @@ def partials():
             parts[name] = ""
         elif name:
             parts[name] += line
-    # nazwy firm: na telefonie lista jedzie w jednej linii, więc dostaje drugą kopię (tylko dla oka),
-    # żeby pętla nie miała przerwy
+    # nazwy firm: lista jedzie w jednym wierszu, więc dostaje dwie kopie (tylko dla oka),
+    # żeby pętla nie miała przerwy także na bardzo szerokich ekranach
     ul = re.search(r'[ \t]*<ul class="clients__list">.*?</ul>\n', parts["clients"], re.S).group(0)
     copy = ul.replace('<ul class="clients__list">', '<ul class="clients__list" aria-hidden="true">')
     parts["clients"] = parts["clients"].replace(
-        ul, f'        <div class="clients__marquee"><div class="clients__track">\n{ul}{copy}        </div></div>\n')
+        ul, f'        <div class="clients__marquee"><div class="clients__track">\n{ul}{copy}{copy}        </div></div>\n')
     # lista case studies: pierwszy projekt jest tam wyróżnioną kartą, reszta idzie zwykłymi kartami
     parts["cases-rest"] = parts["cases"].split("</article>", 1)[1].lstrip("\n")
     parts.update({"cta": CTA, "cta-home": CTA_HOME, "email": EMAIL, "cv": CV_URL, "linkedin": LINKEDIN_URL})
