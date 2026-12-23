@@ -11,7 +11,7 @@ import re
 ROOT = Path(__file__).parent
 EMAIL = "agata.kreczkowska@gmail.com"
 # Wersja w adresach styli i skryptu: przeglądarka nie pokaże starej kopii z pamięci.
-VER_FILES = ["styles.css", "assets/dither.js", "assets/nav.js", "assets/reel.js", "assets/rows.js", "assets/compare.js"]
+VER_FILES = ["styles.css", "assets/dither.js", "assets/nav.js", "assets/reel.js", "assets/rows.js", "assets/compare.js", "assets/proto.js", "assets/stages.js"]
 VER_FILES += sorted(f.name for f in ROOT.glob("case-*.css"))  # arkusze case studies też dostają ?v=
 VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in VER_FILES)).hexdigest()[:8]
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
@@ -257,6 +257,8 @@ def render(name, title, desc, active, announce):
   <script defer src="assets/reel.js?v={VER}"></script>
   <script defer src="assets/rows.js?v={VER}"></script>
   <script defer src="assets/compare.js?v={VER}"></script>
+  <script defer src="assets/proto.js?v={VER}"></script>
+  <script defer src="assets/stages.js?v={VER}"></script>
 </body>
 </html>
 """

@@ -331,6 +331,8 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .feature-card h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 28px; }
 .feature-card__link { padding-top: 4px; font-size: 15px; font-weight: 500; line-height: 18px; }
 .feature-card:hover .feature-card__link { text-decoration: underline 1px; text-underline-offset: 4px; }
+.feature-card__go { align-self: flex-start; margin-top: 4px; }
+.feature-card:hover .feature-card__go { background: transparent; color: var(--ink); }
 /* wariant na całą szerokość: pierwsza pozycja listy case studies */
 .feature-card--wide .feature-card__media { height: 320px; }
 .feature-card--wide .feature-card__body { gap: 20px; }
@@ -389,6 +391,11 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .case { display: flex; gap: 80px; padding-block: 40px; border-bottom: 1px solid var(--ink); }
 .cases__list--home .case:last-child { border-bottom: 0; }
 .case[hidden] { display: none; }
+/* Cały wiersz prowadzi do case study: przycisk rozciąga swój obszar kliknięcia na cały wiersz. */
+.case:has(.case__go) { position: relative; }
+.case__go::after { content: ""; position: absolute; inset: 0; }
+.case__go:focus-visible { outline: none; }
+.case:has(.case__go:focus-visible) { outline: 2px solid var(--ink); outline-offset: 6px; }
 .case__media { flex-shrink: 0; width: 429px; align-self: flex-start; }
 .case__media img { width: 100%; height: 319px; object-fit: cover; }
 .case__media--photo img { height: 300px; }
@@ -627,18 +634,9 @@ details[open] .faq__icon::after { display: none; }
   .reel__ring text { font-size: 15px; }
   .reel__play { width: 52px; height: 52px; }
 
-  /* Mikrointerakcja przy przewijaniu: kolejny kafelek nasuwa się na poprzedni. */
+  /* Na wąskim ekranie kafle z liczbami, usługi i pytania stoją zwykłym słupkiem: bez przypinania u góry i bez wjeżdżania z boku. */
   main { --slide-max: 36%; }
-  .stat { position: sticky; top: var(--top); background: var(--surface); box-shadow: -1px 0 0 var(--ink); }
-  .stat + .stat { margin-top: -1px; border-top: 1px solid var(--ink); }
-  .stat:nth-child(2) { top: calc(var(--top) + 10px); }
-  .stat:nth-child(3) { top: calc(var(--top) + 20px); }
-  .stat:nth-child(4) { top: calc(var(--top) + 30px); }
-  .stat:nth-child(5) { top: calc(var(--top) + 40px); }
-  .rows .stat { translate: calc(var(--slide, 0) * 40%) 0; transition: translate .15s linear; }
-  .stats__row { overflow-x: clip; }
-  .service:not([open]) { position: sticky; top: var(--top); background: var(--ink); }
-  .faq__item:not([open]) { position: sticky; top: var(--top); background: var(--paper); }
+  :is(.service, .faq__item) { --slide-max: 0%; }
 
   /* Nazwy firm pod podpisem, na całą szerokość ekranu. */
   .clients { --clients-gap: 36px; }
