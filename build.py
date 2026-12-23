@@ -11,7 +11,9 @@ import re
 ROOT = Path(__file__).parent
 EMAIL = "agata.kreczkowska@gmail.com"
 # Wersja w adresach styli i skryptu: przeglądarka nie pokaże starej kopii z pamięci.
-VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in ("styles.css", "assets/dither.js", "assets/nav.js", "assets/reel.js", "assets/rows.js", "assets/compare.js"))).hexdigest()[:8]
+VER_FILES = ["styles.css", "assets/dither.js", "assets/nav.js", "assets/reel.js", "assets/rows.js", "assets/compare.js"]
+VER_FILES += sorted(f.name for f in ROOT.glob("case-*.css"))  # arkusze case studies też dostają ?v=
+VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in VER_FILES)).hexdigest()[:8]
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
 LINKEDIN_URL = "https://www.linkedin.com/in/akreczkowska"
 
@@ -187,7 +189,7 @@ def render(name, title, desc, active, announce):
     t = title.replace("&", "&amp;")
     # opcjonalny arkusz jednej strony, np. case-sportdata.css obok case-sportdata.html
     own = name[:-5] + ".css"
-    own_css = f'\n  <link rel="stylesheet" href="{own}">' if (ROOT / own).exists() else ""
+    own_css = f'\n  <link rel="stylesheet" href="{own}?v={VER}">' if (ROOT / own).exists() else ""
     return f"""<!doctype html>
 <html lang="pl">
 <head>
@@ -202,7 +204,7 @@ def render(name, title, desc, active, announce):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v={VER}">
-  <link rel="stylesheet" href="case-study.css">{own_css}
+  <link rel="stylesheet" href="case-study.css?v={VER}">{own_css}
 </head>
 <body>
   <div class="top">

@@ -241,7 +241,7 @@
 .cs-compare__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .cs-compare__top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .cs-compare__tag { position: absolute; top: 16px; left: 16px; padding: 6px 10px; background: var(--ink); color: var(--paper); font-size: 12px; letter-spacing: 0.08em; line-height: 16px; text-transform: uppercase; pointer-events: none; }
-.cs-compare__tag--before { right: 16px; left: auto; }
+.cs-compare__tag--after { right: 16px; left: auto; }
 .cs-compare__range { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .cs-compare__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
 .cs-compare__knob { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--paper); translate: -50% -50%; transition: scale .2s cubic-bezier(.2, .7, .2, 1); }
@@ -265,7 +265,7 @@
   .cs-visual__cell { padding: 20px; }
   .cs-visual__caption { flex-direction: column; align-items: flex-start; padding: 14px 20px; }
   .cs-compare__tag { top: 10px; left: 10px; padding: 4px 8px; font-size: 11px; }
-  .cs-compare__tag--before { right: 10px; left: auto; }
+  .cs-compare__tag--after { right: 10px; left: auto; }
   .cs-compare__knob { width: 40px; height: 40px; }
   .cs-cjm__tabs { padding-top: 24px; }
   .cs-cjm__tab { flex: 1 1 0; padding-inline: 4px; text-align: center; }
