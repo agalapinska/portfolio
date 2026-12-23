@@ -80,14 +80,19 @@
 .cs-cjm__chart i:nth-of-type(6) { left: 91.6667%; }
 .cs-cjm__emotions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 26px; text-align: center; }
 
-/* ---------- Następne case study ---------- */
-.cs-next { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px 64px; padding: 80px var(--pad); }
-.cs-next__main { display: flex; flex-direction: column; align-items: flex-start; gap: 40px; min-width: 0; }
-.cs-next__text { display: flex; flex-direction: column; gap: 12px; }
-.cs-next__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 12px; letter-spacing: 0.08em; line-height: 16px; text-transform: uppercase; }
+/* ---------- Następne case study: podpis nad kafelkiem, kafelek z obrysem (cały prowadzi do case study), tagi projektu pod tytułem. ---------- */
+.cs-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 40px; padding: 80px var(--pad); }
+.cs-next__card { grid-column: 1 / -1; position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 64px; padding: 32px; border: 1px solid var(--ink); }
+.cs-next__text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.cs-next__meta { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; line-height: 16px; text-transform: uppercase; }
+.cs-next__go { flex: none; }
+.cs-next__go::after { content: ""; position: absolute; inset: 0; }
+.cs-next__go:focus-visible { outline: none; }
+.cs-next__card:has(.cs-next__go:focus-visible) { outline: 2px solid var(--ink); outline-offset: 6px; }
+.cs-next__card:hover .cs-next__go { background: transparent; color: var(--ink); }
+.cs-next__card:hover .cs-next__title a { text-decoration: underline 1px; text-underline-offset: 4px; }
 .cs-next__title { font-size: clamp(28px, 4vw, 40px); font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
 .cs-next__title em { letter-spacing: -0.01em; }
-.cs-next__title a:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
 
 /* ---------- Szablon case study: sekcje wspólne dla wszystkich podstron ---------- */
 .cs em { font-family: var(--serif); font-style: italic; font-weight: 400; }
@@ -313,7 +318,9 @@
   .cs-cjm__tabs { padding-top: 24px; }
   .cs-cjm__tab { flex: 1 1 0; padding-inline: 4px; text-align: center; }
   .cs-cjm__scroll { padding-bottom: 40px; }
-  .cs-next { flex-direction: column; align-items: flex-start; padding-block: 56px; }
+  .cs-next { grid-template-columns: minmax(0, 1fr); padding-block: 56px; }
+  .cs-next__all { order: 1; }
+  .cs-next__card { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
 }
 
 @media (max-width: 420px) {
