@@ -164,6 +164,33 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
     });
   }
 
+  // Tryb dostępności: przycisk „Dostępność” (na tych ekranach) obniża interfejs o 30% wysokości ekranu,
+  // żeby dało się go dosięgnąć z wózka albo przy niskim wzroście. Tryb trzyma się do końca zakupu.
+  const K_A11Y = new Set(['A', 'L', 'B', 'C', 'D', 'D2', 'X']);
+  function kA11y(id, ui) {
+    if (!K_A11Y.has(id)) return;
+    const st = ui.st;
+    const b = ui.btn(370, 1149, 290, 60, 'Tryb dostępności: interfejs niżej o 30% ekranu', () => {
+      st.low = !st.low;
+      ui.lower();
+      ui.say(st.low ? 'Tryb dostępności: interfejs niżej o 30%' : 'Tryb dostępności wyłączony');
+    });
+    ui.sync(() => b.setAttribute('aria-pressed', !!st.low));
+  }
+  // Jak ekran ustępuje miejsca: b = [koniec nagłówka, początek dolnego panelu]. Nagłówek zjeżdża, lista między nimi
+  // się skraca (scroll: przewija się, liczba to pozycja startowa), dolny panel zostaje. crop: grafika przycięta od góry,
+  // fit: ilustracja [od, do] pomniejszona do skróconego pola.
+  const K_LOW = {
+    A: { crop: 400 },
+    L: { b: [100, 1072] },
+    B: { b: [278, 984], scroll: 50 },
+    C: { b: [94, 984], scroll: 240 },
+    D: { b: [100, 790] },
+    D2: { b: [100, 650] },
+    K: { b: [100, 491] },
+    X: { b: [0, 740], fit: [240, 700] },
+  };
+
   const KIOSK_LIVE = {
     B(ui) {
       const st = ui.st;
@@ -417,13 +444,13 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
       label: 'Sportdata · Kiosk biletowy',
       short: 'Kiosk biletowy',
       title: 'Kup bilet w kiosku',
-      body: 'Prototyp działa jak kiosk: dodaj bilety, wpisz kod rabatowy i NIP klawiaturą z ekranu albo własną, zapłać kartą.',
+      body: 'Prototyp działa jak kiosk: dodaj bilety, wpisz kod rabatowy i NIP klawiaturą z ekranu albo własną, zapłać kartą. Produkt powstał m.in. dla ToBilet i Expo Kielce.',
       reel: 'assets/sd-kiosk-reel.mp4',
       base: 'assets/sd-kiosk-',
       size: [720, 1280], dw: 0.35625, rad: 0.0444,
       start: 'A',
       steps: [['Wygaszacz i wybór języka', 'A'], ['Wydarzenia i bilety', 'B'], ['Koszyk z kodem rabatowym', 'D'], ['NIP i płatność kartą', 'P'], ['Wydruk, sukces i pożegnanie', 'Q']],
-      init: () => ({ qty: [0, 0, 0, 0, 0, 0], cat: 0, code: '', codeDraft: '', nip: '', nipDraft: '', kb: { K: 'abc', N: '123' } }),
+      init: () => ({ qty: [0, 0, 0, 0, 0, 0], cat: 0, code: '', codeDraft: '', nip: '', nipDraft: '', kb: { K: 'abc', N: '123' }, low: false }),
       // koszyk ma dwa wyglądy: bez kodu rabatowego i z kodem
       resolve: (id, st) => (id === 'D' || id === 'D2' ? (st.code ? 'D2' : 'D') : id),
       enter(id, st, from, jumped) {
@@ -433,6 +460,9 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
         // skok z listy kroków prosto do koszyka albo płatności: w koszyku czeka jeden bilet
         if (jumped && ['D', 'D2', 'K', 'P', 'N', 'N2', 'T', 'Q', 'OK'].includes(id) && !kSum(st)) st.qty[0] = 1;
       },
+      low: (st) => st.low, drop: 400, lo: K_LOW,
+      note: ['Tryb dostępności · interfejs niżej o 30%', 'W kioskach samoobsługowych trzeba uwzględnić wysokość: osoby poruszające się na wózku i bardzo niskie muszą dosięgnąć wszystkich funkcji.'],
+      all: kA11y,
       live: KIOSK_LIVE,
       screens: {
         A: { n: 'Wygaszacz', s: 0, v: 1, h: [[8.3, 81.6, 83.3, 5.8, 'B'], [8.3, 89.8, 40.3, 4.7, 'L']] },
@@ -538,6 +568,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
           </div>
           <div class="proto__device">
             <div class="proto__screen" tabindex="-1"></div>
+            <aside class="proto__note" aria-hidden="true"><p class="proto__note-tag"></p><p class="proto__note-text"></p></aside>
             <p class="proto__where" aria-live="polite"></p>
           </div>
           <div class="proto__side">
@@ -551,7 +582,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
     el = {
       label: q('.proto__label'), skip: q('.proto__skip'), close: q('.proto__close'), reel: q('.proto__reel video'),
       eyebrow: q('.proto__eyebrow'), title: q('.proto__title'), body: q('.proto__body'), show: q('.proto__show'),
-      restart: q('.proto__restart'), replay: q('.proto__replay'), screen: q('.proto__screen'), where: q('.proto__where'), steps: q('.proto__steps'),
+      restart: q('.proto__restart'), replay: q('.proto__replay'), screen: q('.proto__screen'), where: q('.proto__where'), steps: q('.proto__steps'), note: q('.proto__note'),
     };
     el.skip.addEventListener('click', toView);
     el.close.addEventListener('click', () => dlg.close());
@@ -674,6 +705,57 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
     el.where.textContent = msg;
   }
 
+  // Tryb dostępności: ekran dzieli się na pasma (nagłówek, lista, dolny panel). Nagłówek i lista zjeżdżają,
+  // lista się skraca, a w zwolnionym miejscu u góry pokazuje się dopisek projektantki.
+  const isLow = () => !!(proto.low && proto.low(st));
+  function strips(root, cfg, url, W, H, drop) {
+    const [h, e] = cfg.b;
+    const bg = (y) => `background:url(${url}) 0 ${-y}px / ${W}px ${H}px no-repeat;`;
+    const a = mk(root, 'div', 'lv lo-a', box(0, 0, W, h) + bg(0));
+    const m = mk(root, 'div', 'lv lo-m' + (cfg.scroll ? ' lo-scroll' : ''), box(0, h, W, e - h));
+    const mi = mk(m, 'div', 'lo-mi', `height:${e - h}px;` + bg(h));
+    const z = mk(root, 'div', 'lv lo-z', box(0, e, W, H - e) + bg(e));
+    const view = e - h - drop;
+    root.style.setProperty('--lo-drop', drop + 'px');
+    root.style.setProperty('--lo-view', view + 'px');
+    if (cfg.scroll) m.dataset.at = cfg.scroll;
+    if (cfg.fit) {
+      const k = view / (cfg.fit[1] - cfg.fit[0]);
+      mi.style.setProperty('--lo-fit', `translateY(${(-(cfg.fit[0] - h) * k).toFixed(1)}px) scale(${k.toFixed(4)})`);
+    }
+    // kontrolka trafia do pasma, w którym leży
+    const put = (el, y, hh) => {
+      if (y + hh <= h) return a.append(el);
+      const into = y >= e ? z : mi;
+      into.append(el);
+      el.style.top = (y - (into === z ? e : h)) + 'px';
+      if (el.classList.contains('kc')) el.style.setProperty('--lo-y', (y - h) + 'px'); // lista koszyka skraca się razem z pasmem
+    };
+    return { put, sort() { [...root.children].forEach((el) => { if (el !== a && el !== m && el !== z) put(el, parseFloat(el.style.top) || 0, parseFloat(el.style.height) || 0); }); } };
+  }
+  function lower(frame, instant) {
+    const low = isLow() && !!frame && +frame.dataset.drop > 0;
+    if (frame && frame.dataset.drop) {
+      clearTimeout(frame.loTimer);
+      if (low) frame.classList.add('is-banded');
+      if (!instant) void frame.offsetWidth;
+      frame.classList.toggle('is-low', low);
+      // lista ustawia się na swojej pozycji startowej dopiero, gdy pasmo skończy się skracać
+      const quick = instant || reduce.matches;
+      const roll = () => frame.querySelectorAll('.lo-scroll').forEach((m) => m.scrollTo({ top: frame.classList.contains('is-low') ? +m.dataset.at : 0, behavior: quick ? 'auto' : 'smooth' }));
+      clearTimeout(frame.loRoll);
+      if (low && !quick) frame.loRoll = setTimeout(roll, 620); else roll();
+      // po powrocie pasma znikają, żeby znów było widać animację ekranu
+      if (!low) frame.loTimer = setTimeout(() => frame.classList.remove('is-banded'), instant || reduce.matches ? 0 : 650);
+    }
+    el.note.classList.toggle('is-on', low);
+    el.note.setAttribute('aria-hidden', !low);
+    if (!low || !proto.note) return;
+    el.note.firstChild.textContent = proto.note[0];
+    el.note.lastChild.textContent = proto.note[1];
+    el.note.style.aspectRatio = proto.size[0] + ' / ' + frame.dataset.drop;
+  }
+
   // żywe kontrolki jednego ekranu; po każdej akcji refresh() przepisuje stan na ekran
   function controls(root, frame) {
     const syncs = [];
@@ -682,6 +764,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
       go: (id) => go(id),
       sync(fn) { syncs.push(fn); },
       refresh() { syncs.forEach((fn) => fn()); },
+      lower() { lower(frame); },
       // kontrolki ekranu spod okna dialogowego rysują się w osobnym, nieaktywnym pojemniku
       sub(into) { return Object.assign(Object.create(ui), { root: into }); },
       // odmowa: drgnięcie pola albo całego ekranu i powód pod ekranem
@@ -756,6 +839,14 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
     const under = s.under ? proto.resolve(s.under, st) : null;
     const frame = document.createElement('div');
     frame.className = 'proto__frame';
+    // tryb dostępności: jak ten ekran (albo ekran pod oknem dialogowym) ustępuje miejsca u góry
+    const cfg = proto.lo ? proto.lo[under || id] : null;
+    const drop = cfg ? cfg.crop || Math.min(proto.drop, cfg.b[1] - cfg.b[0]) : 0;
+    if (drop) frame.dataset.drop = drop;
+    if (cfg && cfg.crop) { frame.classList.add('lo-crop'); frame.style.setProperty('--lo-crop', (drop / H * 100).toFixed(2) + '%'); }
+    if (drop && isLow()) frame.classList.add('is-banded', 'is-low');
+    // okno dialogowe zjeżdża razem z ekranem, o ile mieści się niżej
+    const dy = under && drop && isLow() ? Math.max(0, Math.min(drop - s.pop[1], H - s.pop[1] - s.pop[3])) : 0;
     const img = new Image();
     img.src = file(proto, under || id, 'webp');
     img.alt = 'Ekran: ' + s.n;
@@ -771,18 +862,25 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
       const playing = clip.play();
       if (playing) playing.catch(() => { clip.remove(); img.style.visibility = ''; });
     }
+    // warstwa żywych kontrolek leży nad polami przejść
+    const live = mk(frame, 'div', 'proto__live lv-' + proto.key, `width:${W}px;height:${H}px;`);
+    live.addEventListener('click', (e) => { if (e.target.closest('button, input, .kc, .alog')) e.stopPropagation(); });
+    const strip = cfg && cfg.b && !under ? strips(live, cfg, file(proto, id, 'webp'), W, H, drop) : null;
     s.h.forEach(([x, y, w, h, to]) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'proto__hot';
-      b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
       b.setAttribute('aria-label', 'Przejdź do ekranu: ' + proto.screens[proto.resolve ? proto.resolve(to, st) : to].n);
       b.addEventListener('click', (e) => { e.stopPropagation(); go(to, e.detail === 0); });
-      frame.append(b);
+      if (strip) {
+        // ekran z pasmami: pole przejścia jedzie razem ze swoim pasmem
+        b.style.cssText = box(x * W / 100, y * H / 100, w * W / 100, h * H / 100);
+        strip.put(b, y * H / 100, h * H / 100);
+      } else {
+        b.style.cssText = `left:${x}%;top:${(y + dy / H * 100).toFixed(2)}%;width:${w}%;height:${h}%`;
+        frame.insertBefore(b, live);
+      }
     });
-    // warstwa żywych kontrolek leży nad polami przejść
-    const live = mk(frame, 'div', 'proto__live lv-' + proto.key, `width:${W}px;height:${H}px;`);
-    live.addEventListener('click', (e) => { if (e.target.closest('button, input, .kc, .alog')) e.stopPropagation(); });
     const ui = controls(live, frame);
     ui.clip = clip && clip.parentNode === frame ? clip : null;
     ui.img = img;
@@ -790,15 +888,20 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
       // okno dialogowe: pod spodem żywy, ale nieaktywny ekran koszyka, na nim przyciemnienie i samo okno wycięte z obrazu
       const below = mk(live, 'div', 'lv', box(0, 0, W, H));
       below.inert = true;
+      const under2 = cfg && cfg.b ? strips(below, cfg, file(proto, under, 'webp'), W, H, drop) : null;
       if (proto.live[under]) proto.live[under](ui.sub(below));
+      if (under2) under2.sort();
       mk(live, 'div', 'lv lv-dim', box(0, 0, W, H));
       const [px, py, pw, ph] = s.pop;
-      mk(live, 'div', 'lv lv-pop', box(px, py, pw, ph) + `background:url(${file(proto, id, 'webp')}) ${-px}px ${-py}px / ${W}px ${H}px no-repeat;`);
+      if (dy) ui.root = mk(live, 'div', 'lv', box(0, dy, W, H));
+      mk(ui.root, 'div', 'lv lv-pop', box(px, py, pw, ph) + `background:url(${file(proto, id, 'webp')}) ${-px}px ${-py}px / ${W}px ${H}px no-repeat;`);
     }
     if (proto.all) proto.all(id, ui);
     if (proto.live && proto.live[id]) proto.live[id](ui);
+    if (strip) strip.sort();
     frame.addEventListener('click', hint); // kliknięcie obok pola pokazuje, co jest klikalne
     el.screen.append(frame);
+    lower(frame, true);
     ui.refresh(); // po wstawieniu ekranu: kwoty mierzą swoją szerokość
     requestAnimationFrame(() => requestAnimationFrame(() => frame.classList.add('is-in')));
     el.where.setAttribute('aria-live', auto ? 'off' : 'polite');

@@ -463,10 +463,12 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .proj .case__facts > div:first-child { padding-left: 0; }
 
 /* ---------- Case study detail ---------- */
+/* Pasek powrotu do listy: przypięty tuż pod nawigacją, z tym samym szkłem, żeby w każdej chwili dało się cofnąć. */
+.cs-back { position: sticky; top: var(--top); z-index: 20; display: flex; align-items: center; height: var(--back-h); padding-inline: var(--pad); border-bottom: 1px solid var(--ink); background: rgba(239, 236, 230, 0.66); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+:root:has(.cs-back) { --back-h: 48px; scroll-padding-top: calc(var(--top) + var(--back-h)); }
 .cs-head { display: flex; flex-direction: column; gap: 48px; padding: 48px var(--pad) 64px; }
-.cs-head__top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
 .cs-head__main { display: flex; align-items: flex-end; justify-content: space-between; gap: 64px; }
-.cs-head__main .h1 { flex-shrink: 0; width: 720px; max-width: 100%; }
+.cs-head__title { flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; width: 720px; max-width: 100%; }
 .cs-head__main .lead { flex: 1; padding-bottom: 10px; }
 .meta { display: flex; border-block: 1px solid var(--ink); }
 .meta > div { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; padding: 24px 32px; border-right: 1px solid var(--ink); }
@@ -597,7 +599,7 @@ details[open] .faq__icon::after { display: none; }
   .split__aside, .about__photo, .faq__intro, .page-head__lead { width: 340px; }
   .service__num { width: 96px; }
   .service__body { padding-left: 96px; }
-  .cs-head__main .h1 { width: 60%; }
+  .cs-head__title { width: 60%; }
   .clients { --clients-gap: 32px; }
 }
 
@@ -617,7 +619,7 @@ details[open] .faq__icon::after { display: none; }
   .hero, .page-head, .about--hero { padding-block: 48px; }
   .split, .about, .faq, .dark, .cases { padding-block: 56px; }
   .dark { gap: 40px; }
-  .page-head__lead, .split__aside, .faq__intro, .cs-head__main .h1 { width: auto; }
+  .page-head__lead, .split__aside, .faq__intro, .cs-head__title { width: auto; }
   .hero__copy, .hero__feature { flex: none; }
 
   /* Hero na telefonie: status zaraz pod tekstem, koło nachodzi na ten blok od prawej,

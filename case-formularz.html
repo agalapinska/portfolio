@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=196c686f">
-  <link rel="stylesheet" href="case-study.css?v=196c686f">
+  <link rel="stylesheet" href="styles.css?v=3f67bfd9">
+  <link rel="stylesheet" href="case-study.css?v=3f67bfd9">
 </head>
 <body>
   <div class="top">
@@ -85,13 +85,15 @@
   <main>
 <!-- title: Czasami to nie formularz jest problemem — case study | desc: Klient przyszedł z gotowym pytaniem i założeniem o przyczynie. Poprowadziłam program badań w czterech etapach, a po 15 wywiadach powstał działający prototyp. -->
     <article class="cs">
+      <div class="cs-back">
+        <a class="link" href="case-studies.html">← Wszystkie case studies</a>
+      </div>
       <header class="cs-head">
-        <div class="cs-head__top">
-          <a class="link" href="case-studies.html">← Wszystkie case studies</a>
-          <p class="eyebrow muted">Badania · B2C · Ubezpieczenia · NDA</p>
-        </div>
         <div class="cs-head__main">
-          <h1 class="h1">Czasami to nie formularz jest <em>problemem.</em></h1>
+          <div class="cs-head__title">
+            <h1 class="h1">Czasami to nie formularz jest <em>problemem.</em></h1>
+            <p class="eyebrow muted">Badania · B2C · Ubezpieczenia · NDA</p>
+          </div>
           <p class="lead">Klient przyszedł z&nbsp;gotowym pytaniem i&nbsp;założeniem o&nbsp;przyczynie. Poprowadziłam program badań w&nbsp;czterech etapach, a&nbsp;po&nbsp;15&nbsp;wywiadach powstał działający prototyp.</p>
         </div>
       </header>
@@ -227,6 +229,14 @@
                 </svg>
                 <i style="--y: 78px"></i><i style="--y: 44px"></i><i style="--y: 22px"></i><i class="is-low" style="--y: 86px"></i><i style="--y: 48px"></i><i style="--y: 36px"></i>
               </div>
+              <div class="cs-cjm__picker" role="group" aria-label="Wybierz etap podróży">
+                <button type="button" aria-label="Etap 1: Zdarzenie"><span>1</span></button>
+                <button type="button" aria-label="Etap 2: Szukanie kontaktu"><span>2</span></button>
+                <button type="button" aria-label="Etap 3: Wybór kanału"><span>3</span></button>
+                <button type="button" aria-label="Etap 4: Wybór kategorii"><span>4</span></button>
+                <button type="button" aria-label="Etap 5: Wypełnianie i wysłanie"><span>5</span></button>
+                <button type="button" aria-label="Etap 6: Po zgłoszeniu"><span>6</span></button>
+              </div>
               <ul class="cs-cjm__emotions">
                 <li>stres, chaos</li>
                 <li>dezorientacja</li>
@@ -246,7 +256,7 @@
               <li><p class="eyebrow muted">Etap 6</p><h3 class="cs-cjm__stage">Po&nbsp;zgłoszeniu</h3><p>Wiedzieć, że&nbsp;dotarło, co&nbsp;się teraz wydarzy i&nbsp;kiedy będzie kontakt.</p></li>
             </ol>
 
-            <div class="cs-cjm__row" id="cjm-co-robi">
+            <div class="cs-cjm__row" id="cjm-co-robi" tabindex="-1">
               <div class="cs-cjm__label"><h3>Co robi klient</h3></div>
               <div class="cs-cjm__cols">
                 <ul><li>–&nbsp;Skupia się na&nbsp;zdarzeniu, nie&nbsp;na&nbsp;ubezpieczeniu</li><li>–&nbsp;Przy pierwszym razie chce prowadzenia „za&nbsp;rączkę”</li></ul>
@@ -258,7 +268,7 @@
               </div>
             </div>
 
-            <div class="cs-cjm__row cs-cjm__row--tint" id="cjm-problemy">
+            <div class="cs-cjm__row cs-cjm__row--tint" id="cjm-problemy" tabindex="-1">
               <div class="cs-cjm__label"><h3>Problemy</h3></div>
               <div class="cs-cjm__cols">
                 <ul><li>–&nbsp;Nerwy, trudne warunki, brak polisy pod ręką</li><li>–&nbsp;Nie&nbsp;zna „branżowej” nazwy swojej sprawy</li></ul>
@@ -270,7 +280,7 @@
               </div>
             </div>
 
-            <div class="cs-cjm__row" id="cjm-cytaty">
+            <div class="cs-cjm__row" id="cjm-cytaty" tabindex="-1">
               <div class="cs-cjm__label"><h3>Cytaty</h3><span class="cs-cjm__hint">[uczestnicy badania, z&nbsp;transkrypcji]</span></div>
               <div class="cs-cjm__cols cs-cjm__quotes">
                 <blockquote>„To&nbsp;jest ten moment, w&nbsp;którym ja jednak wybieram dzwonienie od&nbsp;robienia samodzielnie (…) bo to&nbsp;nie&nbsp;jest codzienna sytuacja.”</blockquote>
@@ -282,7 +292,7 @@
               </div>
             </div>
 
-            <div class="cs-cjm__row cs-cjm__row--dark" id="cjm-szanse">
+            <div class="cs-cjm__row cs-cjm__row--dark" id="cjm-szanse" tabindex="-1">
               <div class="cs-cjm__label"><h3>Szanse</h3></div>
               <div class="cs-cjm__cols">
                 <ul><li>–&nbsp;Komunikat: „Nie&nbsp;musisz zgłaszać od&nbsp;razu, po&nbsp;kilku dniach też jest w&nbsp;porządku”</li></ul>
@@ -293,18 +303,67 @@
                 <ul><li>–&nbsp;Mapa procesu po&nbsp;wysłaniu i&nbsp;tracker statusu online</li><li>–&nbsp;Przekierowanie źle skategoryzowanych zgłoszeń zamiast odmowy</li></ul>
               </div>
             </div>
+
+            <div class="cs-cjm__pager">
+              <button type="button" data-step="-1">← Poprzedni etap</button>
+              <span class="cs-cjm__count" aria-live="polite">Etap 1 z 6</span>
+              <button type="button" data-step="1">Następny etap →</button>
+            </div>
           </div>
         </div>
         <script>
-          document.querySelectorAll('.cs-cjm__tabs').forEach(function (tabs) {
-            tabs.addEventListener('click', function (e) {
-              var tab = e.target.closest('.cs-cjm__tab');
-              if (!tab) return;
-              tabs.querySelectorAll('.cs-cjm__tab').forEach(function (t) {
-                t.classList.toggle('is-active', t === tab);
-                if (t === tab) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+          // Mapa podróży. Zakładki przenoszą do wybranej warstwy mapy i ustawiają na niej fokus.
+          // Na telefonie mapa pokazuje jeden etap naraz: etap wybiera się na krzywej emocji, numerem pod nią albo przyciskami na dole.
+          document.querySelectorAll('.cs-cjm').forEach(function (map) {
+            var tabs = [].slice.call(map.querySelectorAll('.cs-cjm__tab'));
+            var still = matchMedia('(prefers-reduced-motion: reduce)');
+            var go = function (el) { el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }); };
+
+            tabs.forEach(function (tab) {
+              tab.addEventListener('click', function (e) {
+                var row = document.getElementById(tab.getAttribute('href').slice(1));
+                if (!row) return;
+                e.preventDefault();
+                tabs.forEach(function (t) {
+                  t.classList.toggle('is-active', t === tab);
+                  if (t === tab) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+                });
+                go(row);
+                row.focus({ preventScroll: true });
+                row.classList.remove('is-focus');
+                void row.offsetWidth;            // ponowny start podświetlenia
+                row.classList.add('is-focus');
               });
             });
+
+            var picks = [].slice.call(map.querySelectorAll('.cs-cjm__picker button'));
+            var steps = [].slice.call(map.querySelectorAll('.cs-cjm__pager button'));
+            var count = map.querySelector('.cs-cjm__count');
+            var chart = map.querySelector('.cs-cjm__chart');
+            var groups = [].slice.call(map.querySelectorAll('.cs-cjm__cols, .cs-cjm__emotions'));
+            var dots = [].slice.call(chart.querySelectorAll('i'));
+            var stage = 0;
+            var set = function (n) {
+              stage = Math.max(0, Math.min(picks.length - 1, n));
+              groups.forEach(function (g) {
+                [].forEach.call(g.children, function (c, i) { c.classList.toggle('is-on', i === stage); });
+              });
+              dots.forEach(function (d, i) { d.classList.toggle('is-on', i === stage); });
+              picks.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === stage)); });
+              steps.forEach(function (b) { b.disabled = stage + Number(b.dataset.step) < 0 || stage + Number(b.dataset.step) >= picks.length; });
+              count.textContent = 'Etap ' + (stage + 1) + ' z ' + picks.length;
+              map.dataset.stage = stage + 1;
+            };
+            picks.forEach(function (b, i) { b.addEventListener('click', function () { set(i); }); });
+            chart.addEventListener('click', function (e) {
+              if (!matchMedia('(max-width: 860px)').matches) return;
+              var box = chart.getBoundingClientRect();
+              set(Math.floor((e.clientX - box.left) / box.width * picks.length));
+            });
+            steps.forEach(function (b) {
+              b.addEventListener('click', function () { set(stage + Number(b.dataset.step)); go(map); });
+            });
+            set(0);
           });
         </script>
       </section>
@@ -396,7 +455,7 @@
       <span>Polityka prywatności</span>
     </div>
   </footer>
-  <script defer src="assets/dither.js?v=196c686f"></script>
-  <script defer src="assets/nav.js?v=196c686f"></script>
+  <script defer src="assets/dither.js?v=3f67bfd9"></script>
+  <script defer src="assets/nav.js?v=3f67bfd9"></script>
 </body>
 </html>
