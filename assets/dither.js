@@ -9,45 +9,54 @@ const els = [...document.querySelectorAll('[data-dither]')];
 const mounts = new Map();
 
 if (els.length) {
-  import(LIB).catch(() => import(LIB_CDN)).then((lib) => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // Biblioteka pobiera się dopiero wtedy, gdy pierwszy shader zbliża się do ekranu.
+  // Strona, na której dithering jest tylko w rozwijanym menu, nie ściąga jej bez potrzeby.
+  let lib;
+  const load = () => (lib = lib || import(LIB).catch(() => import(LIB_CDN)));
+
+  const mount = (el, mod) => {
     const { ShaderMount, ditheringFragmentShader, getShaderColorFromString,
-            DitheringShapes, DitheringTypes, ShaderFitOptions } = lib;
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
+            DitheringShapes, DitheringTypes, ShaderFitOptions } = mod;
+    const [shape, type, size, scale, speed, frame] = el.dataset.dither.split(',');
+    const dark = el.classList.contains('dither--dark');
+    try {
+      const m = new ShaderMount(el, ditheringFragmentShader, {
+        u_colorBack: getShaderColorFromString('#00000000'),
+        u_colorFront: getShaderColorFromString(dark ? '#EFECE6' : '#1A1A1A'),
+        u_shape: DitheringShapes[shape],
+        u_type: DitheringTypes[type],
+        u_pxSize: +size,
+        u_fit: ShaderFitOptions.none,
+        u_scale: +scale,
+        u_rotation: 0,
+        u_offsetX: 0,
+        u_offsetY: 0,
+        u_originX: 0.5,
+        u_originY: 0.5,
+        u_worldWidth: 0,
+        u_worldHeight: 0,
+      }, undefined, 0, +frame);
+      mounts.set(el, { m, speed: +speed });
+      el.classList.add('is-live');
+    } catch (e) { /* brak WebGL: zostaje obrazek */ }
+  };
 
-    const mount = (el) => {
-      const [shape, type, size, scale, speed, frame] = el.dataset.dither.split(',');
-      const dark = el.classList.contains('dither--dark');
-      try {
-        const m = new ShaderMount(el, ditheringFragmentShader, {
-          u_colorBack: getShaderColorFromString('#00000000'),
-          u_colorFront: getShaderColorFromString(dark ? '#EFECE6' : '#1A1A1A'),
-          u_shape: DitheringShapes[shape],
-          u_type: DitheringTypes[type],
-          u_pxSize: +size,
-          u_fit: ShaderFitOptions.none,
-          u_scale: +scale,
-          u_rotation: 0,
-          u_offsetX: 0,
-          u_offsetY: 0,
-          u_originX: 0.5,
-          u_originY: 0.5,
-          u_worldWidth: 0,
-          u_worldHeight: 0,
-        }, undefined, 0, +frame);
-        mounts.set(el, { m, speed: +speed });
-        el.classList.add('is-live');
-      } catch (e) { /* brak WebGL: zostaje obrazek */ }
-    };
-
-    // Shader startuje dopiero w pobliżu ekranu i zatrzymuje się poza nim.
-    const io = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting && !mounts.has(target)) mount(target);
-        const it = mounts.get(target);
-        if (it) it.m.setSpeed(isIntersecting && !still.matches ? it.speed : 0);
+  // Shader startuje dopiero w pobliżu ekranu i zatrzymuje się poza nim.
+  const seen = new Set();
+  const update = (el) => {
+    const it = mounts.get(el);
+    if (it) it.m.setSpeed(seen.has(el) && !still.matches ? it.speed : 0);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) seen.add(target); else seen.delete(target);
+      if (isIntersecting && !mounts.has(target)) {
+        load().then((mod) => { if (!mounts.has(target)) mount(target, mod); update(target); }).catch(() => {});
       }
-    }, { rootMargin: '200px' });
-    els.forEach((el) => io.observe(el));
-    still.addEventListener('change', () => els.forEach((el) => { io.unobserve(el); io.observe(el); }));
-  }).catch(() => {});
+      update(target);
+    }
+  }, { rootMargin: '200px' });
+  els.forEach((el) => io.observe(el));
+  still.addEventListener('change', () => els.forEach(update));
 }

@@ -31,6 +31,18 @@ FOOTER_NAV = [
     ("eksperymenty.html", "Eksperymenty"),
 ]
 
+# Skrypt trafia na stronę tylko wtedy, gdy jest na niej element, którym się zajmuje
+# (wzorzec szukany w treści strony i w panelach menu). None = na każdej stronie.
+SCRIPTS = [
+    ("assets/dither.js", r"data-dither"),
+    ("assets/nav.js", None),
+    ("assets/reel.js", r'id="reel-dialog"'),
+    ("assets/rows.js", r'class="(service|faq__item|timeline)\b'),
+    ("assets/compare.js", r"cs-compare__stage"),
+    ("assets/proto.js", r"data-proto|data-video"),
+    ("assets/stages.js", r'class="cs-stage"|data-play|data-stages'),
+]
+
 # plik: (tytuł, opis, aktywna pozycja menu, pasek z case study u góry)
 PAGES = {
     "index.html": ("Agata Kręczkowska — UX Researcher & Product Builder",
@@ -45,10 +57,19 @@ PAGES = {
     "o-mnie.html": ("O mnie — Agata Kręczkowska",
                     "Najpierw rozumiem. Potem buduję. UX Researcher & Product Builder.",
                     "o-mnie.html", True),
+    "404.html": ("Nie ma takiej strony — Agata Kręczkowska",
+                 "Adres jest błędny albo strona zmieniła miejsce.",
+                 None, False),
     "eksperymenty.html": ("Eksperymenty — Agata Kręczkowska",
                           "Testuję, buduję, sprawdzam: prototypy, narzędzia i projekty po godzinach.",
                           "eksperymenty.html", True),
 }
+
+# Strona 404 pokazuje się pod dowolnym, także zagnieżdżonym adresem, więc sama ustala, skąd brać style i linki:
+# na *.github.io katalogiem strony jest pierwszy człon ścieżki, wszędzie indziej korzeń domeny.
+HEAD_404 = """
+  <meta name="robots" content="noindex">
+  <script>document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">')</script>"""
 
 ANNOUNCE = """
   <a class="announce" href="case-formularz.html">
@@ -183,6 +204,7 @@ def render(name, title, desc, active, announce):
     body = (ROOT / "src" / name).read_text(encoding="utf-8")
     parts = partials()
     panels = mega_panels(parts, len(case_pages()))
+    panels_html = "".join(panels.values())
     for key, value in parts.items():
         body = body.replace("{{" + key + "}}", value.rstrip("\n"))
     assert "{{" not in body, f"nieznany fragment w {name}"
@@ -190,10 +212,15 @@ def render(name, title, desc, active, announce):
     # opcjonalny arkusz jednej strony, np. case-sportdata.css obok case-sportdata.html
     own = name[:-5] + ".css"
     own_css = f'\n  <link rel="stylesheet" href="{own}?v={VER}">' if (ROOT / own).exists() else ""
+    # wspólny arkusz case studies trafia tylko na podstrony case studies
+    is_case = name.startswith("case-") and name != "case-studies.html"
+    case_css = f'\n  <link rel="stylesheet" href="case-study.css?v={VER}">' if is_case else ""
+    scripts = "\n".join(f'  <script defer src="{src}?v={VER}"></script>'
+                        for src, mark in SCRIPTS if mark is None or re.search(mark, body + panels_html))
     return f"""<!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8">{HEAD_404 if name == "404.html" else ""}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t}</title>
   <meta name="description" content="{desc}">
@@ -203,8 +230,7 @@ def render(name, title, desc, active, announce):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v={VER}">
-  <link rel="stylesheet" href="case-study.css?v={VER}">{own_css}
+  <link rel="stylesheet" href="styles.css?v={VER}">{case_css}{own_css}
 </head>
 <body>
   <div class="top">
@@ -227,7 +253,7 @@ def render(name, title, desc, active, announce):
 
   <footer class="footer" id="kontakt">
     <div class="footer__top">
-      <a href="index.html" class="footer__logo"><img src="assets/logo.svg" alt="Kręczkowska" width="232" height="34"></a>
+      <a href="index.html" class="footer__logo"><img src="assets/logo.svg" alt="Kręczkowska" width="232" height="34" loading="lazy"></a>
       <nav class="footer__links" aria-label="Nawigacja w stopce">
 {nav_links(None, "        ", FOOTER_NAV)}
       </nav>
@@ -252,13 +278,7 @@ def render(name, title, desc, active, announce):
       <span>Polityka prywatności</span>
     </div>
   </footer>
-  <script defer src="assets/dither.js?v={VER}"></script>
-  <script defer src="assets/nav.js?v={VER}"></script>
-  <script defer src="assets/reel.js?v={VER}"></script>
-  <script defer src="assets/rows.js?v={VER}"></script>
-  <script defer src="assets/compare.js?v={VER}"></script>
-  <script defer src="assets/proto.js?v={VER}"></script>
-  <script defer src="assets/stages.js?v={VER}"></script>
+{scripts}
 </body>
 </html>
 """

@@ -8,10 +8,6 @@
 .cs .cs-head__main .h1 { font-size: clamp(36px, 5vw, 48px); }
 .cs .cs-head__main .lead { padding-bottom: 0; color: var(--body); font-size: 16px; letter-spacing: 0.01em; }
 .cs .dark { gap: 40px; }
-.cs .finding { gap: 12px 40px; }
-.cs .finding__num { width: auto; font-size: 24px; line-height: 1.2; }
-.cs .finding__title { font-size: 24px; line-height: 1.2; }
-.cs .finding .text { letter-spacing: 0; }
 
 /* ---------- Pasek NDA / statusu (pełna szerokość) ---------- */
 .cs-bar {
@@ -130,10 +126,10 @@
 .cs-gallery figcaption { color: var(--body); font-family: var(--inter); font-size: 14px; line-height: 20px; }
 .cs-gallery--framed img { border: 1px solid var(--ink); }
 
-/* Ilustracje etapów (Sportdata): pastelowe tło, cienka prawie czarna kreska, czarne akcenty. Rusza się jedna naraz (assets/stages.js):
+/* Ilustracje etapów (Sportdata): karta bez tła, z cienkim obrysem; prawie czarna kreska, czarne akcenty, pastel (--tone) tylko w ekranie i znaczkach. Rusza się jedna naraz (assets/stages.js):
    .is-reset cofa ilustrację do stanu wyjściowego, .is-on rozgrywa ruch, bez klas widać stan końcowy. Opóźnienie kroku: --d. */
 .cs-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.cs-stage { --ease: cubic-bezier(.65, 0, .35, 1); --spring: cubic-bezier(.34, 1.56, .64, 1); display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 24px 24px 0; background: var(--tone); color: var(--ink); overflow: hidden; }
+.cs-stage { --ease: cubic-bezier(.65, 0, .35, 1); --spring: cubic-bezier(.34, 1.56, .64, 1); display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 24px 24px 0; border: 1px solid var(--ink); color: var(--ink); overflow: hidden; }
 .cs-stage__key { margin: 0; }
 .cs-stage figcaption { min-height: 78px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; line-height: 26px; text-wrap: pretty; }
 .cs-stage__art { display: block; width: calc(100% + 48px); height: auto; margin: auto -24px 0; }
@@ -308,10 +304,6 @@
 
 @media (max-width: 860px) {
   .cs .h2 { font-size: 28px; }
-  .cs .finding { gap: 8px 16px; }
-  .cs .finding__num { width: auto; }
-  .cs .finding__title { font-size: 22px; }
-  .cs .finding .text { padding-left: 0; }
   .cs-visual { padding-block: 24px; }
   .cs-visual__cell { padding: 20px; }
   .cs-visual__caption { flex-direction: column; align-items: flex-start; padding: 14px 20px; }
@@ -332,7 +324,6 @@
 @media (max-width: 1100px) {
   .cs-steps { flex-wrap: wrap; }
   .cs-steps .card { flex: 1 1 50%; }
-  .cs-gallery--4 { --cols: 2 !important; }
   .cs-stage { padding: 20px 20px 0; }
   .cs-stage figcaption { min-height: 104px; }
   .cs-stage__art { width: calc(100% + 40px); margin-inline: -20px; }
@@ -348,7 +339,7 @@
   .cs-block { gap: 32px; }
   .cs .cs-effect, .cs .cs-quote { padding-block: 48px; }
   .cs-steps .card { flex: none; }
-  .cs-gallery:not(.cs-gallery--4) { --cols: 1 !important; }
+  .cs-gallery { --cols: 1 !important; }
   .cs-stages { grid-template-columns: minmax(0, 460px); justify-content: center; }
   .cs-media > img { flex: none; width: 100%; }
   .cs-finds, .cs-quotes { grid-template-columns: minmax(0, 1fr); }
