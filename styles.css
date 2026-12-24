@@ -511,7 +511,7 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .story { padding: 40px 20px; border-bottom: 1px solid var(--ink); }
 .story__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; padding: 40px; }
 .story__photo { width: 100%; height: 300px; overflow: clip; background: var(--ink); }
-.story__photo img { width: 100%; height: 100%; object-fit: cover; }
+.story__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.06); }
 .story__text { display: flex; flex-direction: column; gap: 12px; width: 60%; }
 
 /* ---------- FAQ ---------- */
