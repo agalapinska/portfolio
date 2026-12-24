@@ -36,6 +36,7 @@ FOOTER_NAV = [
 SCRIPTS = [
     ("assets/dither.js", r"data-dither"),
     ("assets/nav.js", None),
+    ("assets/consent.js", None),
     ("assets/reel.js", r'id="reel-dialog"'),
     ("assets/rows.js", r'class="(service|faq__item|timeline)\b'),
     ("assets/compare.js", r"cs-compare__stage"),
@@ -67,6 +68,25 @@ PAGES = {
 
 # Strona 404 pokazuje się pod dowolnym, także zagnieżdżonym adresem, więc sama ustala, skąd brać style i linki:
 # na *.github.io katalogiem strony jest pierwszy człon ścieżki, wszędzie indziej korzeń domeny.
+# Hotjar: kod śledzący w <head> każdej strony (identyfikator witryny w hjid). Włącza się dopiero
+# po zgodzie z baneru (assets/consent.js) i nigdy w podglądzie lokalnym.
+HOTJAR = """
+  <!-- Hotjar Tracking Code for kreczkowska portfolio -->
+  <script>
+    window.loadHotjar = function () {
+      if (window.hj || /^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) return;
+      (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6858308,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+      })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    };
+    try { if (localStorage.getItem('consent-analytics') === 'yes') loadHotjar(); } catch (e) {}
+  </script>"""
+
 HEAD_404 = """
   <meta name="robots" content="noindex">
   <script>document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">')</script>"""
@@ -230,7 +250,7 @@ def render(name, title, desc, active, announce):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v={VER}">{case_css}{own_css}
+  <link rel="stylesheet" href="styles.css?v={VER}">{case_css}{own_css}{HOTJAR}
 </head>
 <body>
   <div class="top">
@@ -275,7 +295,7 @@ def render(name, title, desc, active, announce):
     <div class="footer__bottom">
       <span>© 2026 Agata Kręczkowska</span>
       <span>Lead Product Designer</span>
-      <span>Polityka prywatności</span>
+      <button type="button" class="footer__privacy" data-consent-open>Ustawienia prywatności</button>
     </div>
   </footer>
 {scripts}

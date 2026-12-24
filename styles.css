@@ -580,6 +580,23 @@ details[open] .faq__icon::after { display: none; }
 .footer__label, .footer__bottom { color: var(--dim); font-size: 11px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
 .footer__value { font-size: 20px; font-weight: 500; line-height: 24px; }
 .footer__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding: 32px var(--pad); }
+.footer__privacy { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.footer__privacy:hover { color: var(--paper); text-decoration: underline 1px; text-underline-offset: 4px; }
+
+/* Baner zgody na analitykę (assets/consent.js): Hotjar włącza się dopiero po zgodzie. */
+.consent {
+  position: fixed; right: var(--pad); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+  display: flex; flex-direction: column; gap: 12px; width: min(440px, calc(100vw - 2 * var(--pad))); padding: 24px;
+  background: var(--ink); color: var(--paper); box-shadow: 0 0 0 1px var(--paper);
+  opacity: 0; translate: 0 14px; transition: opacity .25s ease, translate .3s cubic-bezier(.2, .7, .2, 1);
+}
+.consent[hidden] { display: none; }
+.consent.is-on { opacity: 1; translate: none; }
+.consent__title { margin: 0; font-size: 20px; font-weight: 500; line-height: 24px; }
+.consent__text { margin: 0; color: var(--soft); font-family: var(--inter); font-size: 14px; line-height: 1.5; }
+.consent__actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px; }
+.consent__actions .btn { flex: 1 1 0; justify-content: center; padding-inline: 16px; cursor: pointer; font-family: inherit; }
+@media (prefers-reduced-motion: reduce) { .consent { transition: none; } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
