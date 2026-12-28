@@ -1,0 +1,40 @@
+# Agata Kręczkowska
+
+> Lead Product Designer, AI Native. For 8 years she has been researching and designing physical and digital products: she runs UX research, designs UX/UI and builds working prototypes with AI. Founder of Vetmed24h and author of the Pathboard app.
+
+Agata Kręczkowska is a Lead Product Designer (AI Native) who works remotely. Lead Product Designer is the main role she is looking for; she is also open to senior product designer and UX/UI roles. She is the founder of Vetmed24h, a system for veterinary clinics with a pet health record for owners, and the author of Pathboard, a macOS app that maps paths through a product. Her case studies cover insurance, sport and access control, health, real estate and product data. Clients she has worked with include mBank, mObywatel, PayU, GS1, Exura and Sportdata; some projects are under NDA and anonymised.
+
+Contact: agata.kreczkowska@gmail.com · LinkedIn: https://www.linkedin.com/in/akreczkowska
+
+## Pages
+
+- [Agata Kręczkowska](https://kreczkowska.pro/en/): Lead Product Designer, AI Native. I ask questions, run research and design products, so that decisions rest on knowledge about users rather than guesswork.
+- [About](https://kreczkowska.pro/en/o-mnie.html): I’m Agata, a Lead Product Designer and an architect by training. For 8 years I have been researching and designing physical and digital products: first I understand, then I build.
+- [Case studies](https://kreczkowska.pro/en/case-studies.html): Case studies from UX research, strategy and product design: insurance, sport, health, real estate and product data. From question to decision.
+- [Testimonials](https://kreczkowska.pro/en/referencje.html): Recommendations from the people I have worked with: those who commissioned the research, those who put the insights into practice, and those I mentored.
+- [Experiments](https://kreczkowska.pro/en/eksperymenty.html): Prototypes, tools and after-hours projects: Pathboard, Panel Ceramika, A garden from scratch, Vetmed24h and Household budget. I test, I build, I check.
+- [Pathboard · experiment](https://kreczkowska.pro/en/pathboard.html): Pathboard: a map of product paths for macOS, synced with Claude. A short clip and the app to download.
+
+## Case studies
+
+- [From workshops to a change in thinking · case study](https://kreczkowska.pro/en/case-dane-produktowe.html): The team wanted to improve a platform that showed products as a plain table. After the workshops it works with one measure and initiatives with a measurable goal.
+- [Exura: a product built around one problem · case study](https://kreczkowska.pro/en/case-exura.html): A medical startup had a working demo and a list of features. As Head of Product I centred the product on one problem: the patient drops out of treatment.
+- [Sometimes the form isn’t the problem · case study](https://kreczkowska.pro/en/case-formularz.html): The client came with a ready-made question and the assumption that the form was to blame. Research with 20 respondents showed that the cause lay elsewhere in the service.
+- [RITE tests, or what bothers the user · case study](https://kreczkowska.pro/en/case-nieruchomosci.html): A real estate portal wanted to know why listings are promoted for such a short time. 16 moderated sessions ended with two models for buying promotion.
+- [A trip to the match taught everyone a lesson · case study](https://kreczkowska.pro/en/case-sportdata.html): Sportdata case study: field research showed where the problem really lay, and the company dropped a costly development path.
+- [Vetmed24h · case study](https://kreczkowska.pro/en/case-vetmed24h.html): A product of my own: a system for veterinary clinics and a pet health record for owners. From a diagnosis in clinics to a pilot in March 2027.
+
+## Wersja polska
+
+- [Agata Kręczkowska](https://kreczkowska.pro/): Lead Product Designer, AI Native. Zadaję pytania, prowadzę badania i projektuję produkty, żeby decyzje opierały się na wiedzy o użytkownikach, a nie na zgadywaniu.
+- [O mnie](https://kreczkowska.pro/o-mnie.html): Jestem Agata, Lead Product Designer i inżynierka architektka. Od 8 lat badam i projektuję produkty fizyczne i cyfrowe: najpierw rozumiem, potem buduję.
+- [Case studies](https://kreczkowska.pro/case-studies.html): Case studies z badań UX, strategii i projektowania produktów: ubezpieczenia, sport, zdrowie, nieruchomości i dane produktowe. Od pytania do decyzji.
+- [Referencje](https://kreczkowska.pro/referencje.html): Rekomendacje osób, z którymi pracowałam: tych, którzy zlecali badania, wdrażali wnioski, i tych, których prowadziłam jako mentorka.
+- [Eksperymenty](https://kreczkowska.pro/eksperymenty.html): Prototypy, narzędzia i projekty po godzinach: Pathboard, Panel Ceramika, Ogród od zera, Vetmed24h i Budżet domowy. Testuję, buduję, sprawdzam.
+- [Pathboard · eksperyment](https://kreczkowska.pro/pathboard.html): Pathboard: mapa ścieżek produktu na macOS, zsynchronizowana z Claude. Krótki shot i aplikacja do pobrania.
+- [Od warsztatów do zmiany sposobu myślenia · case study](https://kreczkowska.pro/case-dane-produktowe.html): Zespół chciał poprawić platformę, która pokazywała produkty jako zwykłą tabelę. Po warsztatach pracuje na jednej mierze i inicjatywach z mierzalnym celem.
+- [Exura: produkt wokół jednego problemu · case study](https://kreczkowska.pro/case-exura.html): Startup medyczny miał działające demo i listę funkcji. Jako Head of Product ustawiłam produkt wokół jednego problemu: pacjent wypada z leczenia.
+- [Czasami to nie formularz jest problemem · case study](https://kreczkowska.pro/case-formularz.html): Klient przyszedł z gotowym pytaniem i założeniem, że winny jest formularz. Badania z 20 respondentami pokazały, że przyczyna leży w innym miejscu usługi.
+- [Testy RITE, czyli co uwiera użytkownika · case study](https://kreczkowska.pro/case-nieruchomosci.html): Portal nieruchomości chciał wiedzieć, dlaczego ogłoszenia są promowane tak krótko. 16 moderowanych sesji skończyło się dwoma modelami zakupu promocji.
+- [Wyjście na mecz było nauczką dla wszystkich · case study](https://kreczkowska.pro/case-sportdata.html): Case study Sportdata: badanie w terenie pokazało, gdzie naprawdę leży problem, i firma zrezygnowała z kosztownej ścieżki rozwoju.
+- [Vetmed24h · case study](https://kreczkowska.pro/case-vetmed24h.html): Produkt mojego autorstwa: system dla klinik weterynaryjnych i karta zdrowia pupila dla opiekunów. Od diagnozy w gabinetach do pilotażu w marcu 2027.

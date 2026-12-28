@@ -191,6 +191,148 @@ def social(name, lang="pl"):
   <link rel="canonical" href="{url}">"""
 
 
+# ---------- SEO i GEO: dane strukturalne, mapa strony, robots.txt, llms.txt ----------
+PERSON_ID, WEBSITE_ID = SITE + "#agata", SITE + "#website"
+PERSON = {
+    "pl": "Lead Product Designer, AI Native. Od 8 lat bada i projektuje produkty fizyczne i cyfrowe: prowadzi badania UX, "
+          "projektuje UX/UI i buduje działające prototypy z AI. Założycielka Vetmed24h i autorka aplikacji Pathboard.",
+    "en": "Lead Product Designer, AI Native. For 8 years she has been researching and designing physical and digital products: "
+          "she runs UX research, designs UX/UI and builds working prototypes with AI. Founder of Vetmed24h and author of the Pathboard app.",
+}
+KNOWS = ["Product design", "UX research", "UX/UI design", "Usability testing", "RITE testing", "Product discovery",
+         "Service design", "Design systems", "Prototyping with AI", "Product strategy"]
+_TABLE = None
+
+
+def tr(text, lang):
+    """Tekst po angielsku ze słownika i18n (dla danych strukturalnych i llms.txt); po polsku bez zmian."""
+    global _TABLE
+    if lang != "en":
+        return text
+    if _TABLE is None:
+        _TABLE = i18n.load() or {}
+    return _TABLE.get(i18n.norm(text), text)
+
+
+def plain(html):
+    """Tekst bez znaczników i twardych spacji."""
+    import html as _html
+    return " ".join(_html.unescape(re.sub(r"<[^>]+>", " ", html)).replace("\xa0", " ").split()).replace(" .", ".").replace(" ,", ",")
+
+
+def page_url(name, lang="pl"):
+    return SITE + ("en/" if lang == "en" else "") + ("" if name == "index.html" else name)
+
+
+def src_date(name, first=False):
+    """Data z historii gita: ostatnia zmiana pliku src/<name> (albo pierwsza, gdy first). Plik zmieniony od ostatniego commita dostaje dzisiejszą."""
+    import subprocess, datetime
+    path = f"src/{name}"
+    run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if not first and run("status", "--porcelain", "--", path):
+        return datetime.date.today().isoformat()
+    dates = run("log", "--format=%cs", "--", path).split()
+    return (dates[-1] if first else dates[0]) if dates else datetime.date.today().isoformat()
+
+
+def schema(name, title, desc, body, lang="pl"):
+    """Opis strony dla wyszukiwarek i modeli AI (JSON-LD): kim jest autorka, czym jest ta podstrona, jej pytania i odpowiedzi."""
+    if name == "404.html":
+        return ""
+    url = page_url(name, lang)
+    is_case = name.startswith("case-") and name != "case-studies.html"
+    person = {
+        "@type": "Person", "@id": PERSON_ID, "name": "Agata Kręczkowska", "url": SITE,
+        "jobTitle": "Lead Product Designer", "description": PERSON[lang],
+        "knowsAbout": KNOWS, "knowsLanguage": ["pl", "en"], "sameAs": [LINKEDIN_URL],
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in
+                     ("Politechnika Bydgoska", "Uniwersytet SWPS", "Collegium Da Vinci")],
+    }
+    website = {"@type": "WebSite", "@id": WEBSITE_ID, "url": SITE, "name": "Agata Kręczkowska",
+               "inLanguage": ["pl", "en"], "publisher": {"@id": PERSON_ID}}
+    kind = {"o-mnie.html": "ProfilePage", "case-studies.html": "CollectionPage", "eksperymenty.html": "CollectionPage"}.get(name, "WebPage")
+    page = {"@type": kind, "@id": url + "#page", "url": url, "name": tr(title, lang), "description": tr(desc, lang),
+            "inLanguage": lang, "isPartOf": {"@id": WEBSITE_ID}, "about": {"@id": PERSON_ID},
+            "dateModified": src_date(name)}
+    if name in ("index.html", "o-mnie.html"):
+        page["mainEntity"] = {"@id": PERSON_ID}
+    graph = [person, website, page]
+    vetmed = {"@type": "WebApplication", "@id": SITE + "#vetmed24h", "name": "Vetmed24h", "url": "https://vetmed24.pl",
+              "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+              "description": tr("Produkt mojego autorstwa: system dla klinik weterynaryjnych i karta zdrowia pupila dla opiekunów. Od diagnozy w gabinetach do pilotażu w marcu 2027.", lang),
+              "creator": {"@id": PERSON_ID}}
+    pathboard = {"@type": "SoftwareApplication", "@id": SITE + "#pathboard", "name": "Pathboard", "url": page_url("pathboard.html", lang),
+                 "applicationCategory": "DesignApplication", "operatingSystem": "macOS",
+                 "description": tr(PAGES["pathboard.html"][1], lang), "creator": {"@id": PERSON_ID}}
+    if name in ("index.html", "o-mnie.html", "eksperymenty.html"):
+        graph += [vetmed, pathboard]
+    elif name == "case-vetmed24h.html":
+        graph.append(vetmed)
+    elif name == "pathboard.html":
+        graph.append(pathboard)
+    if is_case:
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S).group(1).strip()
+        graph.append({
+            "@type": "Article", "@id": url + "#article", "headline": plain(tr(h1, lang)), "description": tr(desc, lang),
+            "inLanguage": lang, "mainEntityOfPage": {"@id": url + "#page"},
+            "author": {"@id": PERSON_ID}, "publisher": {"@id": PERSON_ID},
+            "datePublished": src_date(name, first=True), "dateModified": src_date(name),
+            "image": f"{SITE}assets/og/{'en/' if lang == 'en' else ''}{name[:-5]}.png",
+            "articleSection": "Case study",
+        })
+        graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Agata Kręczkowska", "item": page_url("index.html", lang)},
+            {"@type": "ListItem", "position": 2, "name": "Case studies", "item": page_url("case-studies.html", lang)},
+            {"@type": "ListItem", "position": 3, "name": plain(tr(h1, lang))},
+        ]})
+    faq = re.findall(r'<details class="faq__item">\s*<summary><span>(.*?)</span>.*?</summary>\s*<p class="text">(.*?)</p>', body, re.S)
+    if faq:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": [
+            {"@type": "Question", "name": plain(tr(q, lang)),
+             "acceptedAnswer": {"@type": "Answer", "text": plain(tr(a, lang))}} for q, a in faq]})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+    return '\n  <script type="application/ld+json">\n' + data.replace("</", "<\\/") + "\n  </script>"
+
+
+def seo_files(pages):
+    """robots.txt, sitemap.xml i llms.txt w katalogu głównym, z tej samej listy stron co reszta builda."""
+    names = [n for n in pages if n != "404.html"]
+    urls = []
+    for n in names:
+        for lang in ("pl", "en"):
+            alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{page_url(n, l if l != "x-default" else "pl")}"/>'
+                          for l in ("pl", "en", "x-default"))
+            urls.append(f"  <url>\n    <loc>{page_url(n, lang)}</loc>\n    <lastmod>{src_date(n)}</lastmod>{alt}\n  </url>")
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    cases = [n for n in names if n.startswith("case-") and n != "case-studies.html"]
+    line = lambda n, lang: f"- [{tr(pages[n][0], lang).split(' | ')[0]}]({page_url(n, lang)}): {tr(pages[n][1], lang)}"
+    block = lambda lang, ns: "\n".join(line(n, lang) for n in ns)
+    main_pages = ["index.html", "o-mnie.html", "case-studies.html", "referencje.html", "eksperymenty.html", "pathboard.html"]
+    (ROOT / "llms.txt").write_text(f"""# Agata Kręczkowska
+
+> {PERSON['en']}
+
+Agata Kręczkowska is a Lead Product Designer (AI Native) who works remotely. Lead Product Designer is the main role she is looking for; she is also open to senior product designer and UX/UI roles. She is the founder of Vetmed24h, a system for veterinary clinics with a pet health record for owners, and the author of Pathboard, a macOS app that maps paths through a product. Her case studies cover insurance, sport and access control, health, real estate and product data. Clients she has worked with include mBank, mObywatel, PayU, GS1, Exura and Sportdata; some projects are under NDA and anonymised.
+
+Contact: {EMAIL} · LinkedIn: {LINKEDIN_URL}
+
+## Pages
+
+{block('en', main_pages)}
+
+## Case studies
+
+{block('en', cases)}
+
+## Wersja polska
+
+{block('pl', main_pages + cases)}
+""", encoding="utf-8")
+
+
 def alternates(name):
     """Powiązanie wersji językowych tej samej strony (dla wyszukiwarek)."""
     if name == "404.html":
@@ -227,11 +369,13 @@ CTA_HOME = cta("Zespół <em>nie wie, co</em> zrobić?",
 MEGA = {"case-studies.html": "mega-cases", "eksperymenty.html": "mega-exp"}
 
 # Case study pokazywane w panelu „Case studies” (okładka jak na liście).
+# Wzór rastra w okładce dostaje w panelu własny identyfikator (xm-dth-…): panel bywa ukryty,
+# a wzór z ukrytego SVG nie rysuje się w tej samej okładce na karcie.
 MEGA_CASE = {
     "href": "case-nieruchomosci.html",
     "label": "Case study",
     "title": "Testy RITE, czyli co uwiera użytkownika",
-    "dither": "wave,8x8,2.4,2.24,0.21,2228709.56",
+    "cover": "cover-rite",
 }
 
 
@@ -272,7 +416,9 @@ def mega_panels(parts, n_cases):
           <a href="referencje.html">Referencje</a>
         </div>
         <a class="mega__feature" href="{c['href']}">
-          <div class="dither dither--dark" data-dither="{c['dither']}"></div>
+          <div class="exp__cover exp__cover--art exp__cover--dark mega__art">
+{parts[c['cover']].rstrip().replace("xa-dth-", "xm-dth-")}
+          </div>
           <span class="mega__caption">
             <span class="label">{c['label']}</span>
             <span class="mega__caption-title">{c['title']} <span aria-hidden="true">→</span></span>
@@ -319,6 +465,11 @@ def partials():
     copy = ul.replace('<ul class="clients__list">', '<ul class="clients__list" aria-hidden="true">')
     parts["clients"] = parts["clients"].replace(
         ul, f'        <div class="clients__marquee"><div class="clients__track">\n{ul}{copy}{copy}        </div></div>\n')
+    # karty case studies mają okładki z _covers.html: wstawiamy je tu, zanim karty trafią na strony
+    for key in ("cases", "cases-more"):
+        for name, value in parts.items():
+            if name.startswith("cover-"):
+                parts[key] = parts[key].replace("{{" + name + "}}", value.rstrip("\n"))
     # lista case studies: pierwszy projekt jest tam wyróżnioną kartą, reszta idzie zwykłymi kartami
     parts["cases-rest"] = parts["cases"].split("</article>", 1)[1].lstrip("\n")
     parts.update({"cta": CTA, "cta-home": CTA_HOME, "email": EMAIL, "cv": CV_URL, "linkedin": LINKEDIN_URL})
@@ -351,10 +502,10 @@ def render(name, title, desc, active, announce):
   <meta name="description" content="{desc}">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:type" content="website">{social(name)}{alternates(name)}{ICONS}
+  <meta property="og:type" content="{'article' if is_case else 'website'}">{social(name)}{alternates(name)}{ICONS}{schema(name, title, desc, body)}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v={VER}">{case_css}{own_css}{HOTJAR}{POSTHOG}
 </head>
 <body>
@@ -461,8 +612,13 @@ if __name__ == "__main__":
         en = html.replace('<html lang="pl">', '<html lang="en">', 1)
         en = en.replace(lang_switch(name), lang_switch(name, "en")).replace(lang_link(name), lang_link(name, "en"))
         en = en.replace(social(name), social(name, "en"))
+        body = (ROOT / "src" / name).read_text(encoding="utf-8")
+        for key, value in partials().items():
+            body = body.replace("{{" + key + "}}", value)
+        en = en.replace(schema(name, meta[0], meta[1], body), schema(name, meta[0], meta[1], body, "en"))
         en = i18n.relocate(i18n.translate(en, table, missing).replace(CV_URL, CV_URL_EN))
         (ROOT / "en" / name).write_text(en, encoding="utf-8")
+    seo_files(PAGES)
     if table and missing:
         (ROOT / "i18n" / "missing.json").write_text(json.dumps(missing, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"wersja EN: {len(missing)} tekstów bez tłumaczenia (lista w i18n/missing.json)")

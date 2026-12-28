@@ -5,7 +5,7 @@
 .cs-ba .cs-visual__cell { justify-content: space-between; gap: 24px; }
 .cs-ba .cs-visual__head { gap: 10px; }
 .cs-ba .cs-visual__cell:not(.cs-visual__cell--dark) .cs-visual__note { color: var(--muted); }
-.cs-ba__title { font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 36px; }
+.cs-ba__title { font-size: var(--fs-4xl); font-weight: 500; letter-spacing: -0.02em; line-height: 36px; }
 
 /* paski-atrapy pozycji listy; szerokość w --w */
 .cs-bars { display: flex; flex-direction: column; gap: 12px; }
@@ -19,13 +19,13 @@
 .cs-path__track { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 740px; padding-top: 24px; }
 .cs-path__why { padding-right: 13%; text-align: right; }
 .cs-path__line { display: block; width: 100%; height: auto; }
-.cs-path__stops { display: flex; justify-content: space-between; gap: 12px; color: var(--body); font-family: var(--inter); font-size: 16px; line-height: 24px; }
+.cs-path__stops { display: flex; justify-content: space-between; gap: 12px; color: var(--body); font-family: var(--inter); font-size: var(--fs-md); line-height: 24px; }
 .cs-path__stops .is-off { color: var(--dim); }
 .cs-path__claim { padding-top: 16px; }
 .cs-path .cs-path__day { flex: 0 0 330px; justify-content: space-between; gap: 24px; }
 .cs-path__stat { display: flex; flex-direction: column; gap: 12px; }
-.cs-path__num { font-size: 88px; font-weight: 500; letter-spacing: -0.05em; line-height: 88px; white-space: nowrap; }
-.cs-path__numlabel { color: rgba(239, 236, 230, 0.8); font-family: var(--inter); font-size: 18px; line-height: 27px; }
+.cs-path__num { font-size: var(--fs-num); font-weight: 500; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+.cs-path__numlabel { color: rgba(239, 236, 230, 0.8); font-family: var(--inter); font-size: var(--fs-lg); line-height: 27px; }
 
 @media (max-width: 1100px) {
   .cs-ba .cs-visual__cells { min-height: 0; }
@@ -34,7 +34,7 @@
 }
 
 @media (max-width: 860px) {
-  .cs-ba__title { font-size: 28px; line-height: 32px; }
+  .cs-ba__title { font-size: var(--fs-3xl); line-height: 32px; }
   .cs-path__track { padding-top: 8px; }
-  .cs-path__num { font-size: 64px; line-height: 64px; }
+  .cs-path__num { font-size: var(--fs-num); line-height: 1; }
 }

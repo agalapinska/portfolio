@@ -8,7 +8,7 @@
 .vm-map__node--main { background: var(--ink); color: var(--paper); }
 .vm-map__node--main .text { color: var(--soft); }
 .vm-map__node--below { grid-column: 3; }
-.vm-map__link { display: flex; align-items: center; min-width: 96px; font-size: 13px; line-height: 16px; color: var(--muted); }
+.vm-map__link { display: flex; align-items: center; min-width: 96px; font-size: var(--fs-sm); line-height: 18px; color: var(--muted); }
 .vm-map__link span { flex: 1; padding-bottom: 6px; border-bottom: 1px dashed var(--ink); text-align: center; }
 .vm-map__link--down { grid-column: 3; justify-content: center; min-height: 56px; }
 .vm-map__link--down span { flex: 0 0 auto; padding: 0 0 0 10px; border-bottom: 0; border-left: 1px dashed var(--ink); line-height: 56px; }
@@ -17,13 +17,13 @@
 .vm-flow__main { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 28px; }
 .vm-flow__steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .vm-flow__step { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 16px; border: 1px solid var(--ink); }
-.vm-flow__key { color: var(--muted); font-size: 14px; line-height: 18px; }
-.vm-flow__name { font-size: 18px; font-weight: 500; line-height: 22px; }
-.vm-flow__sub { max-width: 620px; color: var(--muted); font-family: var(--inter); font-size: 16px; line-height: 24px; }
+.vm-flow__key { color: var(--muted); font-size: var(--fs-sm); line-height: 18px; }
+.vm-flow__name { font-size: var(--fs-lg); font-weight: 500; line-height: 22px; }
+.vm-flow__sub { max-width: 620px; color: var(--muted); font-family: var(--inter); font-size: var(--fs-md); line-height: 24px; }
 .vm-flow__side { flex: 0 0 330px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px; background: var(--ink); color: var(--paper); }
 .vm-flow__side .eyebrow { color: var(--dim); }
-.vm-flow__list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 38px; }
-.vm-flow__note { color: rgba(239, 236, 230, 0.8); font-family: var(--inter); font-size: 16px; line-height: 24px; }
+.vm-flow__list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-4xl); font-weight: 500; letter-spacing: -0.02em; line-height: 38px; }
+.vm-flow__note { color: rgba(239, 236, 230, 0.8); font-family: var(--inter); font-size: var(--fs-md); line-height: 24px; }
 .cs-effect .btn { justify-self: start; align-self: flex-start; width: fit-content; }
 
 @media (max-width: 1100px) {

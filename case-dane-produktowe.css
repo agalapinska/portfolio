@@ -8,20 +8,20 @@
 .cs3-flow__track--dark .eyebrow { color: var(--dim); }
 .cs3-flow__steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .cs3-flow__steps--one { flex: 0 0 192px; }
-.cs3-step { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 16px; border: 1px solid var(--ink); color: var(--ink); font-size: 18px; font-weight: 500; line-height: 22px; }
+.cs3-step { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 16px; border: 1px solid var(--ink); color: var(--ink); font-size: var(--fs-lg); font-weight: 500; line-height: 22px; }
 .cs3-step--light { border: 0; background: var(--paper); }
-.cs3-step__num { color: var(--muted); font-size: 14px; font-weight: 400; line-height: 18px; }
+.cs3-step__num { color: var(--muted); font-size: var(--fs-sm); font-weight: 400; line-height: 18px; }
 .cs3-flow__after { display: flex; align-items: center; gap: 24px; }
-.cs3-flow__note { font-size: 20px; font-weight: 500; line-height: 26px; }
+.cs3-flow__note { font-size: var(--fs-xl); font-weight: 500; line-height: 26px; }
 .cs3-flow__effect { flex: 0 0 330px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px; border-left: 1px solid var(--ink); }
 .cs3-flow__result { display: flex; flex-direction: column; gap: 12px; }
-.cs3-flow__value { font-size: 104px; font-weight: 500; letter-spacing: -0.05em; line-height: 100px; white-space: nowrap; }
-.cs3-flow__label { color: var(--body); font-family: var(--inter); font-size: 18px; line-height: 27px; }
+.cs3-flow__value { font-size: var(--fs-num); font-weight: 500; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+.cs3-flow__label { color: var(--body); font-family: var(--inter); font-size: var(--fs-lg); line-height: 27px; }
 
 @media (max-width: 1100px) {
   .cs3-flow { flex-direction: column; }
   .cs3-flow__effect { flex: none; border-top: 1px solid var(--ink); border-left: 0; }
-  .cs3-flow__value { font-size: 80px; line-height: 80px; }
+  .cs3-flow__value { font-size: var(--fs-num); line-height: 1; }
 }
 
 @media (max-width: 860px) {
@@ -29,7 +29,7 @@
   .cs3-flow__steps:not(.cs3-flow__steps--one) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs3-flow__after { flex-direction: column; align-items: flex-start; gap: 16px; }
   .cs3-flow__steps--one { flex: none; width: 192px; max-width: 100%; }
-  .cs3-flow__value { font-size: 64px; line-height: 64px; }
+  .cs3-flow__value { font-size: var(--fs-num); line-height: 1; }
 }
 
 @media (max-width: 420px) {

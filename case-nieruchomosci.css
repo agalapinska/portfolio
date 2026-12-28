@@ -5,17 +5,17 @@
 .cs-loop__main { flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 28px; }
 .cs-loop__steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .cs-loop__step { flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 16px; border: 1px solid var(--ink); }
-.cs-loop__key { color: var(--muted); font-size: 14px; line-height: 18px; }
-.cs-loop__name { font-size: 18px; font-weight: 500; line-height: 22px; }
+.cs-loop__key { color: var(--muted); font-size: var(--fs-sm); line-height: 18px; }
+.cs-loop__name { font-size: var(--fs-lg); font-weight: 500; line-height: 22px; }
 /* strzałka powrotna: od środka 4. kroku do środka 1. (proporcje stałe, skaluje się z szerokością) */
 .cs-loop__arrow { display: block; width: 100%; height: auto; }
 .cs-loop__versions { flex: 0 0 330px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px; background: var(--ink); color: var(--paper); }
 .cs-loop__versions .eyebrow { color: var(--dim); }
 .cs-loop__list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-weight: 500; }
-.cs-loop__list li:nth-child(1) { color: var(--muted); font-size: 24px; line-height: 30px; }
-.cs-loop__list li:nth-child(2) { color: var(--dim); font-size: 32px; line-height: 38px; }
-.cs-loop__list li:nth-child(3) { font-size: 48px; letter-spacing: -0.03em; line-height: 52px; }
-.cs-loop__note { color: rgba(239, 236, 230, 0.8); font-family: var(--inter); font-size: 18px; line-height: 27px; }
+.cs-loop__list li:nth-child(1) { color: var(--muted); font-size: var(--fs-2xl); line-height: 30px; }
+.cs-loop__list li:nth-child(2) { color: var(--dim); font-size: var(--fs-4xl); line-height: 38px; }
+.cs-loop__list li:nth-child(3) { font-size: var(--fs-6xl); letter-spacing: -0.03em; line-height: 52px; }
+.cs-loop__note { color: rgba(239, 236, 230, 0.8); font-family: var(--inter); font-size: var(--fs-lg); line-height: 27px; }
 
 @media (max-width: 1100px) {
   .cs-loop { flex-direction: column; }
