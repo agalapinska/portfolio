@@ -59,25 +59,25 @@ SCRIPTS = [
 
 # plik: (tytuł, opis, aktywna pozycja menu, pasek z case study u góry)
 PAGES = {
-    "index.html": ("Agata Kręczkowska — Lead Product Designer | AI Native",
-                   "Zadaję pytania i pokazuję kierunek. Z AI każdy postawi produkt w tydzień. Ja pytam: po co, ile i skąd to wiemy.",
+    "index.html": ("Agata Kręczkowska | Lead Product Designer | AI Native",
+                   "Lead Product Designer, AI Native. Zadaję pytania, prowadzę badania i projektuję produkty, żeby decyzje opierały się na wiedzy o użytkownikach, a nie na zgadywaniu.",
                    None, True),
-    "case-studies.html": ("Case studies — Agata Kręczkowska",
-                          "Od pytania do decyzji: case studies z badań, strategii i projektowania produktów.",
+    "case-studies.html": ("Case studies | Agata Kręczkowska",
+                          "Case studies z badań UX, strategii i projektowania produktów: ubezpieczenia, sport, zdrowie, nieruchomości i dane produktowe. Od pytania do decyzji.",
                           "case-studies.html", True),
-    "referencje.html": ("Referencje — Agata Kręczkowska",
-                        "Słowa osób, z którymi pracowałam: przełożonych, developerów i klientów.",
+    "referencje.html": ("Referencje | Agata Kręczkowska",
+                        "Rekomendacje osób, z którymi pracowałam: tych, którzy zlecali badania, wdrażali wnioski, i tych, których prowadziłam jako mentorka.",
                         None, True),
-    "o-mnie.html": ("O mnie — Agata Kręczkowska",
-                    "Najpierw rozumiem. Potem buduję. Lead Product Designer | AI Native.",
+    "o-mnie.html": ("O mnie | Agata Kręczkowska",
+                    "Jestem Agata, Lead Product Designer i inżynierka architektka. Od 8 lat badam i projektuję produkty fizyczne i cyfrowe: najpierw rozumiem, potem buduję.",
                     "o-mnie.html", True),
-    "404.html": ("Nie ma takiej strony — Agata Kręczkowska",
+    "404.html": ("Nie ma takiej strony | Agata Kręczkowska",
                  "Adres jest błędny albo strona zmieniła miejsce.",
                  None, False),
-    "eksperymenty.html": ("Eksperymenty — Agata Kręczkowska",
-                          "Testuję, buduję, sprawdzam: prototypy, narzędzia i projekty po godzinach.",
+    "eksperymenty.html": ("Eksperymenty | Agata Kręczkowska",
+                          "Prototypy, narzędzia i projekty po godzinach: Pathboard, Panel Ceramika, Ogród od zera, Vetmed24h i Budżet domowy. Testuję, buduję, sprawdzam.",
                           "eksperymenty.html", True),
-    "pathboard.html": ("Pathboard — Agata Kręczkowska",
+    "pathboard.html": ("Pathboard · eksperyment | Agata Kręczkowska",
                        "Pathboard: mapa ścieżek produktu na macOS, zsynchronizowana z Claude. Krótki shot i aplikacja do pobrania.",
                        "eksperymenty.html", True),
 }
@@ -122,6 +122,7 @@ HEAD_404 = """
   <script>document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">')</script>"""
 
 SITE = "https://kreczkowska.pro/"
+OG_VER = hashlib.md5(b"".join(f.read_bytes() for f in sorted((ROOT / "assets" / "og").glob("*.png")))).hexdigest()[:8]
 CHEVRON = '<svg class="lang__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 
 
@@ -162,6 +163,34 @@ def announce_bar(name, lang="pl"):
   </div>
 """
 
+ICONS = """
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#EFECE6">"""
+
+
+def social(name, lang="pl"):
+    """Adres kanoniczny i podgląd linku (Open Graph, X): okładka 1200 × 630 z assets/og/, osobna dla każdego języka.
+    Okładki powstają poza buildem; po zmianie nagłówka strony trzeba wygenerować nową."""
+    if name == "404.html":
+        return ""
+    path = "" if name == "index.html" else name
+    pre = "en/" if lang == "en" else ""
+    url = f"{SITE}{pre}{path}"
+    img = f"{SITE}assets/og/{pre}{name[:-5]}.png?v={OG_VER}"
+    return f"""
+  <meta property="og:site_name" content="Agata Kręczkowska">
+  <meta property="og:locale" content="{'en_GB' if lang == 'en' else 'pl_PL'}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{img}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{img}">
+  <link rel="canonical" href="{url}">"""
+
+
 def alternates(name):
     """Powiązanie wersji językowych tej samej strony (dla wyszukiwarek)."""
     if name == "404.html":
@@ -201,7 +230,7 @@ MEGA = {"case-studies.html": "mega-cases", "eksperymenty.html": "mega-exp"}
 MEGA_CASE = {
     "href": "case-nieruchomosci.html",
     "label": "Case study",
-    "title": "Dwa modele w miejscu jednej ścieżki",
+    "title": "Testy RITE, czyli co uwiera użytkownika",
     "dither": "wave,8x8,2.4,2.24,0.21,2228709.56",
 }
 
@@ -322,7 +351,7 @@ def render(name, title, desc, active, announce):
   <meta name="description" content="{desc}">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:type" content="website">{alternates(name)}
+  <meta property="og:type" content="website">{social(name)}{alternates(name)}{ICONS}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
@@ -412,8 +441,8 @@ def case_pages():
             continue
         first = f.read_text(encoding="utf-8").splitlines()[0].strip()
         assert first.startswith("<!-- title:") and first.endswith("-->"), f"brak nagłówka w {f.name}"
-        title, desc = first[4:-3].split("|", 1)
-        out[f.name] = (title.split(":", 1)[1].strip(), desc.split(":", 1)[1].strip(),
+        title, desc = first[4:-3].split("| desc:", 1)   # w tytule może być „|”, więc dzielimy na „| desc:”
+        out[f.name] = (title.split(":", 1)[1].strip(), desc.strip(),
                        "case-studies.html", False)
     return out
 
@@ -431,6 +460,7 @@ if __name__ == "__main__":
         # wersja angielska: ta sama strona z tekstami ze słownika i18n/en.json
         en = html.replace('<html lang="pl">', '<html lang="en">', 1)
         en = en.replace(lang_switch(name), lang_switch(name, "en")).replace(lang_link(name), lang_link(name, "en"))
+        en = en.replace(social(name), social(name, "en"))
         en = i18n.relocate(i18n.translate(en, table, missing).replace(CV_URL, CV_URL_EN))
         (ROOT / "en" / name).write_text(en, encoding="utf-8")
     if table and missing:

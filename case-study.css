@@ -85,7 +85,7 @@
 .cs-cjm__emotions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 26px; text-align: center; }
 
 /* ---------- Następne case study: podpis nad kafelkiem, kafelek z obrysem (cały prowadzi do case study), tagi projektu pod tytułem. ---------- */
-.cs-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 40px; padding: 80px var(--pad); }
+.cs-next { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 80px var(--pad); }
 .cs-next__card { grid-column: 1 / -1; position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 64px; padding: 32px; border: 1px solid var(--ink); }
 .cs-next__text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .cs-next__meta { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; line-height: 16px; text-transform: uppercase; }
@@ -346,7 +346,6 @@
   .cs-cjm__pager button:disabled { color: var(--soft); }
   .cs-cjm__count { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; line-height: 16px; text-transform: uppercase; white-space: nowrap; }
   .cs-next { grid-template-columns: minmax(0, 1fr); padding-block: 56px; }
-  .cs-next__all { order: 1; }
   .cs-next__card { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
 }
 

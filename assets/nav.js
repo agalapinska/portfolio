@@ -161,3 +161,12 @@ if (bar) {
     leave.addEventListener('close', () => { if (from) from.focus({ preventScroll: true }); });
   }
 }
+
+// Case study: gdy dolny link „Wszystkie case studies” jest na ekranie, górny pasek powrotu znika.
+{
+  const end = document.querySelector('.cs-back--end');
+  const top = document.querySelector('.cs-back:not(.cs-back--end)');
+  if (end && top && window.IntersectionObserver) {
+    new IntersectionObserver(([e]) => top.classList.toggle('is-off', e.isIntersecting)).observe(end);
+  }
+}

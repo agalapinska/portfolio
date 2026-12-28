@@ -504,6 +504,10 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 /* ---------- Case study detail ---------- */
 /* Pasek powrotu do listy: przypięty tuż pod nawigacją, z tym samym szkłem, żeby w każdej chwili dało się cofnąć. */
 .cs-back { position: sticky; top: var(--top); z-index: 20; display: flex; align-items: center; height: var(--back-h); padding-inline: var(--pad); border-bottom: 1px solid var(--ink); background: rgba(239, 236, 230, 0.66); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+/* Ten sam link na samym dole case study, nad stopką. Gdy jest na ekranie, górny pasek powrotu znika. */
+.cs-back { transition: opacity .2s ease, visibility .2s; }
+.cs-back.is-off { opacity: 0; visibility: hidden; pointer-events: none; }
+.cs-back--end { position: static; border-top: 1px solid var(--ink); border-bottom: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 :root:has(.cs-back) { --back-h: 48px; scroll-padding-top: calc(var(--top) + var(--back-h)); }
 .cs-head { display: flex; flex-direction: column; gap: 48px; padding: 48px var(--pad) 64px; }
 .cs-head__main { display: flex; align-items: flex-end; justify-content: space-between; gap: 64px; }
