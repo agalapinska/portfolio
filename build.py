@@ -6,12 +6,15 @@ Treść stron edytuj w src/, a nie w plikach .html w katalogu głównym.
 """
 from pathlib import Path
 import hashlib
+import json
+
+import i18n
 import re
 
 ROOT = Path(__file__).parent
 EMAIL = "agata.kreczkowska@gmail.com"
 # Wersja w adresach styli i skryptu: przeglądarka nie pokaże starej kopii z pamięci.
-VER_FILES = ["styles.css", "assets/dither.js", "assets/nav.js", "assets/reel.js", "assets/rows.js", "assets/compare.js", "assets/proto.js", "assets/stages.js"]
+VER_FILES = ["styles.css", "assets/dither.js", "assets/nav.js", "assets/consent.js", "assets/reel.js", "assets/rows.js", "assets/compare.js", "assets/proto.js", "assets/stages.js"]
 VER_FILES += sorted(f.name for f in ROOT.glob("case-*.css"))  # arkusze case studies też dostają ?v=
 VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in VER_FILES)).hexdigest()[:8]
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
@@ -22,6 +25,15 @@ NAV = [
     ("o-mnie.html", "O mnie"),
     ("#kontakt", "Kontakt"),          # kotwica do stopki (sekcja „Kontakt” w projekcie)
     ("eksperymenty.html", "Eksperymenty"),
+]
+
+# menu pod przyciskiem „Menu” na wąskich ekranach
+MOBILE_NAV = [
+    ("case-studies.html", "Case studies"),
+    ("o-mnie.html", "O mnie"),
+    ("eksperymenty.html", "Eksperymenty"),
+    ("referencje.html", "Referencje"),
+    ("#kontakt", "Kontakt"),
 ]
 
 FOOTER_NAV = [
@@ -64,6 +76,9 @@ PAGES = {
     "eksperymenty.html": ("Eksperymenty — Agata Kręczkowska",
                           "Testuję, buduję, sprawdzam: prototypy, narzędzia i projekty po godzinach.",
                           "eksperymenty.html", True),
+    "pathboard.html": ("Pathboard — Agata Kręczkowska",
+                       "Pathboard: mapa ścieżek produktu na macOS, zsynchronizowana z Claude. Krótki shot i aplikacja do pobrania.",
+                       "eksperymenty.html", True),
 }
 
 # Strona 404 pokazuje się pod dowolnym, także zagnieżdżonym adresem, więc sama ustala, skąd brać style i linki:
@@ -87,17 +102,75 @@ HOTJAR = """
     try { if (localStorage.getItem('consent-analytics') === 'yes') loadHotjar(); } catch (e) {}
   </script>"""
 
+POSTHOG = """
+  <!-- PostHog (projekt 851009): włącza się po zgodzie z banera, tak jak Hotjar -->
+  <script>
+    window.loadPosthog = function () {
+      if (window.posthog || /^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname)) return;
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_tUjpBkEhrUuepcQb7gLLiKEYwjFX37bZBKtEA4Pn7Fnt', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30'
+      });
+    };
+    try { if (localStorage.getItem('consent-analytics') === 'yes') loadPosthog(); } catch (e) {}
+  </script>"""
+
 HEAD_404 = """
   <meta name="robots" content="noindex">
   <script>document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">')</script>"""
 
-ANNOUNCE = """
-  <a class="announce" href="case-formularz.html">
-    <span class="announce__label">Case study</span>
-    <span>Czasami to nie formularz jest problemem</span>
-    <span aria-hidden="true">→</span>
-  </a>
+SITE = "https://kreczkowska.pro/"
+CHEVRON = '<svg class="lang__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+
+
+def lang_switch(name, lang="pl"):
+    """Przełącznik języka w pasku u góry. Strony EN leżą w katalogu en/ pod tymi samymi nazwami."""
+    other = name if name != "404.html" else "index.html"
+    if lang == "pl":
+        cur, short, label, items = "Polski", "PL", "Język: polski. Zmień język", (
+            '<span class="lang__item is-current" aria-current="true">Polski</span>'
+            f'<a class="lang__item" href="en/{other}" lang="en" hreflang="en">English</a>')
+    else:
+        cur, short, label, items = "English", "EN", "Language: English. Change language", (
+            '<span class="lang__item is-current" aria-current="true">English</span>'
+            f'<a class="lang__item" href="../{other}" lang="pl" hreflang="pl">Polski</a>')
+    return f"""<details class="lang" translate="no">
+      <summary class="lang__btn" aria-label="{label}"><span class="lang__full">{cur}</span><span class="lang__short" aria-hidden="true">{short}</span>{CHEVRON}</summary>
+      <div class="lang__menu">{items}</div>
+    </details>"""
+
+
+def lang_link(name, lang="pl"):
+    """Zmiana języka w stopce: jest na każdej stronie, także tam, gdzie nie ma paska u góry."""
+    other = name if name != "404.html" else "index.html"
+    if lang == "pl":
+        return f'<a class="footer__privacy" href="en/{other}" lang="en" hreflang="en" translate="no">English</a>'
+    return f'<a class="footer__privacy" href="../{other}" lang="pl" hreflang="pl" translate="no">Polski</a>'
+
+
+def announce_bar(name, lang="pl"):
+    return f"""
+  <div class="announce">
+    <a class="announce__link" href="case-formularz.html">
+      <span class="announce__label">Case study</span>
+      <span class="announce__title">Czasami to nie formularz jest problemem</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    {lang_switch(name, lang)}
+  </div>
 """
+
+def alternates(name):
+    """Powiązanie wersji językowych tej samej strony (dla wyszukiwarek)."""
+    if name == "404.html":
+        return ""
+    path = "" if name == "index.html" else name
+    return f"""
+  <link rel="alternate" hreflang="pl" href="{SITE}{path}">
+  <link rel="alternate" hreflang="en" href="{SITE}en/{path}">
+  <link rel="alternate" hreflang="x-default" href="{SITE}{path}">"""
+
 
 def cta(heading, text):
     return f"""
@@ -157,10 +230,10 @@ def mega_panels(parts, n_cases):
     c = MEGA_CASE
     stat_html = "\n".join(
         f'          <div class="mega__stat"><p class="mega__value">{v}</p><p class="mega__note">{l}</p></div>' for v, l in stats)
-    tiles = "\n".join(f"""          <a class="mega__tile" href="{href}" target="_blank" rel="noopener">
+    tiles = "\n".join(f"""          <a class="mega__tile" href="{href}"{' target="_blank" rel="noopener"' if href.startswith("http") else ""}>
             <span class="eyebrow eyebrow--row"><span>{num}</span><span class="muted">{tags}</span></span>
             <span class="mega__tile-title">{name}</span>
-            <span class="mega__go">Zobacz <span aria-hidden="true">↗</span></span>
+            <span class="mega__go">Zobacz <span aria-hidden="true">{"↗" if href.startswith("http") else "→"}</span></span>
           </a>""" for href, num, tags, name in exps)
     cases = f"""      <div class="mega" id="mega-cases" hidden>
         <div class="mega__links">
@@ -201,7 +274,9 @@ def partials():
     src = ROOT / "src"
     parts = {n: (src / f"_{n}.html").read_text(encoding="utf-8") for n in ("cases", "cases-more", "stats", "faq")}
     name = None
-    for line in (src / "_partials.html").read_text(encoding="utf-8").splitlines(keepends=True):
+    # _covers.html: animowane okładki eksperymentów (fragmenty cover-…)
+    lines = sum(((src / f).read_text(encoding="utf-8").splitlines(keepends=True) for f in ("_partials.html", "_covers.html")), [])
+    for line in lines:
         s = line.strip()
         if s.startswith("<!--") and s.endswith("-->"):
             name = s[4:-3].strip()
@@ -246,25 +321,35 @@ def render(name, title, desc, active, announce):
   <meta name="description" content="{desc}">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="website">{alternates(name)}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v={VER}">{case_css}{own_css}{HOTJAR}
+  <link rel="stylesheet" href="styles.css?v={VER}">{case_css}{own_css}{HOTJAR}{POSTHOG}
 </head>
 <body>
   <div class="top">
-{ANNOUNCE if announce else ""}
+{announce_bar(name) if announce else ""}
   <header class="nav">
-    <a class="logo" href="index.html" aria-label="Kręczkowska — strona główna">Kręczko<em>w</em>ska</a>
+    <a class="logo" href="index.html" aria-label="Kręczkowska — strona główna"><span translate="no">Kręczko<em>w</em>ska</span></a>
     <nav class="nav__links" aria-label="Główna nawigacja">
 {nav_links(active, "      ", panels=panels)}
     </nav>
     <div class="nav__actions">
       <a class="btn btn--outline btn--sm nav__cv" href="{CV_URL}"><span class="u">CV (PDF)</span> ↗</a>
       <a class="btn btn--solid btn--sm" href="mailto:{EMAIL}">Porozmawiajmy</a>
+      <button type="button" class="btn btn--outline btn--sm nav__menu" aria-controls="mnav" aria-expanded="false">
+        <svg class="nav__menu-open" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M0 1h20M0 6h20M0 11h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="nav__menu-close" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M4.5 .5l11 11M15.5 .5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Menu</span>
+      </button>
     </div>
   </header>
+  <nav class="mnav" id="mnav" aria-label="Menu na telefonie" hidden>
+{nav_links(active, "    ", MOBILE_NAV)}
+    <a href="{CV_URL}">CV (PDF) <span aria-hidden="true">↗</span></a>
+    <div class="mnav__lang">{lang_link(name)}</div>
+  </nav>
   </div>
 
   <main>
@@ -296,6 +381,7 @@ def render(name, title, desc, active, announce):
       <span>© 2026 Agata Kręczkowska</span>
       <span>Lead Product Designer</span>
       <button type="button" class="footer__privacy" data-consent-open>Ustawienia prywatności</button>
+      {lang_link(name)}
     </div>
   </footer>
 {scripts}
@@ -321,6 +407,22 @@ def case_pages():
 
 if __name__ == "__main__":
     PAGES.update(case_pages())
+    table, missing = i18n.load(), []
+    (ROOT / "en").mkdir(exist_ok=True)
     for name, meta in PAGES.items():
-        (ROOT / name).write_text(render(name, *meta), encoding="utf-8")
+        html = render(name, *meta)
+        (ROOT / name).write_text(html, encoding="utf-8")
         print("zbudowano", name)
+        if name == "404.html" or not table:
+            continue
+        # wersja angielska: ta sama strona z tekstami ze słownika i18n/en.json
+        en = html.replace('<html lang="pl">', '<html lang="en">', 1)
+        en = en.replace(lang_switch(name), lang_switch(name, "en")).replace(lang_link(name), lang_link(name, "en"))
+        en = i18n.relocate(i18n.translate(en, table, missing))
+        (ROOT / "en" / name).write_text(en, encoding="utf-8")
+    if table and missing:
+        (ROOT / "i18n" / "missing.json").write_text(json.dumps(missing, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"wersja EN: {len(missing)} tekstów bez tłumaczenia (lista w i18n/missing.json)")
+    elif table:
+        (ROOT / "i18n" / "missing.json").unlink(missing_ok=True)
+        print("wersja EN: komplet tłumaczeń")

@@ -1,9 +1,22 @@
-// Baner zgody na analitykę. Hotjar (window.loadHotjar z <head>) włącza się dopiero po „Zgadzam się”;
+// Baner zgody na analitykę. Hotjar i PostHog (window.loadHotjar, window.loadPosthog z <head>) włączają się dopiero po „Zgadzam się”;
 // decyzja siedzi w localStorage, a zmienić ją można przyciskiem „Ustawienia prywatności” w stopce.
 (() => {
   const KEY = 'consent-analytics';
   const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const write = (v) => { try { localStorage.setItem(KEY, v); } catch (e) { /* tryb prywatny: pytamy ponownie */ } };
+
+  // Teksty w języku strony (wersja angielska leży w katalogu /en/).
+  const T = document.documentElement.lang === 'en' ? {
+    title: 'May I see how you use this site?',
+    text: 'If you agree, Hotjar and PostHog will record how you move around the site (pages visited, clicks, scrolling) and set cookies. Nothing is switched on without your consent. You can change your decision in the footer, under “Privacy settings”.',
+    yes: 'I agree',
+    no: 'I don’t agree',
+  } : {
+    title: 'Mogę zobaczyć, jak korzystasz z&nbsp;tej strony?',
+    text: 'Jeśli się zgodzisz, narzędzia Hotjar i&nbsp;PostHog zapiszą, jak poruszasz się po stronie (odwiedzone podstrony, kliknięcia, przewijanie), i&nbsp;ustawią ciasteczka. Bez zgody nic się nie włącza. Decyzję zmienisz w&nbsp;stopce, w&nbsp;„Ustawieniach prywatności”.',
+    yes: 'Zgadzam się',
+    no: 'Nie zgadzam się',
+  };
 
   let bar = null;
   let opener = null;
@@ -14,11 +27,11 @@
     el.hidden = true;
     el.setAttribute('aria-labelledby', 'consent-title');
     el.innerHTML = `
-      <h2 class="consent__title" id="consent-title">Mogę zobaczyć, jak korzystasz z&nbsp;tej strony?</h2>
-      <p class="consent__text">Jeśli się zgodzisz, narzędzie Hotjar zapisze, jak poruszasz się po stronie (kliknięcia, przewijanie), i&nbsp;ustawi ciasteczka. Bez zgody nic się nie włącza. Decyzję zmienisz w&nbsp;stopce, w&nbsp;„Ustawieniach prywatności”.</p>
+      <h2 class="consent__title" id="consent-title">${T.title}</h2>
+      <p class="consent__text">${T.text}</p>
       <div class="consent__actions">
-        <button type="button" class="btn btn--sm btn--light" data-consent="yes">Zgadzam się</button>
-        <button type="button" class="btn btn--sm btn--ghost" data-consent="no">Nie zgadzam się</button>
+        <button type="button" class="btn btn--sm btn--light" data-consent="yes">${T.yes}</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-consent="no">${T.no}</button>
       </div>`;
     el.querySelectorAll('[data-consent]').forEach((b) => b.addEventListener('click', () => decide(b.dataset.consent)));
     el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && read()) hide(); });
@@ -40,22 +53,25 @@
     if (opener) { opener.focus(); opener = null; }
   }
 
-  // Cofnięcie zgody: kasujemy ciasteczka Hotjara i przeładowujemy stronę, żeby skrypt przestał działać.
+  // Cofnięcie zgody: kasujemy ciasteczka i dane Hotjara oraz PostHoga i przeładowujemy stronę, żeby skrypty przestały działać.
   function forget() {
     const host = location.hostname;
     const root = host.split('.').slice(-2).join('.');
-    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_hj')).forEach((n) => {
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^(_hj|ph_|__ph_)/.test(n)).forEach((n) => {
       ['', `; domain=${host}`, `; domain=.${root}`].forEach((d) => {
         document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
       });
     });
+    [localStorage, sessionStorage].forEach((store) => {
+      try { Object.keys(store).filter((k) => /^(ph_|__ph_)/.test(k)).forEach((k) => store.removeItem(k)); } catch (e) { /* brak dostępu */ }
+    });
   }
 
   function decide(v) {
-    const running = !!document.querySelector('script[src*="hotjar"]');
+    const running = !!(document.querySelector('script[src*="hotjar"]') || window.posthog);
     write(v);
     hide();
-    if (v === 'yes') { if (window.loadHotjar) window.loadHotjar(); return; }
+    if (v === 'yes') { ['loadHotjar', 'loadPosthog'].forEach((f) => { if (window[f]) window[f](); }); return; }
     if (running) { forget(); location.reload(); }
   }
 

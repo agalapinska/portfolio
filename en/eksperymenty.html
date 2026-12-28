@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiments — Agata Kręczkowska</title>
+  <meta name="description" content="I test, I build, I check: prototypes, tools and after-hours projects.">
+  <meta property="og:title" content="Experiments — Agata Kręczkowska">
+  <meta property="og:description" content="I test, I build, I check: prototypes, tools and after-hours projects.">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="pl" href="https://kreczkowska.pro/eksperymenty.html">
+  <link rel="alternate" hreflang="en" href="https://kreczkowska.pro/en/eksperymenty.html">
+  <link rel="alternate" hreflang="x-default" href="https://kreczkowska.pro/eksperymenty.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=6b329784">
+  <!-- Hotjar Tracking Code for kreczkowska portfolio -->
+  <script>
+    window.loadHotjar = function () {
+      if (window.hj || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+      (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6858308,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+      })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    };
+    try { if (localStorage.getItem('consent-analytics') === 'yes') loadHotjar(); } catch (e) {}
+  </script>
+  <!-- PostHog (projekt 851009): włącza się po zgodzie z banera, tak jak Hotjar -->
+  <script>
+    window.loadPosthog = function () {
+      if (window.posthog || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_tUjpBkEhrUuepcQb7gLLiKEYwjFX37bZBKtEA4Pn7Fnt', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30'
+      });
+    };
+    try { if (localStorage.getItem('consent-analytics') === 'yes') loadPosthog(); } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="top">
+
+  <div class="announce">
+    <a class="announce__link" href="case-formularz.html">
+      <span class="announce__label">Case study</span>
+      <span class="announce__title">Sometimes the form isn’t the problem</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    <details class="lang" translate="no">
+      <summary class="lang__btn" aria-label="Language: English. Change language"><span class="lang__full">English</span><span class="lang__short" aria-hidden="true">EN</span><svg class="lang__chevron" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+      <div class="lang__menu"><span class="lang__item is-current" aria-current="true">English</span><a class="lang__item" href="../eksperymenty.html" lang="pl" hreflang="pl">Polski</a></div>
+    </details>
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Kręczkowska — home page"><span translate="no">Kręczko<em>w</em>ska</span></a>
+    <nav class="nav__links" aria-label="Main navigation">
+      <a href="case-studies.html" data-mega="mega-cases" aria-controls="mega-cases" aria-expanded="false">Case studies</a>
+      <div class="mega" id="mega-cases" hidden>
+        <div class="mega__links">
+          <a href="case-studies.html">Case studies<sup>6</sup></a>
+          <a href="case-studies.html#pozostale">Other projects</a>
+          <a href="referencje.html">Testimonials</a>
+        </div>
+        <a class="mega__feature" href="case-bank.html">
+          <div class="dither dither--dark" data-dither="wave,8x8,2.4,2.24,0.21,2228709.56"></div>
+          <span class="mega__caption">
+            <span class="label">Case study · Banking</span>
+            <span class="mega__caption-title">Service first, product second <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <figure class="mega__quote mega__glass">
+          <blockquote>“Working with her is a pure pleasure. She doesn’t try to force her own solution; instead she tries to understand the other side and the design constraints that come with it.”</blockquote>
+          <figcaption><span class="mega__name">Piotr Wiatr</span><span class="label">Lead Software Engineer/Sportdata</span></figcaption>
+        </figure>
+        <div class="mega__stats mega__glass">
+          <div class="mega__stat"><p class="mega__value">8 years</p><p class="mega__note">in research and design of physical and digital products</p></div>
+          <div class="mega__stat"><p class="mega__value">200h +</p><p class="mega__note">of conversations with users and clients</p></div>
+        </div>
+      </div>
+      <a href="o-mnie.html">About</a>
+      <a href="#kontakt">Contact</a>
+      <a href="eksperymenty.html" aria-current="page" data-mega="mega-exp" aria-controls="mega-exp" aria-expanded="false">Experiments</a>
+      <div class="mega mega--exp" id="mega-exp" hidden>
+        <div class="mega__links">
+          <a href="eksperymenty.html">Experiments<sup>5</sup></a>
+          <a href="eksperymenty.html#jak">How I experiment</a>
+        </div>
+        <div class="mega__tiles mega__glass">
+          <a class="mega__tile" href="https://agalapinska.github.io/panel-ceramika/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>01</span><span class="muted">Prototype · Next.js · shadcn/ui</span></span>
+            <span class="mega__tile-title">Panel Ceramika</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="https://agalapinska.github.io/ogrod-od-zera/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>02</span><span class="muted">Guide · Content · AI</span></span>
+            <span class="mega__tile-title">A garden from scratch</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="https://agalapinska.github.io/budzet-domowy/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>03</span><span class="muted">Tool · Dashboard · HTML</span></span>
+            <span class="mega__tile-title">Household budget</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="pathboard.html">
+            <span class="eyebrow eyebrow--row"><span>04</span><span class="muted">App · macOS · MCP</span></span>
+            <span class="mega__tile-title">Pathboard</span>
+            <span class="mega__go">See <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="mega__tile" href="https://vetmed24.pl" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>05</span><span class="muted">Product · Next.js · PostgreSQL</span></span>
+            <span class="mega__tile-title">Vetmed24h</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--outline btn--sm nav__cv" href="../assets/Agata_Kreczkowska_CV.pdf"><span class="u">CV (PDF)</span> ↗</a>
+      <a class="btn btn--solid btn--sm" href="mailto:agata.kreczkowska@gmail.com">Let’s talk</a>
+      <button type="button" class="btn btn--outline btn--sm nav__menu" aria-controls="mnav" aria-expanded="false">
+        <svg class="nav__menu-open" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M0 1h20M0 6h20M0 11h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="nav__menu-close" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M4.5 .5l11 11M15.5 .5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+  <nav class="mnav" id="mnav" aria-label="Mobile menu" hidden>
+    <a href="case-studies.html">Case studies</a>
+    <a href="o-mnie.html">About</a>
+    <a href="eksperymenty.html" aria-current="page">Experiments</a>
+    <a href="referencje.html">Testimonials</a>
+    <a href="#kontakt">Contact</a>
+    <a href="../assets/Agata_Kreczkowska_CV.pdf">CV (PDF) <span aria-hidden="true">↗</span></a>
+    <div class="mnav__lang"><a class="footer__privacy" href="../eksperymenty.html" lang="pl" hreflang="pl" translate="no">Polski</a></div>
+  </nav>
+  </div>
+
+  <main>
+    <section class="page-head page-head--halves">
+      <div class="page-head__main">
+        <h1 class="h1">I test, I build, <em>I check.</em></h1>
+      </div>
+      <p class="lead page-head__lead">Small projects where I test ideas and tools before they make it into client work. Each one starts with a question and ends with something you can click. Some of these apps I use every day, or they are available as open source.</p>
+    </section>
+
+    <section class="exp-grid" aria-label="List of experiments">
+      <a class="exp" href="https://agalapinska.github.io/panel-ceramika/" target="_blank" rel="noopener">
+        <div class="exp__cover exp__cover--art exp__cover--dark">
+<svg class="xa" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+  <defs><pattern id="xa-dth-1" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h3v3H0zM3 3h3v3H3z" fill="currentColor"/></pattern></defs>
+  <path class="xa-ln" d="M40 210H560"/>
+  <rect class="xa-heat" x="244" y="104" width="112" height="106" fill="url(#xa-dth-1)"/>
+  <path class="xa-ln" d="M244 210V104H356V210M232 104H368M270 104V86H330V104"/>
+  <g class="xa-pot" style="--i:0"><path class="xa-ln xa-body" d="M94 180h52c0 18-11 30-26 30s-26-12-26-30z"/></g>
+  <g class="xa-pot" style="--i:1"><path class="xa-ln" d="M138 178h10v20h-10"/><path class="xa-ln xa-body" d="M102 166h36v44h-36z"/></g>
+  <g class="xa-pot" style="--i:2"><path class="xa-ln xa-body" d="M108 210c-11-15-10-30 4-38v-12h16v12c14 8 15 23 4 38z"/></g>
+  <path class="xa-ln xa-lo" d="M126 252H294M306 252H474"/>
+  <rect class="xa-ln" x="114" y="246" width="12" height="12"/>
+  <rect x="294" y="246" width="12" height="12" fill="url(#xa-dth-1)"/><rect class="xa-ln" x="294" y="246" width="12" height="12"/>
+  <rect class="xa-fl" x="474" y="246" width="12" height="12"/>
+</svg>
+        </div>
+        <div class="exp__text">
+          <p class="eyebrow eyebrow--row"><span>01</span><span class="muted">Prototype · Next.js · shadcn/ui</span></p>
+          <h2 class="h3">Panel Ceramika</h2>
+          <p class="text">A prototype of a platform for ceramics studios. [One sentence: what question you wanted to test.]</p>
+        </div>
+        <span class="link">See the experiment ↗</span>
+      </a>
+      <a class="exp" href="https://agalapinska.github.io/ogrod-od-zera/" target="_blank" rel="noopener">
+        <div class="exp__cover exp__cover--art">
+<svg class="xa" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+  <defs><pattern id="xa-dth-2" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h3v3H0zM3 3h3v3H3z" fill="currentColor"/></pattern></defs>
+  <circle class="xa-ln xa-sun" cx="92" cy="62" r="16"/>
+  <rect x="70" y="222" width="460" height="24" fill="url(#xa-dth-2)"/>
+  <path class="xa-ln" d="M40 222H560M70 222v24h460v-24"/>
+  <g class="xa-g1"><path class="xa-ln" d="M110 222V144"/><path class="xa-ln xa-body" d="M110 192c-15 0-23-7-25-19 14 0 23 6 25 19z"/><path class="xa-ln xa-body" d="M110 172c14 0 21-7 23-18-13 0-21 6-23 18z"/></g>
+  <g class="xa-g2"><path class="xa-ln" d="M186 222V168"/><path class="xa-ln xa-fl" d="M186 201c-15 0-23-7-25-19 14 0 23 6 25 19z"/><path class="xa-ln xa-fl" d="M186 187c14 0 21-7 23-18-13 0-21 6-23 18z"/></g>
+  <g class="xa-g3"><path class="xa-ln" d="M262 222V130"/><path class="xa-ln xa-body" d="M262 187c-15 0-23-7-25-19 14 0 23 6 25 19z"/><path class="xa-ln xa-body" d="M262 163c14 0 21-7 23-18-13 0-21 6-23 18z"/></g>
+  <g class="xa-g4"><path class="xa-ln" d="M338 222V158"/><path class="xa-ln xa-fl" d="M338 198c-15 0-23-7-25-19 14 0 23 6 25 19z"/><path class="xa-ln xa-fl" d="M338 181c14 0 21-7 23-18-13 0-21 6-23 18z"/></g>
+  <g class="xa-g5"><path class="xa-ln" d="M414 222V138"/><path class="xa-ln xa-body" d="M414 190c-15 0-23-7-25-19 14 0 23 6 25 19z"/><path class="xa-ln xa-body" d="M414 168c14 0 21-7 23-18-13 0-21 6-23 18z"/></g>
+  <g class="xa-g6"><path class="xa-ln" d="M490 222V164"/><path class="xa-ln xa-fl" d="M490 200c-15 0-23-7-25-19 14 0 23 6 25 19z"/><path class="xa-ln xa-fl" d="M490 185c14 0 21-7 23-18-13 0-21 6-23 18z"/></g>
+  <circle class="xa-acc xa-s7" cx="110" cy="135" r="8"/>
+  <circle class="xa-acc xa-s7" cx="262" cy="121" r="8"/>
+  <circle class="xa-acc xa-s8" cx="414" cy="129" r="8"/>
+  <path class="xa-ln xa-lo" d="M70 264v8M112 264v8M154 264v8M195 264v8M237 264v8M279 264v8M321 264v8M363 264v8M405 264v8M446 264v8M488 264v8M530 264v8"/>
+  <rect class="xa-fl xa-month" x="65" y="262" width="10" height="12"/>
+</svg>
+        </div>
+        <div class="exp__text">
+          <p class="eyebrow eyebrow--row"><span>02</span><span class="muted">Guide · Content · AI</span></p>
+          <h2 class="h3">A garden from scratch</h2>
+          <p class="text">A guide to your first vegetable season: a windowsill and balcony in a block of flats, or a bed on an allotment.</p>
+        </div>
+        <span class="link">See the experiment ↗</span>
+      </a>
+      <a class="exp" href="https://agalapinska.github.io/budzet-domowy/" target="_blank" rel="noopener">
+        <div class="exp__cover exp__cover--art">
+<svg class="xa" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+  <defs><pattern id="xa-dth-3" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h3v3H0zM3 3h3v3H3z" fill="currentColor"/></pattern></defs>
+  <rect class="xa-fl xa-tx" style="--i:0" x="96" y="112" width="10" height="10"/>
+  <rect class="xa-fl xa-tx" style="--i:1" x="96" y="158" width="10" height="10"/>
+  <rect class="xa-fl xa-tx" style="--i:2" x="96" y="204" width="10" height="10"/>
+  <path class="xa-ln xa-lo" d="M60 117h28M60 163h28M60 209h28"/>
+  <path class="xa-ln xa-body" d="M250 36H410L460 86V264H250Z"/>
+  <path class="xa-ln" d="M410 36V86H460"/>
+  <path class="xa-ln xa-thick xa-s1" d="M272 104H352"/>
+  <path class="xa-ln xa-lo xa-s1" d="M272 122H324"/>
+  <path class="xa-ln xa-lo" d="M272 244H432"/>
+  <rect class="xa-fl xa-g2" x="272" y="194" width="24" height="50"/>
+  <g class="xa-g3"><rect x="306" y="166" width="24" height="78" fill="url(#xa-dth-3)"/><rect class="xa-ln" x="306" y="166" width="24" height="78"/></g>
+  <rect class="xa-fl xa-g4" x="340" y="204" width="24" height="40"/>
+  <rect class="xa-acc xa-g5" x="374" y="148" width="24" height="96"/>
+  <rect class="xa-fl xa-g6" x="408" y="180" width="24" height="64"/>
+  <path class="xa-ln xa-d7" pathLength="1" d="M284 180 L318 152 L352 190 L386 134 L420 166"/>
+</svg>
+        </div>
+        <div class="exp__text">
+          <p class="eyebrow eyebrow--row"><span>03</span><span class="muted">Tool · Dashboard · HTML</span></p>
+          <h2 class="h3">Household budget</h2>
+          <p class="text">A household finance dashboard: one HTML file, the data stays local only.</p>
+        </div>
+        <span class="link">See the experiment ↗</span>
+      </a>
+      <a class="exp" href="pathboard.html">
+        <div class="exp__cover exp__cover--art exp__cover--dark">
+<svg class="xa" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+  <defs><pattern id="xa-dth-4" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h3v3H0zM3 3h3v3H3z" fill="currentColor"/></pattern></defs>
+  <path class="xa-ln xa-d2" pathLength="1" d="M132 150H164V80H196"/>
+  <path class="xa-ln xa-d2" pathLength="1" d="M132 150H164V220H196"/>
+  <path class="xa-ln xa-d4" pathLength="1" d="M272 80H304V150H336"/>
+  <path class="xa-ln xa-d4" pathLength="1" d="M272 220H304V150H336"/>
+  <path class="xa-ln xa-d6" pathLength="1" d="M412 150H444V80H476"/>
+  <path class="xa-ln xa-d6" pathLength="1" d="M412 150H444V220H476"/>
+  <g class="xa-s1"><rect class="xa-ln xa-body" x="56" y="125" width="76" height="50"/><path class="xa-ln" d="M56 138h76"/><path class="xa-ln xa-lo" d="M66 151h40M66 161h26"/></g>
+  <g class="xa-s3"><rect class="xa-ln xa-body" x="196" y="55" width="76" height="50"/><path class="xa-ln" d="M196 68h76"/><path class="xa-ln xa-lo" d="M206 81h40M206 91h26"/></g>
+  <g class="xa-s3"><rect class="xa-ln xa-body" x="196" y="195" width="76" height="50"/><path class="xa-ln" d="M196 208h76"/><path class="xa-ln xa-lo" d="M206 221h40M206 231h26"/></g>
+  <g class="xa-s5"><rect x="336" y="125" width="76" height="50" fill="url(#xa-dth-4)"/><rect class="xa-ln" x="336" y="125" width="76" height="50"/><path class="xa-ln" d="M336 138h76"/></g>
+  <g class="xa-s7"><rect class="xa-ln xa-body" x="476" y="55" width="76" height="50"/><path class="xa-ln" d="M476 68h76"/><path class="xa-ln xa-lo" d="M486 81h40M486 91h26"/></g>
+  <g class="xa-s7"><rect class="xa-ln xa-body" x="476" y="195" width="76" height="50"/><path class="xa-ln" d="M476 208h76"/><path class="xa-ln xa-lo" d="M486 221h40M486 231h26"/></g>
+  <circle class="xa-acc xa-walk" cx="132" cy="150" r="6"/>
+</svg>
+        </div>
+        <div class="exp__text">
+          <p class="eyebrow eyebrow--row"><span>04</span><span class="muted">App · macOS · MCP</span></p>
+          <h2 class="h3">Pathboard</h2>
+          <p class="text">A map of product paths synced with Claude: screens, components and the connections between steps in one place. macOS only.</p>
+        </div>
+        <span class="link">See the clip and download the app →</span>
+      </a>
+      <a class="exp" href="https://vetmed24.pl" target="_blank" rel="noopener">
+        <div class="exp__cover exp__cover--art">
+<svg class="xa" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+  <defs><pattern id="xa-dth-5" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h3v3H0zM3 3h3v3H3z" fill="currentColor"/></pattern></defs>
+  <path class="xa-ln xa-lo" d="M60 70V250M120 70V250M180 70V250M240 70V250M300 70V250M360 70V250M60 70H360M60 115H360M60 160H360M60 205H360M60 250H360"/>
+  <path class="xa-ln" d="M78 54h24M138 54h24M198 54h24M258 54h24M318 54h24"/>
+  <rect class="xa-fl xa-s1" x="65" y="75" width="50" height="35"/>
+  <g class="xa-s2"><rect x="125" y="120" width="50" height="35" fill="url(#xa-dth-5)"/><rect class="xa-ln" x="125" y="120" width="50" height="35"/></g>
+  <g class="xa-s3"><rect class="xa-ln xa-body" x="185" y="75" width="50" height="35"/><path class="xa-ln xa-lo" d="M193 87h28"/></g>
+  <rect class="xa-acc xa-s4" x="245" y="165" width="50" height="35"/>
+  <rect class="xa-fl xa-s5" x="125" y="210" width="50" height="35"/>
+  <g class="xa-s6"><rect x="305" y="120" width="50" height="35" fill="url(#xa-dth-5)"/><rect class="xa-ln" x="305" y="120" width="50" height="35"/></g>
+  <g class="xa-s7"><rect class="xa-ln xa-body" x="185" y="165" width="50" height="80"/><path class="xa-ln xa-lo" d="M193 177h28"/></g>
+  <rect class="xa-fl xa-s8" x="305" y="210" width="50" height="35"/>
+  <rect class="xa-ln xa-body" x="400" y="70" width="140" height="180"/>
+  <ellipse class="xa-fl" cx="470" cy="128" rx="15" ry="12"/>
+  <circle class="xa-fl" cx="450" cy="110" r="5.5"/><circle class="xa-fl" cx="462" cy="99" r="5.5"/><circle class="xa-fl" cx="478" cy="99" r="5.5"/><circle class="xa-fl" cx="490" cy="110" r="5.5"/>
+  <path class="xa-ln xa-lo" d="M418 162H522M418 176H490"/>
+  <path class="xa-ln xa-ecg" pathLength="1" d="M418 218H448l7-22 10 40 7-18H522"/>
+</svg>
+        </div>
+        <div class="exp__text">
+          <p class="eyebrow eyebrow--row"><span>05</span><span class="muted">Product · Next.js · PostgreSQL</span></p>
+          <h2 class="h3">Vetmed24h</h2>
+          <p class="text">A system for running a veterinary clinic: calendar and online booking, patient records, documentation, inventory and an owner portal.</p>
+        </div>
+        <span class="link">See the experiment ↗</span>
+      </a>
+    </section>
+
+    <section class="split" id="jak">
+      <div class="split__aside">
+        <h2 class="h2">How I <em>experiment</em></h2>
+        <p class="text w-360">Three rules I carry over from research into building.</p>
+      </div>
+      <div class="split__main rows">
+        <div class="row"><span class="row__key">01</span><div class="row__body"><h3 class="title">Question first</h3><p class="text">As a rule, my experiments revolve around passions, interests or wanting to try out new technology. Sometimes I see something that could work in a client’s product, but before I propose it to them, I experiment.</p></div></div>
+        <div class="row"><span class="row__key">02</span><div class="row__body"><h3 class="title">A working prototype in a few days</h3><p class="text">Claude, GitHub, a bit of knowledge and Google :)</p></div></div>
+        <div class="row"><span class="row__key">03</span><div class="row__body"><h3 class="title">I check with people</h3><p class="text">I design with people and for people. Sometimes I catch someone out walking their dog and ask for their phone number, and a few days later we are sitting over coffee and I am testing my app concept.</p></div></div>
+      </div>
+    </section>
+
+
+    <section class="dark cta">
+      <div class="cta__text">
+        <h2 class="cta__title">Do you have a question the team <em>doesn’t know</em> the answer to?</h2>
+        <p>Tell me about it. I’ll write back with how I would approach it and how long it would take.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--light" href="mailto:agata.kreczkowska@gmail.com">Let’s talk</a>
+        <a class="btn btn--ghost" href="mailto:agata.kreczkowska@gmail.com">agata.kreczkowska@gmail.com ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="kontakt">
+    <div class="footer__top">
+      <a href="index.html" class="footer__logo"><img src="../assets/logo.svg" alt="Kręczkowska" width="232" height="34" loading="lazy"></a>
+      <nav class="footer__links" aria-label="Footer navigation">
+        <a href="case-studies.html">Case studies</a>
+        <a href="referencje.html">Testimonials</a>
+        <a href="o-mnie.html">About</a>
+        <a href="eksperymenty.html">Experiments</a>
+      </nav>
+    </div>
+    <div class="footer__contact">
+      <a href="mailto:agata.kreczkowska@gmail.com">
+        <span class="footer__label">E-mail</span>
+        <span class="footer__value">agata.kreczkowska@gmail.com</span>
+      </a>
+      <a href="../assets/Agata_Kreczkowska_CV.pdf">
+        <span class="footer__label">CV</span>
+        <span class="footer__value">download PDF ↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/akreczkowska" target="_blank" rel="noopener">
+        <span class="footer__label">LinkedIn</span>
+        <span class="footer__value">go to profile ↗</span>
+      </a>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Agata Kręczkowska</span>
+      <span>Lead Product Designer</span>
+      <button type="button" class="footer__privacy" data-consent-open>Privacy settings</button>
+      <a class="footer__privacy" href="../eksperymenty.html" lang="pl" hreflang="pl" translate="no">Polski</a>
+    </div>
+  </footer>
+  <script defer src="../assets/dither.js?v=6b329784"></script>
+  <script defer src="../assets/nav.js?v=6b329784"></script>
+  <script defer src="../assets/consent.js?v=6b329784"></script>
+</body>
+</html>

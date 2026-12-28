@@ -106,12 +106,13 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
   backdrop-filter: blur(var(--top-blur)) saturate(1.2);
 }
 .announce {
+  position: relative;
+  z-index: 31;   /* nad nawigacją, żeby lista języków nie chowała się pod nią */
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
   min-height: 36px;
-  padding: 6px 16px;
+  padding: 0 var(--pad);
   background: var(--ink);
   color: var(--paper);
   font-family: var(--inter);
@@ -119,6 +120,21 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
   letter-spacing: 0.01em;
   line-height: 16px;
 }
+.announce__link { display: flex; align-items: center; gap: 12px; min-width: 0; padding-block: 6px; }
+.announce__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.announce__link:hover .announce__title { text-decoration: underline 1px; text-underline-offset: 4px; }
+/* Przełącznik języka w pasku: nazwa bieżącego języka i strzałka, pod spodem lista (bez flag). */
+.lang { position: absolute; top: 0; right: var(--pad); }
+.lang__btn { display: flex; align-items: center; gap: 8px; height: 36px; padding-left: 12px; list-style: none; cursor: pointer; }
+.lang__btn::-webkit-details-marker { display: none; }
+.lang__btn:hover .lang__full, .lang__btn:hover .lang__short { text-decoration: underline 1px; text-underline-offset: 4px; }
+.lang__short { display: none; }
+.lang__chevron { transition: rotate .15s; }
+.lang[open] .lang__chevron { rotate: 180deg; }
+.lang__menu { position: absolute; top: 100%; right: 0; display: flex; flex-direction: column; min-width: 148px; padding: 6px; background: var(--ink); box-shadow: 0 0 0 1px var(--paper); }
+.lang__item { padding: 9px 10px; }
+.lang__item.is-current { color: var(--dim); }
+a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color: var(--ink); }
 .announce__label { color: var(--dim); font-size: 10px; line-height: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 .nav {
   display: flex;
@@ -135,6 +151,14 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .nav__links > a[aria-current="page"] { text-decoration: underline 1px; text-underline-offset: 6px; }
 .nav__links > a[aria-expanded="true"] { text-decoration: underline 1px; text-underline-offset: 6px; }
 .nav__actions { display: flex; align-items: center; gap: 20px; }
+/* Przycisk „Menu” i lista pod nagłówkiem: tylko na wąskich ekranach, gdzie linki z nagłówka się nie mieszczą. */
+.nav__menu { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 48px; padding: 0; background: none; color: inherit; font-family: inherit; cursor: pointer; }
+.nav__menu span { font-size: 8px; font-weight: 500; line-height: 8px; letter-spacing: 0.12em; text-transform: uppercase; }
+.nav__menu-close, .nav__menu[aria-expanded="true"] .nav__menu-open { display: none; }
+.nav__menu[aria-expanded="true"] .nav__menu-close { display: block; }
+.nav__menu[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+@media (hover: none) { .nav__menu[aria-expanded="false"]:hover { background: none; color: inherit; } }
+.mnav { display: none; }
 
 /* ---------- Panel pod nawigacją (po najechaniu na „Case studies” i „Eksperymenty”) ---------- */
 /* Lewa kolumna i kafel są prawie kryjące. Prawa część to szkło: rozmywa to, co pod spodem,
@@ -561,7 +585,88 @@ details[open] .faq__icon::after { display: none; }
 .exp__cover b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(48px, 6.3vw, 80px); letter-spacing: -0.01em; line-height: 1; }
 .exp__cover--dark, .exp:hover .exp__cover { background: var(--ink); color: var(--paper); }
 .exp:hover .exp__cover--dark { background: transparent; color: var(--ink); }
+/* Okładki eksperymentów: małe animacje w SVG, po jednej na aplikację. Rysowane kolorem tekstu okładki,
+   więc odwracają się razem z nią po najechaniu. Elementy pojawiają się etapami (klasy xa-s/d/g + numer). */
+.exp__cover--art { padding: 0; overflow: hidden; --xa-bg: var(--paper); }
+.exp__cover--art.exp__cover--dark, .exp:hover .exp__cover--art { --xa-bg: var(--ink); }
+.exp:hover .exp__cover--art.exp__cover--dark { --xa-bg: var(--paper); }
+.xa { display: block; width: 100%; height: 100%; }
+.xa-ln { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.xa-thick { stroke-width: 6; }
+.xa-fl { fill: currentColor; }
+.xa-body { fill: var(--xa-bg); }
+.xa-acc { fill: var(--green); }
+.xa-lo { opacity: .4; }
+.xa [class*="xa-g"] { transform-box: fill-box; transform-origin: 50% 100%; }
+.xa [class*="xa-d"], .xa-ecg { stroke-dasharray: 1; }
+.xa-s1 { animation: xa-s1 9s linear infinite; } .xa-d1 { animation: xa-d1 9s linear infinite; } .xa-g1 { animation: xa-g1 9s linear infinite; }
+@keyframes xa-s1 { 0%, 1% { opacity: 0; transform: translateY(8px); } 6%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes xa-d1 { 0%, 1% { stroke-dashoffset: 1; opacity: 1; } 8%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xa-g1 { 0%, 1% { transform: scaleY(0); opacity: 1; } 10%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+.xa-s2 { animation: xa-s2 9s linear infinite; } .xa-d2 { animation: xa-d2 9s linear infinite; } .xa-g2 { animation: xa-g2 9s linear infinite; }
+@keyframes xa-s2 { 0%, 8% { opacity: 0; transform: translateY(8px); } 13%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes xa-d2 { 0%, 8% { stroke-dashoffset: 1; opacity: 1; } 15%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xa-g2 { 0%, 8% { transform: scaleY(0); opacity: 1; } 17%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+.xa-s3 { animation: xa-s3 9s linear infinite; } .xa-d3 { animation: xa-d3 9s linear infinite; } .xa-g3 { animation: xa-g3 9s linear infinite; }
+@keyframes xa-s3 { 0%, 15% { opacity: 0; transform: translateY(8px); } 20%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes xa-d3 { 0%, 15% { stroke-dashoffset: 1; opacity: 1; } 22%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xa-g3 { 0%, 15% { transform: scaleY(0); opacity: 1; } 24%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+.xa-s4 { animation: xa-s4 9s linear infinite; } .xa-d4 { animation: xa-d4 9s linear infinite; } .xa-g4 { animation: xa-g4 9s linear infinite; }
+@keyframes xa-s4 { 0%, 22% { opacity: 0; transform: translateY(8px); } 27%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes xa-d4 { 0%, 22% { stroke-dashoffset: 1; opacity: 1; } 29%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xa-g4 { 0%, 22% { transform: scaleY(0); opacity: 1; } 31%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+.xa-s5 { animation: xa-s5 9s linear infinite; } .xa-d5 { animation: xa-d5 9s linear infinite; } .xa-g5 { animation: xa-g5 9s linear infinite; }
+@keyframes xa-s5 { 0%, 29% { opacity: 0; transform: translateY(8px); } 34%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes xa-d5 { 0%, 29% { stroke-dashoffset: 1; opacity: 1; } 36%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xa-g5 { 0%, 29% { transform: scaleY(0); opacity: 1; } 38%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+.xa-s6 { animation: xa-s6 9s linear infinite; } .xa-d6 { animation: xa-d6 9s linear infinite; } .xa-g6 { animation: xa-g6 9s linear infinite; }
+@keyframes xa-s6 { 0%, 36% { opacity: 0; transform: translateY(8px); } 41%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes xa-d6 { 0%, 36% { stroke-dashoffset: 1; opacity: 1; } 43%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xa-g6 { 0%, 36% { transform: scaleY(0); opacity: 1; } 45%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+.xa-s7 { animation: xa-s7 9s linear infinite; } .xa-d7 { animation: xa-d7 9s linear infinite; } .xa-g7 { animation: xa-g7 9s linear infinite; }
+@keyframes xa-s7 { 0%, 43% { opacity: 0; transform: translateY(8px); } 48%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes xa-d7 { 0%, 43% { stroke-dashoffset: 1; opacity: 1; } 50%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xa-g7 { 0%, 43% { transform: scaleY(0); opacity: 1; } 52%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+.xa-s8 { animation: xa-s8 9s linear infinite; } .xa-d8 { animation: xa-d8 9s linear infinite; } .xa-g8 { animation: xa-g8 9s linear infinite; }
+@keyframes xa-s8 { 0%, 50% { opacity: 0; transform: translateY(8px); } 55%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes xa-d8 { 0%, 50% { stroke-dashoffset: 1; opacity: 1; } 57%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes xa-g8 { 0%, 50% { transform: scaleY(0); opacity: 1; } 59%, 92% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+/* Ceramika: prace jadą przez trzy stany, w piecu z surowych robią się wypalone */
+.xa-pot { transform: translateX(calc(var(--i) * 180px)); animation: xa-pot 9s linear infinite; animation-delay: calc(var(--i) * -3s); }
+.xa-pot .xa-body { animation: xa-fire 9s linear infinite; animation-delay: calc(var(--i) * -3s); }
+.xa-heat { opacity: .9; animation: xa-heat 1.5s ease-in-out infinite alternate; }
+@keyframes xa-pot { 0% { transform: translateX(-60px); opacity: 0; } 6%, 22% { transform: translateX(0); opacity: 1; } 36%, 58% { transform: translateX(180px); opacity: 1; } 72%, 92% { transform: translateX(360px); opacity: 1; } 100% { transform: translateX(410px); opacity: 0; } }
+@keyframes xa-fire { 0%, 44% { fill: var(--xa-bg); } 54%, 100% { fill: currentColor; } }
+@keyframes xa-heat { from { opacity: .25; } to { opacity: .9; } }
+/* Ogród: słońce i znacznik miesiąca idą przez sezon */
+.xa-sun { animation: xa-sun 9s linear infinite; }
+.xa-month { animation: xa-month 9s steps(11, end) infinite; }
+@keyframes xa-sun { 0% { transform: translate(0, 24px); } 46% { transform: translate(208px, -14px); } 92%, 100% { transform: translate(416px, 24px); } }
+@keyframes xa-month { 0% { transform: translateX(0); } 92%, 100% { transform: translateX(460px); } }
+/* Budżet: wydatki wpadają do pliku */
+.xa-tx { animation: xa-tx 3s linear infinite; animation-delay: calc(var(--i) * -1s); }
+@keyframes xa-tx { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateX(128px); opacity: 1; } 100% { transform: translateX(150px); opacity: 0; } }
+/* Pathboard: znacznik idzie ścieżką przez mapę */
+.xa-walk { opacity: 0; animation: xa-walk 9s linear infinite; }
+@keyframes xa-walk {
+  0%, 56% { transform: translate(0, 0); opacity: 0; } 58% { transform: translate(0, 0); opacity: 1; }
+  60% { transform: translate(32px, 0); } 64% { transform: translate(32px, -70px); } 72% { transform: translate(172px, -70px); }
+  76% { transform: translate(172px, 0); } 84% { transform: translate(312px, 0); } 88% { transform: translate(312px, 70px); }
+  90% { transform: translate(344px, 70px); opacity: 1; } 93%, 100% { transform: translate(344px, 70px); opacity: 0; }
+}
+/* Vetmed24h: puls na karcie pacjenta */
+.xa-ecg { animation: xa-ecg 2.4s linear infinite; }
+@keyframes xa-ecg { 0% { stroke-dashoffset: 1; } 60%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .xa * { animation: none !important; } .xa-walk { opacity: 1; } }
+
 .exp__text { display: flex; flex-direction: column; gap: 12px; }
+/* Podstrona aplikacji (Pathboard): plansza w miejscu shota i przycisk pobierania */
+.app-shot { padding: 0 var(--pad); }
+.app-shot__media { height: auto; aspect-ratio: 16 / 9; max-height: 640px; }
+.app-shot__media b { white-space: nowrap; }
+@media (max-width: 720px) { .app-shot__media { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 8px; } }
+.app-shot__get { align-self: flex-start; margin-top: 4px; }
+.app-shot__note { color: var(--muted); font-size: 14px; line-height: 20px; }
 .exp:hover .link { text-decoration: underline 1px; text-underline-offset: 4px; }
 
 /* ---------- CTA + footer ---------- */
@@ -631,6 +736,20 @@ details[open] .faq__icon::after { display: none; }
   .h2 { font-size: 32px; }
   .h3 { font-size: 26px; line-height: 32px; }
   .nav__links, .nav__cv { display: none; }
+  .nav__actions { gap: 8px; }
+  .nav__menu { display: inline-flex; }
+  .mnav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    display: flex; flex-direction: column;
+    max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 4px var(--pad) 20px;
+    background: var(--paper); border-bottom: 1px solid var(--ink);
+  }
+  .mnav[hidden] { display: none; }
+  .mnav > a { display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid var(--soft); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; line-height: 28px; }
+  .mnav > a[aria-current="page"] { text-decoration: underline 1px; text-underline-offset: 6px; }
+  .mnav__lang { padding-top: 20px; color: var(--muted); font-size: 11px; line-height: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .mnav__lang .footer__privacy:hover { color: var(--ink); }
 
   .hero, .page-head, .split, .about, .faq, .cs-head__main { flex-direction: column; align-items: stretch; gap: 32px; }
   .hero, .page-head, .about--hero { padding-block: 48px; }
@@ -728,10 +847,26 @@ details[open] .faq__icon::after { display: none; }
   .footer__bottom { flex-direction: column; padding-block: 24px; }
 }
 
+@media (max-width: 720px) {
+  .announce { justify-content: flex-start; padding-right: calc(var(--pad) + 60px); }
+  .lang__full { display: none; }
+  .lang__short { display: inline; }
+}
+
 @media (max-width: 420px) {
   .announce__label { display: none; }
   .logo { font-size: 22px; }
-  .btn--sm.btn--solid { padding-inline: 14px; }
+  .nav { gap: 8px; }
+  .btn--sm.btn--solid { padding-inline: 12px; }
+}
+
+/* Najwęższe telefony: logo, „Menu” i przycisk kontaktu muszą zmieścić się w jednym rzędzie. */
+@media (max-width: 374px) {
+  .logo { font-size: 20px; }
+  .nav .btn--sm { font-size: 14px; }
+}
+@media (max-width: 355px) {
+  .nav__actions .btn--solid { display: none; }
 }
 
 @keyframes clients-left { from { translate: 0 0; } to { translate: calc(-100% / 3) 0; } }

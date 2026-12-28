@@ -14,7 +14,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
     v.poster = img.currentSrc || img.src;
     v.width = img.width; v.height = img.height;
     v.controls = true; v.loop = true; v.muted = true; v.playsInline = true; v.autoplay = true;
-    v.setAttribute('aria-label', btn.dataset.label || 'Nagranie');
+    v.setAttribute('aria-label', btn.dataset.label || (document.documentElement.lang === 'en' ? 'Recording' : 'Nagranie'));
     btn.replaceWith(v);
     const playing = v.play();
     if (playing) playing.catch(() => {});
@@ -23,6 +23,27 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
 });
 
 (() => {
+  // Katalog z plikami prototypów liczony od adresu tego skryptu: działa też na stronach w /en/.
+  const ASSETS = new URL('.', document.currentScript.src).href;
+  // Na stronach angielskich (/en/) okno prototypu mówi po angielsku. Same ekrany produktu zostają polskie, bo taki jest produkt.
+  const EN = document.documentElement.lang === 'en';
+  const DICT = {
+    'Sportdata · Kiosk biletowy': 'Sportdata · Ticket kiosk', 'Kiosk biletowy': 'Ticket kiosk', 'Kup bilet w kiosku': 'Buy a ticket at the kiosk',
+    'Prototyp działa jak kiosk: dodaj bilety, wpisz kod rabatowy i NIP klawiaturą z ekranu albo własną, zapłać kartą. Produkt powstał m.in. dla ToBilet i Expo Kielce.': 'The prototype works like the kiosk: add tickets, type a discount code and a tax number (NIP) on the on-screen keyboard or your own, pay by card. The product was built for ToBilet and Expo Kielce, among others. The kiosk screens are in Polish.',
+    'Wygaszacz i wybór języka': 'Screensaver and language choice', 'Wydarzenia i bilety': 'Events and tickets', 'Koszyk z kodem rabatowym': 'Basket with a discount code', 'NIP i płatność kartą': 'Tax number and card payment', 'Wydruk, sukces i pożegnanie': 'Printout, success and goodbye',
+    'Tryb dostępności · interfejs niżej o 30%': 'Accessibility mode · interface 30% lower',
+    'W kioskach samoobsługowych trzeba uwzględnić wysokość: osoby poruszające się na wózku i bardzo niskie muszą dosięgnąć wszystkich funkcji.': 'Self-service kiosks have to account for height: wheelchair users and very short people must be able to reach every function.',
+    'Sportdata · Aplikacja Smartphoto': 'Sportdata · Smartphoto app', 'Aplikacja Smartphoto': 'Smartphoto app', 'Sprawdź bilet w aplikacji': 'Check a ticket in the app',
+    'Prototyp działa jak aplikacja: aparat skanuje bilet, numer wpiszesz ręcznie, a zapisane ustawienia zmieniają skanowanie. Numer biletu z kadru: 0042 7781 9035 1126.': 'The prototype works like the app: the camera scans a ticket, you can type the number by hand, and saved settings change how scanning works. Ticket number in the frame: 0042 7781 9035 1126. The app screens are in Polish.',
+    'Skanowanie i wynik kontroli': 'Scanning and the check result', 'Ręczne wpisanie numeru biletu': 'Typing a ticket number by hand', 'Tryb offline i lista logów': 'Offline mode and the log list', 'Ustawienia skanera i aplikacji': 'Scanner and app settings',
+    // nazwy ekranów
+    'Bilet niepoprawny': 'Invalid ticket', 'Bilet poprawny': 'Valid ticket', 'Bilety': 'Tickets', 'Forma płatności': 'Payment method', 'Hasło do ustawień': 'Settings password', 'Kierunek skanowania': 'Scanning direction', 'Kod rabatowy': 'Discount code', 'Koszyk z rabatem': 'Basket with a discount', 'Koszyk': 'Basket', 'Lista logów': 'Log list', 'NIP do faktury': 'Tax number for the invoice', 'NIP dodany': 'Tax number added', 'O aplikacji': 'About the app', 'Opcje zaawansowane': 'Advanced options', 'Pożegnanie': 'Goodbye', 'Płatność kartą': 'Card payment', 'Ręczne wpisanie biletu': 'Typing a ticket by hand', 'Skanowanie': 'Scanning', 'Sukces': 'Success', 'Szczegóły biletu': 'Ticket details', 'Transakcja anulowana': 'Transaction cancelled', 'Tryb offline': 'Offline mode', 'Ustawienia aplikacji': 'App settings', 'Ustawienia skanera': 'Scanner settings', 'Ustawienia trybu skanowania': 'Scanning mode settings', 'Ustawienia': 'Settings', 'Wybór języka': 'Language choice', 'Wydarzenia': 'Events', 'Wydruk potwierdzenia': 'Printing the confirmation', 'Wygaszacz': 'Screensaver', 'Zmiana hasła': 'Password change',
+    // komunikaty pod ekranem
+    'Koszyk jest pusty': 'The basket is empty', 'Tryb dostępności: interfejs niżej o 30%': 'Accessibility mode: interface 30% lower', 'Tryb dostępności wyłączony': 'Accessibility mode off', 'Najpierw dodaj bilet przyciskiem +': 'Add a ticket with the + button first', 'Wpisz kod rabatowy': 'Type a discount code', 'NIP ma 10 cyfr': 'A NIP tax number has 10 digits', 'Zapisano zmiany': 'Changes saved', 'Wpisz numer biletu': 'Type a ticket number', 'Bilet dodany do bazy offline': 'Ticket added to the offline database', 'Log wyczyszczony': 'Log cleared', 'Baza wyczyszczona': 'Database cleared', 'Wpisz hasło': 'Type the password', 'Hasło nie pasuje': 'The password does not match', 'Wpisz nowe hasło': 'Type a new password', 'Hasła się różnią': 'The passwords differ', 'Hasło zmienione': 'Password changed',
+    // okno prototypu
+    'Pomiń nagranie': 'Skip the recording', 'Zamknij': 'Close', 'Nagranie: siatka ekranów produktu. Kliknij, żeby przejść do prototypu.': 'Recording: a grid of the product’s screens. Click to go to the prototype.', 'Pokaż, gdzie kliknąć': 'Show me where to click', 'Zacznij od początku': 'Start over', 'Odtwórz nagranie jeszcze raz': 'Play the recording again', 'W prototypie': 'In the prototype', 'Prototyp': 'Prototype', 'Kliknij ekran, żeby zacząć': 'Click the screen to start', 'Ekran': 'Screen', 'Przejdź do ekranu': 'Go to screen',
+  };
+  const L = (s) => (EN && DICT[s]) || s;
   const triggers = document.querySelectorAll('[data-proto]');
   if (!triggers.length || !window.HTMLDialogElement) return;
 
@@ -445,8 +466,8 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
       short: 'Kiosk biletowy',
       title: 'Kup bilet w kiosku',
       body: 'Prototyp działa jak kiosk: dodaj bilety, wpisz kod rabatowy i NIP klawiaturą z ekranu albo własną, zapłać kartą. Produkt powstał m.in. dla ToBilet i Expo Kielce.',
-      reel: 'assets/sd-kiosk-reel.mp4',
-      base: 'assets/sd-kiosk-',
+      reel: ASSETS + 'sd-kiosk-reel.mp4',
+      base: ASSETS + 'sd-kiosk-',
       size: [720, 1280], dw: 0.35625, rad: 0.0444,
       start: 'A',
       steps: [['Wygaszacz i wybór języka', 'A'], ['Wydarzenia i bilety', 'B'], ['Koszyk z kodem rabatowym', 'D'], ['NIP i płatność kartą', 'P'], ['Wydruk, sukces i pożegnanie', 'Q']],
@@ -487,8 +508,8 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
       short: 'Aplikacja Smartphoto',
       title: 'Sprawdź bilet w aplikacji',
       body: 'Prototyp działa jak aplikacja: aparat skanuje bilet, numer wpiszesz ręcznie, a zapisane ustawienia zmieniają skanowanie. Numer biletu z kadru: 0042 7781 9035 1126.',
-      reel: 'assets/sd-app-reel.mp4',
-      base: 'assets/sd-app-',
+      reel: ASSETS + 'sd-app-reel.mp4',
+      base: ASSETS + 'sd-app-',
       size: [412, 892], dw: 0.2929, rad: 0.108,
       start: 'scan',
       steps: [['Skanowanie i wynik kontroli', 'scan'], ['Ręczne wpisanie numeru biletu', 'insert'], ['Tryb offline i lista logów', 'offline'], ['Ustawienia skanera i aplikacji', 'settings']],
@@ -549,21 +570,21 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
       <div class="proto__bar">
         <p class="proto__label eyebrow"></p>
         <div class="proto__actions">
-          <button type="button" class="proto__btn proto__skip">Pomiń nagranie</button>
-          <button type="button" class="proto__btn proto__close">Zamknij <span aria-hidden="true">✕</span></button>
+          <button type="button" class="proto__btn proto__skip">${L('Pomiń nagranie')}</button>
+          <button type="button" class="proto__btn proto__close">${L('Zamknij')} <span aria-hidden="true">✕</span></button>
         </div>
       </div>
       <div class="proto__stage">
-        <div class="proto__reel"><video muted playsinline preload="auto" aria-label="Nagranie: siatka ekranów produktu. Kliknij, żeby przejść do prototypu."></video></div>
+        <div class="proto__reel"><video muted playsinline preload="auto" aria-label="${L('Nagranie: siatka ekranów produktu. Kliknij, żeby przejść do prototypu.')}"></video></div>
         <div class="proto__view">
           <div class="proto__info">
             <p class="proto__eyebrow eyebrow"></p>
             <h2 class="proto__title"></h2>
             <p class="proto__body"></p>
-            <button type="button" class="btn btn--light proto__show">Pokaż, gdzie kliknąć</button>
+            <button type="button" class="btn btn--light proto__show">${L('Pokaż, gdzie kliknąć')}</button>
             <div class="proto__links">
-              <button type="button" class="proto__link proto__restart">Zacznij od początku</button>
-              <button type="button" class="proto__link proto__replay">↺ Odtwórz nagranie jeszcze raz</button>
+              <button type="button" class="proto__link proto__restart">${L('Zacznij od początku')}</button>
+              <button type="button" class="proto__link proto__replay">↺ ${L('Odtwórz nagranie jeszcze raz')}</button>
             </div>
           </div>
           <div class="proto__device">
@@ -572,7 +593,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
             <p class="proto__where" aria-live="polite"></p>
           </div>
           <div class="proto__side">
-            <p class="eyebrow">W prototypie</p>
+            <p class="eyebrow">${L('W prototypie')}</p>
             <ol class="proto__steps"></ol>
           </div>
         </div>
@@ -624,21 +645,21 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
       link.addEventListener('load', () => [400, 500, 700].forEach((w) => document.fonts.load(w + ' 16px Roboto').catch(() => {})));
       document.head.append(link);
     }
-    dlg.setAttribute('aria-label', 'Prototyp: ' + proto.short);
+    dlg.setAttribute('aria-label', L('Prototyp') + ': ' + L(proto.short));
     dlg.style.setProperty('--dw', proto.dw);
     dlg.style.setProperty('--rad', proto.rad);
     dlg.style.setProperty('--ar', proto.size[0] + ' / ' + proto.size[1]);
     dlg.style.setProperty('--arn', proto.size[0] / proto.size[1]);
-    el.label.textContent = proto.label;
-    el.eyebrow.textContent = 'Prototyp · ' + proto.short;
-    el.title.textContent = proto.title;
-    el.body.textContent = proto.body;
+    el.label.textContent = L(proto.label);
+    el.eyebrow.textContent = L('Prototyp') + ' · ' + L(proto.short);
+    el.title.textContent = L(proto.title);
+    el.body.textContent = L(proto.body);
     el.steps.replaceChildren(...proto.steps.map(([text, to], i) => {
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';
       b.innerHTML = `<span>${String(i + 1).padStart(2, '0')}</span><span></span>`;
-      b.lastChild.textContent = text;
+      b.lastChild.textContent = L(text);
       b.addEventListener('click', () => jump(to));
       li.append(b);
       return li;
@@ -681,7 +702,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
     el.skip.hidden = true;
     scale();
     go(proto.start);
-    el.where.textContent = 'Kliknij ekran, żeby zacząć';
+    el.where.textContent = L('Kliknij ekran, żeby zacząć');
     el.screen.focus({ preventScroll: true });
   }
 
@@ -702,7 +723,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
   // komunikat pod ekranem: podpowiedź albo potwierdzenie tego, co się właśnie stało
   function say(msg) {
     el.where.setAttribute('aria-live', 'polite');
-    el.where.textContent = msg;
+    el.where.textContent = L(msg);
   }
 
   // Tryb dostępności: ekran dzieli się na pasma (nagłówek, lista, dolny panel). Nagłówek i lista zjeżdżają,
@@ -751,8 +772,8 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
     el.note.classList.toggle('is-on', low);
     el.note.setAttribute('aria-hidden', !low);
     if (!low || !proto.note) return;
-    el.note.firstChild.textContent = proto.note[0];
-    el.note.lastChild.textContent = proto.note[1];
+    el.note.firstChild.textContent = L(proto.note[0]);
+    el.note.lastChild.textContent = L(proto.note[1]);
     el.note.style.aspectRatio = proto.size[0] + ' / ' + frame.dataset.drop;
   }
 
@@ -849,7 +870,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
     const dy = under && drop && isLow() ? Math.max(0, Math.min(drop - s.pop[1], H - s.pop[1] - s.pop[3])) : 0;
     const img = new Image();
     img.src = file(proto, under || id, 'webp');
-    img.alt = 'Ekran: ' + s.n;
+    img.alt = L('Ekran') + ': ' + L(s.n);
     img.draggable = false;
     frame.append(img);
     const clip = clips[id];
@@ -870,7 +891,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'proto__hot';
-      b.setAttribute('aria-label', 'Przejdź do ekranu: ' + proto.screens[proto.resolve ? proto.resolve(to, st) : to].n);
+      b.setAttribute('aria-label', L('Przejdź do ekranu') + ': ' + L(proto.screens[proto.resolve ? proto.resolve(to, st) : to].n));
       b.addEventListener('click', (e) => { e.stopPropagation(); go(to, e.detail === 0); });
       if (strip) {
         // ekran z pasmami: pole przejścia jedzie razem ze swoim pasmem
@@ -905,7 +926,7 @@ document.querySelectorAll('[data-video]').forEach((btn) => {
     ui.refresh(); // po wstawieniu ekranu: kwoty mierzą swoją szerokość
     requestAnimationFrame(() => requestAnimationFrame(() => frame.classList.add('is-in')));
     el.where.setAttribute('aria-live', auto ? 'off' : 'polite');
-    el.where.textContent = 'Ekran: ' + s.n;
+    el.where.textContent = L('Ekran') + ': ' + L(s.n);
     [...el.steps.children].forEach((li, i) => {
       if (i === s.s) li.firstChild.setAttribute('aria-current', 'step'); else li.firstChild.removeAttribute('aria-current');
     });

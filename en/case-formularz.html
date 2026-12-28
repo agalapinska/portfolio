@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sometimes the form isn’t the problem — case study</title>
+  <meta name="description" content="The client came with a ready-made question and an assumption about the cause. I led a research programme in four stages, and after 15 interviews a working prototype was built.">
+  <meta property="og:title" content="Sometimes the form isn’t the problem — case study">
+  <meta property="og:description" content="The client came with a ready-made question and an assumption about the cause. I led a research programme in four stages, and after 15 interviews a working prototype was built.">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="pl" href="https://kreczkowska.pro/case-formularz.html">
+  <link rel="alternate" hreflang="en" href="https://kreczkowska.pro/en/case-formularz.html">
+  <link rel="alternate" hreflang="x-default" href="https://kreczkowska.pro/case-formularz.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=6b329784">
+  <link rel="stylesheet" href="../case-study.css?v=6b329784">
+  <!-- Hotjar Tracking Code for kreczkowska portfolio -->
+  <script>
+    window.loadHotjar = function () {
+      if (window.hj || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+      (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6858308,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+      })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    };
+    try { if (localStorage.getItem('consent-analytics') === 'yes') loadHotjar(); } catch (e) {}
+  </script>
+  <!-- PostHog (projekt 851009): włącza się po zgodzie z banera, tak jak Hotjar -->
+  <script>
+    window.loadPosthog = function () {
+      if (window.posthog || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_tUjpBkEhrUuepcQb7gLLiKEYwjFX37bZBKtEA4Pn7Fnt', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30'
+      });
+    };
+    try { if (localStorage.getItem('consent-analytics') === 'yes') loadPosthog(); } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="top">
+
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Kręczkowska — home page"><span translate="no">Kręczko<em>w</em>ska</span></a>
+    <nav class="nav__links" aria-label="Main navigation">
+      <a href="case-studies.html" aria-current="page" data-mega="mega-cases" aria-controls="mega-cases" aria-expanded="false">Case studies</a>
+      <div class="mega" id="mega-cases" hidden>
+        <div class="mega__links">
+          <a href="case-studies.html">Case studies<sup>6</sup></a>
+          <a href="case-studies.html#pozostale">Other projects</a>
+          <a href="referencje.html">Testimonials</a>
+        </div>
+        <a class="mega__feature" href="case-bank.html">
+          <div class="dither dither--dark" data-dither="wave,8x8,2.4,2.24,0.21,2228709.56"></div>
+          <span class="mega__caption">
+            <span class="label">Case study · Banking</span>
+            <span class="mega__caption-title">Service first, product second <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <figure class="mega__quote mega__glass">
+          <blockquote>“Working with her is a pure pleasure. She doesn’t try to force her own solution; instead she tries to understand the other side and the design constraints that come with it.”</blockquote>
+          <figcaption><span class="mega__name">Piotr Wiatr</span><span class="label">Lead Software Engineer/Sportdata</span></figcaption>
+        </figure>
+        <div class="mega__stats mega__glass">
+          <div class="mega__stat"><p class="mega__value">8 years</p><p class="mega__note">in research and design of physical and digital products</p></div>
+          <div class="mega__stat"><p class="mega__value">200h +</p><p class="mega__note">of conversations with users and clients</p></div>
+        </div>
+      </div>
+      <a href="o-mnie.html">About</a>
+      <a href="#kontakt">Contact</a>
+      <a href="eksperymenty.html" data-mega="mega-exp" aria-controls="mega-exp" aria-expanded="false">Experiments</a>
+      <div class="mega mega--exp" id="mega-exp" hidden>
+        <div class="mega__links">
+          <a href="eksperymenty.html">Experiments<sup>5</sup></a>
+          <a href="eksperymenty.html#jak">How I experiment</a>
+        </div>
+        <div class="mega__tiles mega__glass">
+          <a class="mega__tile" href="https://agalapinska.github.io/panel-ceramika/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>01</span><span class="muted">Prototype · Next.js · shadcn/ui</span></span>
+            <span class="mega__tile-title">Panel Ceramika</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="https://agalapinska.github.io/ogrod-od-zera/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>02</span><span class="muted">Guide · Content · AI</span></span>
+            <span class="mega__tile-title">A garden from scratch</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="https://agalapinska.github.io/budzet-domowy/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>03</span><span class="muted">Tool · Dashboard · HTML</span></span>
+            <span class="mega__tile-title">Household budget</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="pathboard.html">
+            <span class="eyebrow eyebrow--row"><span>04</span><span class="muted">App · macOS · MCP</span></span>
+            <span class="mega__tile-title">Pathboard</span>
+            <span class="mega__go">See <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="mega__tile" href="https://vetmed24.pl" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>05</span><span class="muted">Product · Next.js · PostgreSQL</span></span>
+            <span class="mega__tile-title">Vetmed24h</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--outline btn--sm nav__cv" href="../assets/Agata_Kreczkowska_CV.pdf"><span class="u">CV (PDF)</span> ↗</a>
+      <a class="btn btn--solid btn--sm" href="mailto:agata.kreczkowska@gmail.com">Let’s talk</a>
+      <button type="button" class="btn btn--outline btn--sm nav__menu" aria-controls="mnav" aria-expanded="false">
+        <svg class="nav__menu-open" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M0 1h20M0 6h20M0 11h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="nav__menu-close" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M4.5 .5l11 11M15.5 .5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+  <nav class="mnav" id="mnav" aria-label="Mobile menu" hidden>
+    <a href="case-studies.html" aria-current="page">Case studies</a>
+    <a href="o-mnie.html">About</a>
+    <a href="eksperymenty.html">Experiments</a>
+    <a href="referencje.html">Testimonials</a>
+    <a href="#kontakt">Contact</a>
+    <a href="../assets/Agata_Kreczkowska_CV.pdf">CV (PDF) <span aria-hidden="true">↗</span></a>
+    <div class="mnav__lang"><a class="footer__privacy" href="../case-formularz.html" lang="pl" hreflang="pl" translate="no">Polski</a></div>
+  </nav>
+  </div>
+
+  <main>
+<!-- title: Czasami to nie formularz jest problemem — case study | desc: Klient przyszedł z gotowym pytaniem i założeniem o przyczynie. Poprowadziłam program badań w czterech etapach, a po 15 wywiadach powstał działający prototyp. -->
+    <article class="cs">
+      <div class="cs-back">
+        <a class="link" href="case-studies.html">← All case studies</a>
+      </div>
+      <header class="cs-head">
+        <div class="cs-head__main">
+          <div class="cs-head__title">
+            <h1 class="h1">Sometimes the form isn’t the <em>problem.</em></h1>
+            <p class="eyebrow muted">Research · B2C · Insurance · NDA</p>
+          </div>
+          <p class="lead">The client came with a ready-made question and an assumption about the cause. I led a research programme in four stages, and after 15&nbsp;interviews a working prototype was built.</p>
+        </div>
+      </header>
+
+      <p class="cs-bar">[NDA] Anonymised for this case study · I show how I work and the scale</p>
+
+      <dl class="meta">
+        <div><dt class="label">My role</dt><dd class="title">Lead researcher and moderator</dd></div>
+        <div><dt class="label">Client</dt><dd class="title">Insurance company</dd></div>
+        <div><dt class="label">Scale</dt><dd class="title">20&nbsp;participants</dd></div>
+        <div><dt class="label">Team</dt><dd class="title">Quale × the client’s team</dd></div>
+      </dl>
+
+      <section class="cs-intro">
+        <div><h2 class="h4">About the client</h2><p class="text">Insurance company. The details of this project are covered by a non-disclosure agreement: I show how I work and the scale, and I’ll gladly tell you the rest when we talk.</p></div>
+        <div><h2 class="h4">About the project</h2><p class="text">The client came with a ready-made question and a ready-made assumption about the cause. I built the brief myself, based on the kick-off and the questions sent after the meeting.</p></div>
+      </section>
+
+      <figure class="cs-visual">
+        <div class="cs-visual__frame">
+          <div class="cs-visual__cells">
+            <div class="cs-visual__cell">
+              <p class="eyebrow">Stage 1 →</p>
+              <div class="cs-visual__head">
+                <p class="h4">Benchmark</p>
+                <p class="cs-visual__sub">6&nbsp;insurance companies</p>
+              </div>
+            </div>
+            <div class="cs-visual__cell">
+              <p class="eyebrow">Stage 2 →</p>
+              <div class="cs-visual__head">
+                <p class="h4">Interviews</p>
+                <p class="cs-visual__sub">with a customer journey map</p>
+              </div>
+            </div>
+            <div class="cs-visual__cell cs-visual__cell--dark cs-visual__cell--wide">
+              <p class="eyebrow">Stage 3 →</p>
+              <div class="cs-visual__head">
+                <p class="h4">Tests with 20&nbsp;participants</p>
+                <p class="cs-visual__sub">half on a phone, half on a computer</p>
+              </div>
+              <svg class="cs-visual__dots" width="364" height="44" viewBox="0 0 364 44" aria-hidden="true">
+                <g fill="currentColor">
+                  <circle cx="6" cy="10" r="5"/><circle cx="22" cy="10" r="5"/><circle cx="38" cy="10" r="5"/><circle cx="54" cy="10" r="5"/><circle cx="70" cy="10" r="5"/>
+                  <circle cx="86" cy="10" r="5"/><circle cx="102" cy="10" r="5"/><circle cx="118" cy="10" r="5"/><circle cx="134" cy="10" r="5"/><circle cx="150" cy="10" r="5"/>
+                  <circle cx="166" cy="10" r="5"/><circle cx="182" cy="10" r="5"/><circle cx="198" cy="10" r="5"/><circle cx="214" cy="10" r="5"/><circle cx="230" cy="10" r="5"/>
+                </g>
+                <path d="M250 0 V44" fill="none" stroke="currentColor" stroke-width="2"/>
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="272" cy="10" r="5"/><circle cx="290" cy="10" r="5"/><circle cx="308" cy="10" r="5"/><circle cx="326" cy="10" r="5"/><circle cx="344" cy="10" r="5"/>
+                </g>
+              </svg>
+              <p class="cs-visual__note">15&nbsp;interviews, then a working prototype and 5&nbsp;interviews on the new version</p>
+            </div>
+            <div class="cs-visual__cell">
+              <p class="eyebrow">Stage 4</p>
+              <div class="cs-visual__head">
+                <p class="h4">Interviews</p>
+                <p class="cs-visual__sub">with agents</p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="cs-visual__caption">
+            <span>From a market benchmark to conversations with agents.</span>
+          </figcaption>
+        </div>
+      </figure>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Process</p>
+          <h2 class="h2">How I looked for <em>answers</em>?</h2>
+          <p class="text">A programme in four stages, from a market benchmark to conversations with agents.</p>
+        </div>
+        <ol class="cards cs-steps">
+          <li class="card"><p class="cs-steps__key"><span>Stage 1</span><span>01</span></p><h3 class="title">Benchmark of 6&nbsp;insurance companies</h3><p class="text">I co-authored the benchmark.</p></li>
+          <li class="card"><p class="cs-steps__key"><span>Stage 2</span><span>02</span></p><h3 class="title">Interviews with a customer journey map</h3><p class="text">I wrote the scripts, moderated the sessions and analysed the material as I went.</p></li>
+          <li class="card"><p class="cs-steps__key"><span>Stage 3</span><span>03</span></p><h3 class="title">Tests with 20&nbsp;participants</h3><p class="text">After 15&nbsp;interviews a working prototype was built and checked with the last 5&nbsp;participants.</p></li>
+          <li class="card"><p class="cs-steps__key"><span>Stage 4</span><span>04</span></p><h3 class="title">Interviews with agents</h3><p class="text">The fourth stage closed the research programme.</p></li>
+        </ol>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Tests</p>
+          <h2 class="h2">The prototype was built <em>during</em> the research</h2>
+        </div>
+        <div class="cs-ps">
+          <div><h3 class="h4">Problem</h3><p class="text">The client had a ready-made assumption about the cause. In the research it turned out to be an effect: the cause lay elsewhere in the service. I share the details when we talk.</p></div>
+          <div><h3 class="h4">Solution</h3><p class="text">After 15&nbsp;interviews a working prototype was ready. The last 5&nbsp;participants assessed the new version.</p><p class="text">Half of the sessions took place on a phone, half on a computer.</p></div>
+        </div>
+        <figure class="cs-visual">
+          <div class="cs-visual__frame">
+            <div class="cs-resp" role="img" aria-label="Twenty participants: fifteen interviews before the prototype and five on the new version; ten sessions on a phone and ten on a computer">
+              <p class="cs-resp__total"><span class="cs-resp__num">20</span><span>participants in the tests</span></p>
+              <div class="cs-resp__groups">
+                <div><p class="cs-resp__dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p><p class="cs-resp__label">15&nbsp;interviews before the prototype</p></div>
+                <div class="cs-resp__new"><p class="cs-resp__dots"><i></i><i></i><i></i><i></i><i></i></p><p class="cs-resp__label">5&nbsp;on the new version</p></div>
+              </div>
+              <p class="cs-resp__split"><span>10&nbsp;sessions on a phone</span><span>10&nbsp;sessions on a computer</span></p>
+            </div>
+          <figcaption class="cs-visual__caption"><span>20&nbsp;participants in the tests: 15&nbsp;interviews before the prototype, 5&nbsp;on the new version.</span></figcaption>
+          </div>
+        </figure>
+      </section>
+
+      <section class="cs-block cs-block--flush">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Customer journey map · anonymised</p>
+          <h2 class="h2">Six stages of a claim and the <em>emotion curve</em></h2>
+          <p class="text">The map shows what the customer does, where they stop and where the opportunities are. The lower the curve runs, the harder it gets.</p>
+        </div>
+      </section>
+
+      <section class="cs-cjm" aria-label="Customer journey map · anonymised">
+        <nav class="cs-cjm__tabs" aria-label="Map layers">
+          <a class="cs-cjm__tab is-active" href="#cjm-co-robi" aria-current="true">What they do</a>
+          <a class="cs-cjm__tab" href="#cjm-problemy">Problems</a>
+          <a class="cs-cjm__tab" href="#cjm-cytaty">Quotes</a>
+          <a class="cs-cjm__tab" href="#cjm-szanse">Opportunities</a>
+        </nav>
+        <div class="cs-cjm__scroll" tabindex="0" role="group" aria-label="Customer journey map · anonymised">
+          <div class="cs-cjm__grid">
+            <div class="cs-cjm__curve">
+              <div class="cs-cjm__label">
+                <h3>Emotion curve</h3>
+                <span class="cs-cjm__hint">[the lower, the harder]</span>
+              </div>
+              <div class="cs-cjm__chart" aria-hidden="true">
+                <svg viewBox="0 0 1188 120" preserveAspectRatio="none">
+                  <path d="M0 44 H1188" fill="none" stroke="#4A4844" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
+                  <path d="M99 78 C 165 78, 231 44, 297 44 S 429 22, 495 22 S 627 86, 693 86 S 825 48, 891 48 S 1023 36, 1089 36" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <i style="--y: 78px"></i><i style="--y: 44px"></i><i style="--y: 22px"></i><i class="is-low" style="--y: 86px"></i><i style="--y: 48px"></i><i style="--y: 36px"></i>
+              </div>
+              <div class="cs-cjm__picker" role="group" aria-label="Choose a journey stage">
+                <button type="button" aria-label="Stage 1: Incident"><span>1</span></button>
+                <button type="button" aria-label="Stage 2: Looking for contact"><span>2</span></button>
+                <button type="button" aria-label="Stage 3: Choosing a channel"><span>3</span></button>
+                <button type="button" aria-label="Stage 4: Choosing a category"><span>4</span></button>
+                <button type="button" aria-label="Stage 5: Filling in and sending"><span>5</span></button>
+                <button type="button" aria-label="Stage 6: After reporting"><span>6</span></button>
+              </div>
+              <ul class="cs-cjm__emotions">
+                <li>stress, chaos</li>
+                <li>confusion</li>
+                <li>sense of control</li>
+                <li>frustration, fear</li>
+                <li>fatigue</li>
+                <li>uncertainty</li>
+              </ul>
+            </div>
+
+            <ol class="cs-cjm__cols cs-cjm__stages">
+              <li><p class="eyebrow muted">Stage 1</p><h3 class="cs-cjm__stage">Incident</h3><p>A loss or an urgent matter. Goal: get a grip on the situation, find out “what do I do now?”</p></li>
+              <li><p class="eyebrow muted">Stage 2</p><h3 class="cs-cjm__stage">Looking for contact</h3><p>Find the way to the insurer. It most often starts in Google, not in the site menu.</p></li>
+              <li><p class="eyebrow muted">Stage 3</p><h3 class="cs-cjm__stage">Choosing a channel</h3><p>Phone, form, chat or agent? Urgency and “the first time” decide.</p></li>
+              <li><p class="eyebrow muted">Stage 4</p><h3 class="cs-cjm__stage">Choosing a category</h3><p>Match a life situation to the insurer’s taxonomy. This is where misfiled claims are born.</p></li>
+              <li><p class="eyebrow muted">Stage 5</p><h3 class="cs-cjm__stage">Filling in and sending</h3><p>Give the details and close the claim, ideally without hunting for documents and without “questions for the loss adjuster”.</p></li>
+              <li><p class="eyebrow muted">Stage 6</p><h3 class="cs-cjm__stage">After reporting</h3><p>Know that it arrived, what happens now and when they will be in touch.</p></li>
+            </ol>
+
+            <div class="cs-cjm__row" id="cjm-co-robi" tabindex="-1">
+              <div class="cs-cjm__label"><h3>What the customer does</h3></div>
+              <div class="cs-cjm__cols">
+                <ul><li>–&nbsp;Focuses on the incident, not on the insurance</li><li>–&nbsp;The first time, wants to be led “by the hand”</li></ul>
+                <ul><li>–&nbsp;Types “[company name] + [matter]” into a search engine</li><li>–&nbsp;Scans the page for a keyword, checks the footer</li></ul>
+                <ul><li>–&nbsp;Handles urgent and new matters by phone, familiar and non-urgent ones by form</li><li>–&nbsp;Chat is chosen when it is visible and open</li></ul>
+                <ul><li>–&nbsp;Chooses by elimination (“not this, not this, so it must be this”)</li><li>–&nbsp;When nothing fits: “other”, a complaint or the phone</li></ul>
+                <ul><li>–&nbsp;Fills it in “bare-bones”, plays it safe (“yes, just in case”)</li><li>–&nbsp;Looks for an email confirmation as proof</li></ul>
+                <ul><li>–&nbsp;Waits for a call; if refused, appeals or gives up</li></ul>
+              </div>
+            </div>
+
+            <div class="cs-cjm__row cs-cjm__row--tint" id="cjm-problemy" tabindex="-1">
+              <div class="cs-cjm__label"><h3>Problems</h3></div>
+              <div class="cs-cjm__cols">
+                <ul><li>–&nbsp;Nerves, difficult conditions, no policy to hand</li><li>–&nbsp;Doesn’t know the “industry” name for their matter</li></ul>
+                <ul><li>–&nbsp;The site looks like a sales page, and the “Report a claim” button is invisible</li><li>–&nbsp;Sales pop-ups lower trust</li></ul>
+                <ul><li>–&nbsp;Belief that the form ends in a phone call anyway</li><li>–&nbsp;In the evening the helpline is closed; no live chat on the claim path</li></ul>
+                <ul><li>–&nbsp;Industry jargon in category names</li><li>–&nbsp;Typical categories missing (wind, accidental event)</li><li>–&nbsp;Fear: “wrong choice = refusal”</li></ul>
+                <ul><li>–&nbsp;Policy number and PESEL as a barrier to entry, duplicating data the company already has</li><li>–&nbsp;Estimating the amount and “vehicle parts” is the loss adjuster’s job</li></ul>
+                <ul><li>–&nbsp;No information on “what next” or whether they can repair or clean up</li><li>–&nbsp;A refusal after a wrong category, with no redirect to the right path, destroys trust for good</li></ul>
+              </div>
+            </div>
+
+            <div class="cs-cjm__row" id="cjm-cytaty" tabindex="-1">
+              <div class="cs-cjm__label"><h3>Quotes</h3><span class="cs-cjm__hint">[research participants, from transcripts]</span></div>
+              <div class="cs-cjm__cols cs-cjm__quotes">
+                <blockquote>“This is the moment when I do choose calling over doing it myself (…) because it’s not an everyday situation.”</blockquote>
+                <blockquote>“I searched the whole site (…) and didn’t find a button to report a claim.”</blockquote>
+                <blockquote>“The worst thing is there’s no live chat. That would be best for me, honestly.”</blockquote>
+                <blockquote>“In the end I’d file a complaint and assume that’s the only form someone will actually read and pass on.”</blockquote>
+                <blockquote>“I’m reporting a claim against a specific policy number. So they already have that data.”</blockquote>
+                <blockquote>“Twice I ticked the wrong thing (…) and twice I was given a refusal straight away.”</blockquote>
+              </div>
+            </div>
+
+            <div class="cs-cjm__row cs-cjm__row--dark" id="cjm-szanse" tabindex="-1">
+              <div class="cs-cjm__label"><h3>Opportunities</h3></div>
+              <div class="cs-cjm__cols">
+                <ul><li>–&nbsp;Message: “You don’t have to report it right away, a few days later is fine too”</li></ul>
+                <ul><li>–&nbsp;A permanent, floating “Report a claim” button (like chat)</li><li>–&nbsp;SEO leading straight to the forms</li></ul>
+                <ul><li>–&nbsp;Chat combining the strengths of the form and the helpline: written, immediate, with escalation to a human</li></ul>
+                <ul><li>–&nbsp;A chat router or wizard: describe the matter in your own words and the system classifies it itself</li><li>–&nbsp;Example situations for each category</li></ul>
+                <ul><li>–&nbsp;Prefill from the policy number or PESEL; an “I don’t know / the loss adjuster will assess” option</li><li>–&nbsp;A checklist at the start and a reliable progress bar</li></ul>
+                <ul><li>–&nbsp;A process map after sending and an online status tracker</li><li>–&nbsp;Redirecting miscategorised claims instead of refusing them</li></ul>
+              </div>
+            </div>
+
+            <div class="cs-cjm__pager">
+              <button type="button" data-step="-1">← Previous stage</button>
+              <span class="cs-cjm__count" aria-live="polite">Stage 1 of 6</span>
+              <button type="button" data-step="1">Next stage →</button>
+            </div>
+          </div>
+        </div>
+        <script>
+          // Mapa podróży. Zakładki przenoszą do wybranej warstwy mapy i ustawiają na niej fokus.
+          // Na telefonie mapa pokazuje jeden etap naraz: etap wybiera się na krzywej emocji, numerem pod nią albo przyciskami na dole.
+          document.querySelectorAll('.cs-cjm').forEach(function (map) {
+            var tabs = [].slice.call(map.querySelectorAll('.cs-cjm__tab'));
+            var still = matchMedia('(prefers-reduced-motion: reduce)');
+            var go = function (el) { el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }); };
+
+            tabs.forEach(function (tab) {
+              tab.addEventListener('click', function (e) {
+                var row = document.getElementById(tab.getAttribute('href').slice(1));
+                if (!row) return;
+                e.preventDefault();
+                tabs.forEach(function (t) {
+                  t.classList.toggle('is-active', t === tab);
+                  if (t === tab) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+                });
+                go(row);
+                row.focus({ preventScroll: true });
+                row.classList.remove('is-focus');
+                void row.offsetWidth;            // ponowny start podświetlenia
+                row.classList.add('is-focus');
+              });
+            });
+
+            var picks = [].slice.call(map.querySelectorAll('.cs-cjm__picker button'));
+            var steps = [].slice.call(map.querySelectorAll('.cs-cjm__pager button'));
+            var count = map.querySelector('.cs-cjm__count');
+            var chart = map.querySelector('.cs-cjm__chart');
+            var groups = [].slice.call(map.querySelectorAll('.cs-cjm__cols, .cs-cjm__emotions'));
+            var dots = [].slice.call(chart.querySelectorAll('i'));
+            var stage = 0;
+            var set = function (n) {
+              stage = Math.max(0, Math.min(picks.length - 1, n));
+              groups.forEach(function (g) {
+                [].forEach.call(g.children, function (c, i) { c.classList.toggle('is-on', i === stage); });
+              });
+              dots.forEach(function (d, i) { d.classList.toggle('is-on', i === stage); });
+              picks.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === stage)); });
+              steps.forEach(function (b) { b.disabled = stage + Number(b.dataset.step) < 0 || stage + Number(b.dataset.step) >= picks.length; });
+              count.textContent = 'Etap ' + (stage + 1) + ' z ' + picks.length;
+              map.dataset.stage = stage + 1;
+            };
+            picks.forEach(function (b, i) { b.addEventListener('click', function () { set(i); }); });
+            chart.addEventListener('click', function (e) {
+              if (!matchMedia('(max-width: 860px)').matches) return;
+              var box = chart.getBoundingClientRect();
+              set(Math.floor((e.clientX - box.left) / box.width * picks.length));
+            });
+            steps.forEach(function (b) {
+              b.addEventListener('click', function () { set(stage + Number(b.dataset.step)); go(map); });
+            });
+            set(0);
+          });
+        </script>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-ps">
+          <div><h3 class="h4">Problems on the path</h3><ul class="cs-list"><li>The site looks like a sales page, and the “Report a claim” button is invisible</li><li>Industry jargon in category names</li><li>Fear: “wrong choice = refusal”</li><li>Policy number and PESEL as a barrier to entry</li><li>No information on “what next” after sending</li></ul></div>
+          <div><h3 class="h4">Opportunities</h3><ul class="cs-list"><li>A permanent, floating “Report a claim” button</li><li>A wizard: describe the matter in your own words and the system classifies it itself</li><li>Example situations for each category</li><li>A checklist at the start and a reliable progress bar</li><li>Redirecting miscategorised claims instead of refusing them</li></ul></div>
+        </div>
+        <div class="cs-quotes">
+          <blockquote>“I searched the whole site (…) and didn’t find a button to report a claim.”</blockquote>
+          <blockquote>“The worst thing is there’s no live chat. That would be best for me, honestly.”</blockquote>
+          <blockquote>“Twice I ticked the wrong thing (…) and twice I was given a refusal straight away.”</blockquote>
+        </div>
+        <p class="cs-note">Research participants, from transcripts.</p>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Public version · without research results</p>
+          <h2 class="h2">What we <em>learned</em></h2>
+        </div>
+        <ol class="cs-finds">
+          <li><span class="cs-finds__num">01</span><h3 class="title">The client’s assumption turned out to be an effect.</h3><p class="text">The cause lay elsewhere in the service. I share the details when we talk.</p></li>
+          <li><span class="cs-finds__num">02</span><h3 class="title">The prototype was built during the research.</h3><p class="text">After 15&nbsp;interviews a working prototype was ready. The last 5&nbsp;participants assessed the new version.</p></li>
+          <li><span class="cs-finds__num">03</span><h3 class="title">Findings, external sources and hypotheses are kept separate.</h3><p class="text">The client sees what follows from the research and what still needs checking.</p></li>
+        </ol>
+      </section>
+
+      <section class="dark cs-effect">
+        <p class="eyebrow">What the client received</p>
+        <p class="cs-effect__claim">An explanation of the phenomenon, recommendations <em>on three levels</em>, a customer journey map, a checklist and workshops.</p>
+        <p class="text">The client’s team is leading the implementation. As a consultant I handed over the recommendations and a plan of next steps.</p>
+      </section>
+
+      <div class="stats__row">
+        <div class="stat"><p class="stat__value">20</p><p class="stat__label">participants in the tests: half on a phone, half on a computer</p></div>
+        <div class="stat"><p class="stat__value">6</p><p class="stat__label">insurance companies in the benchmark</p></div>
+        <div class="stat"><p class="stat__value">15 + 5</p><p class="stat__label">interviews before the prototype and with the prototype</p></div>
+        <div class="stat"><p class="stat__value">3&nbsp;levels</p><p class="stat__label">of recommendations for the client</p></div>
+      </div>
+
+      <section class="cs-summary">
+        <div><h2 class="h2">Summary</h2><p class="text">I answer the questions the client came with and point out what matters for the decision. In this project that meant shifting attention from the form to the whole claim path.</p></div>
+        <div><h2 class="h2">My contribution</h2><ul class="cs-list"><li>Brief built from the kick-off</li><li>Co-authorship of the benchmark of 6&nbsp;insurance companies</li><li>Scripts, moderation and analysis of the interviews</li><li>Customer journey map</li><li>Recommendations on three levels and workshops</li></ul></div>
+      </section>
+
+      <section class="cs-next">
+        <p class="eyebrow cs-next__label">Next</p>
+        <a class="link cs-next__all" href="case-studies.html">See all case studies</a>
+        <div class="cs-next__card">
+          <div class="cs-next__text">
+            <h2 class="cs-next__title"><a href="case-sportdata.html">A trip to the match taught <em>everyone</em> a lesson</a></h2>
+            <p class="cs-next__meta">Field research · Physical and digital product · Access and security</p>
+          </div>
+          <a class="btn btn--solid cs-next__go" href="case-sportdata.html" aria-label="Read the case study: A trip to the match taught everyone a lesson">Read the case study →</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer" id="kontakt">
+    <div class="footer__top">
+      <a href="index.html" class="footer__logo"><img src="../assets/logo.svg" alt="Kręczkowska" width="232" height="34" loading="lazy"></a>
+      <nav class="footer__links" aria-label="Footer navigation">
+        <a href="case-studies.html">Case studies</a>
+        <a href="referencje.html">Testimonials</a>
+        <a href="o-mnie.html">About</a>
+        <a href="eksperymenty.html">Experiments</a>
+      </nav>
+    </div>
+    <div class="footer__contact">
+      <a href="mailto:agata.kreczkowska@gmail.com">
+        <span class="footer__label">E-mail</span>
+        <span class="footer__value">agata.kreczkowska@gmail.com</span>
+      </a>
+      <a href="../assets/Agata_Kreczkowska_CV.pdf">
+        <span class="footer__label">CV</span>
+        <span class="footer__value">download PDF ↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/akreczkowska" target="_blank" rel="noopener">
+        <span class="footer__label">LinkedIn</span>
+        <span class="footer__value">go to profile ↗</span>
+      </a>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Agata Kręczkowska</span>
+      <span>Lead Product Designer</span>
+      <button type="button" class="footer__privacy" data-consent-open>Privacy settings</button>
+      <a class="footer__privacy" href="../case-formularz.html" lang="pl" hreflang="pl" translate="no">Polski</a>
+    </div>
+  </footer>
+  <script defer src="../assets/dither.js?v=6b329784"></script>
+  <script defer src="../assets/nav.js?v=6b329784"></script>
+  <script defer src="../assets/consent.js?v=6b329784"></script>
+</body>
+</html>

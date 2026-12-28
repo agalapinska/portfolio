@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exura: a product built around one problem — case study</title>
+  <meta name="description" content="I centred the product on one problem: the patient drops out of treatment.">
+  <meta property="og:title" content="Exura: a product built around one problem — case study">
+  <meta property="og:description" content="I centred the product on one problem: the patient drops out of treatment.">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="pl" href="https://kreczkowska.pro/case-exura.html">
+  <link rel="alternate" hreflang="en" href="https://kreczkowska.pro/en/case-exura.html">
+  <link rel="alternate" hreflang="x-default" href="https://kreczkowska.pro/case-exura.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=6b329784">
+  <link rel="stylesheet" href="../case-study.css?v=6b329784">
+  <link rel="stylesheet" href="../case-exura.css?v=6b329784">
+  <!-- Hotjar Tracking Code for kreczkowska portfolio -->
+  <script>
+    window.loadHotjar = function () {
+      if (window.hj || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+      (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6858308,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+      })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    };
+    try { if (localStorage.getItem('consent-analytics') === 'yes') loadHotjar(); } catch (e) {}
+  </script>
+  <!-- PostHog (projekt 851009): włącza się po zgodzie z banera, tak jak Hotjar -->
+  <script>
+    window.loadPosthog = function () {
+      if (window.posthog || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init('phc_tUjpBkEhrUuepcQb7gLLiKEYwjFX37bZBKtEA4Pn7Fnt', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30'
+      });
+    };
+    try { if (localStorage.getItem('consent-analytics') === 'yes') loadPosthog(); } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="top">
+
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="Kręczkowska — home page"><span translate="no">Kręczko<em>w</em>ska</span></a>
+    <nav class="nav__links" aria-label="Main navigation">
+      <a href="case-studies.html" aria-current="page" data-mega="mega-cases" aria-controls="mega-cases" aria-expanded="false">Case studies</a>
+      <div class="mega" id="mega-cases" hidden>
+        <div class="mega__links">
+          <a href="case-studies.html">Case studies<sup>6</sup></a>
+          <a href="case-studies.html#pozostale">Other projects</a>
+          <a href="referencje.html">Testimonials</a>
+        </div>
+        <a class="mega__feature" href="case-bank.html">
+          <div class="dither dither--dark" data-dither="wave,8x8,2.4,2.24,0.21,2228709.56"></div>
+          <span class="mega__caption">
+            <span class="label">Case study · Banking</span>
+            <span class="mega__caption-title">Service first, product second <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <figure class="mega__quote mega__glass">
+          <blockquote>“Working with her is a pure pleasure. She doesn’t try to force her own solution; instead she tries to understand the other side and the design constraints that come with it.”</blockquote>
+          <figcaption><span class="mega__name">Piotr Wiatr</span><span class="label">Lead Software Engineer/Sportdata</span></figcaption>
+        </figure>
+        <div class="mega__stats mega__glass">
+          <div class="mega__stat"><p class="mega__value">8 years</p><p class="mega__note">in research and design of physical and digital products</p></div>
+          <div class="mega__stat"><p class="mega__value">200h +</p><p class="mega__note">of conversations with users and clients</p></div>
+        </div>
+      </div>
+      <a href="o-mnie.html">About</a>
+      <a href="#kontakt">Contact</a>
+      <a href="eksperymenty.html" data-mega="mega-exp" aria-controls="mega-exp" aria-expanded="false">Experiments</a>
+      <div class="mega mega--exp" id="mega-exp" hidden>
+        <div class="mega__links">
+          <a href="eksperymenty.html">Experiments<sup>5</sup></a>
+          <a href="eksperymenty.html#jak">How I experiment</a>
+        </div>
+        <div class="mega__tiles mega__glass">
+          <a class="mega__tile" href="https://agalapinska.github.io/panel-ceramika/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>01</span><span class="muted">Prototype · Next.js · shadcn/ui</span></span>
+            <span class="mega__tile-title">Panel Ceramika</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="https://agalapinska.github.io/ogrod-od-zera/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>02</span><span class="muted">Guide · Content · AI</span></span>
+            <span class="mega__tile-title">A garden from scratch</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="https://agalapinska.github.io/budzet-domowy/" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>03</span><span class="muted">Tool · Dashboard · HTML</span></span>
+            <span class="mega__tile-title">Household budget</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="mega__tile" href="pathboard.html">
+            <span class="eyebrow eyebrow--row"><span>04</span><span class="muted">App · macOS · MCP</span></span>
+            <span class="mega__tile-title">Pathboard</span>
+            <span class="mega__go">See <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="mega__tile" href="https://vetmed24.pl" target="_blank" rel="noopener">
+            <span class="eyebrow eyebrow--row"><span>05</span><span class="muted">Product · Next.js · PostgreSQL</span></span>
+            <span class="mega__tile-title">Vetmed24h</span>
+            <span class="mega__go">See <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--outline btn--sm nav__cv" href="../assets/Agata_Kreczkowska_CV.pdf"><span class="u">CV (PDF)</span> ↗</a>
+      <a class="btn btn--solid btn--sm" href="mailto:agata.kreczkowska@gmail.com">Let’s talk</a>
+      <button type="button" class="btn btn--outline btn--sm nav__menu" aria-controls="mnav" aria-expanded="false">
+        <svg class="nav__menu-open" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M0 1h20M0 6h20M0 11h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="nav__menu-close" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M4.5 .5l11 11M15.5 .5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+  <nav class="mnav" id="mnav" aria-label="Mobile menu" hidden>
+    <a href="case-studies.html" aria-current="page">Case studies</a>
+    <a href="o-mnie.html">About</a>
+    <a href="eksperymenty.html">Experiments</a>
+    <a href="referencje.html">Testimonials</a>
+    <a href="#kontakt">Contact</a>
+    <a href="../assets/Agata_Kreczkowska_CV.pdf">CV (PDF) <span aria-hidden="true">↗</span></a>
+    <div class="mnav__lang"><a class="footer__privacy" href="../case-exura.html" lang="pl" hreflang="pl" translate="no">Polski</a></div>
+  </nav>
+  </div>
+
+  <main>
+<!-- title: Exura: produkt wokół jednego problemu — case study | desc: Ustawiłam produkt wokół jednego problemu: pacjent wypada z leczenia. -->
+    <article class="cs">
+      <div class="cs-back">
+        <a class="link" href="case-studies.html">← All case studies</a>
+      </div>
+      <header class="cs-head">
+        <div class="cs-head__main">
+          <div class="cs-head__title">
+            <h1 class="h1">Exura: a product built around <em>one problem.</em></h1>
+            <p class="eyebrow muted">Product management · Strategy · Healthcare</p>
+          </div>
+          <p class="lead">The startup had a working demo and a list of features to build. I set the product up around one problem: the patient drops out of treatment.</p>
+        </div>
+      </header>
+
+      <p class="cs-bar">Project in progress · pilots planned for early 2027</p>
+
+      <dl class="meta">
+        <div><dt class="label">My role</dt><dd class="title">Head of Product on behalf of Quale</dd></div>
+        <div><dt class="label">Company</dt><dd class="title">Exura, a medical startup</dd></div>
+        <div><dt class="label">Status</dt><dd class="title">In progress · pilots in early 2027</dd></div>
+        <div><dt class="label">Team</dt><dd class="title">Founders and the developer team</dd></div>
+      </dl>
+
+      <section class="cs-intro">
+        <div><h2 class="h4">About the company</h2><p class="text">Exura is a medical startup. The software is being rolled out together with clinics that expressed a need for this kind of simplification. The startup has to get to market fast.</p></div>
+        <div><h2 class="h4">About the project</h2><p class="text">The startup had a working demo and a list of features to build. The list didn’t answer the question of which features decide whether a clinic will pay.</p></div>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Starting point</p>
+          <h2 class="h2">The start of the work, <em>meaning workshops</em></h2>
+        </div>
+        <figure class="cs-visual cs-ba">
+          <div class="cs-visual__frame">
+            <div class="cs-visual__cells">
+              <div class="cs-visual__cell cs-visual__cell--wide">
+                <p class="eyebrow">Before · a list of features to build</p>
+                <div class="cs-bars" aria-hidden="true">
+                  <i style="--w: 300px"></i><i style="--w: 220px"></i><i style="--w: 340px"></i><i style="--w: 260px"></i><i style="--w: 190px"></i><i style="--w: 310px"></i>
+                </div>
+                <p class="cs-visual__note">No order and no metric.</p>
+              </div>
+              <div class="cs-visual__cell cs-visual__cell--dark">
+                <p class="eyebrow">After · a defined problem and measurable goals</p>
+                <div class="cs-visual__head">
+                  <p class="cs-ba__title">The patient drops out of treatment.</p>
+                  <p class="cs-visual__sub">Metric: how many patients moved on to the next step of the treatment plan.</p>
+                </div>
+                <div class="cs-bars cs-bars--row" aria-hidden="true">
+                  <i style="--w: 150px"></i><i style="--w: 110px"></i><i style="--w: 170px"></i><i class="is-off" style="--w: 130px"></i><i class="is-off" style="--w: 95px"></i>
+                </div>
+              </div>
+            </div>
+            <figcaption class="cs-visual__caption"><span>The client had an idea with no set priorities and no defined problem.</span></figcaption>
+          </div>
+        </figure>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Process</p>
+          <h2 class="h2">How I looked for <em>answers</em></h2>
+          <p class="text">For now, the knowledge about coordinators and patients comes from the founders. The pilots will test the assumptions.</p>
+        </div>
+        <ol class="cards cs-steps">
+          <li class="card"><p class="cs-steps__key"><span>10.2026</span><span>01</span></p><h3 class="title">Workshop with the founders</h3><p class="text">I gathered knowledge about the coordinator’s working day and about why patients stop treatment.</p></li>
+          <li class="card"><p class="cs-steps__key"><span>Analysis</span><span>02</span></p><h3 class="title">The demo broken down module by module</h3><p class="text">I set the modules against the coordinator’s working day. The demo left out notes and recording the outcome of a contact.</p></li>
+          <li class="card"><p class="cs-steps__key"><span>Analysis</span><span>03</span></p><h3 class="title">Competition</h3><p class="text">The product’s competitor turned out to be Excel, the phone and a notebook.</p></li>
+          <li class="card"><p class="cs-steps__key"><span>Strategy</span><span>04</span></p><h3 class="title">Fact or assumption</h3><p class="text">Every claim in the strategy has a label and a source.</p></li>
+        </ol>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Root of the problem</p>
+          <h2 class="h2">The patient <em>disappears</em> between visits</h2>
+        </div>
+        <div class="cs-ps">
+          <div><h3 class="h4">Problem</h3><p class="text">The clinic handles the patient from visit to visit and doesn’t see that they have stopped treatment. The patient stops because of costs, pain and fear.</p><p class="text">The coordinator makes 30 to 50&nbsp;phone calls a day and writes the results on slips of paper.</p></div>
+          <div><h3 class="h4">Solution</h3><p class="text">The team got one overarching metric: how many patients moved on to the next step of the treatment plan. Every project has an assessment of its impact on the goal and a time estimate.</p><p class="text">The product reduces resistance on the patient’s side: one task for now and access without creating an account.</p></div>
+        </div>
+        <figure class="cs-visual cs-path">
+          <div class="cs-visual__frame">
+            <div class="cs-visual__cells">
+              <div class="cs-visual__cell">
+                <p class="eyebrow">Treatment plan · the patient disappears between visits</p>
+                <div class="cs-path__track">
+                  <p class="title cs-path__why">costs · pain · fear</p>
+                  <svg class="cs-path__line" width="740" height="40" viewBox="0 0 740 40" aria-hidden="true">
+                    <path d="M30 20 H370" fill="none" stroke="#1A1A1A" stroke-width="2"/>
+                    <path d="M370 20 H540" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="4 8"/>
+                    <path d="M560 20 H710" fill="none" stroke="#C9C4BA" stroke-width="2"/>
+                    <circle cx="30" cy="20" r="9" fill="#1A1A1A"/>
+                    <circle cx="370" cy="20" r="9" fill="#1A1A1A"/>
+                    <circle cx="550" cy="20" r="9" fill="#EFECE6" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="3 3"/>
+                    <circle cx="710" cy="20" r="9" fill="#EFECE6" stroke="#C9C4BA" stroke-width="2"/>
+                  </svg>
+                  <p class="cs-path__stops"><span>Visit 1</span><span>Visit 2</span><span class="is-off">Visit 3</span></p>
+                </div>
+                <p class="h4 cs-path__claim">The clinic doesn’t see it.</p>
+              </div>
+              <div class="cs-visual__cell cs-visual__cell--dark cs-path__day">
+                <p class="eyebrow">The coordinator’s day</p>
+                <div class="cs-path__stat">
+                  <p class="cs-path__num">30–50</p>
+                  <p class="cs-path__numlabel">phone calls a day. The results of the calls end up on slips of paper.</p>
+                </div>
+              </div>
+            </div>
+            <figcaption class="cs-visual__caption">
+              <span>Source: workshop with the founders and demo analysis. A hypothesis to be tested in the pilots.</span>
+            </figcaption>
+          </div>
+        </figure>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Way of working</p>
+          <h2 class="h2">From vision to <em>backlog</em></h2>
+          <p class="text">An initiative is a problem with a measurable goal, and a project is a way of getting there and may change after discovery.</p>
+        </div>
+        <figure class="cs-visual">
+          <div class="cs-visual__frame">
+            <ol class="cs-ladder">
+            <li style="--i: 0"><span class="cs-ladder__num">01</span><span class="cs-ladder__name">Vision</span><span class="cs-ladder__desc">Where the product is heading.</span></li>
+            <li style="--i: 1"><span class="cs-ladder__num">02</span><span class="cs-ladder__name">Strategy</span><span class="cs-ladder__desc">Every claim labelled: fact or assumption.</span></li>
+            <li style="--i: 2" class="is-on"><span class="cs-ladder__num">03</span><span class="cs-ladder__name">Initiative</span><span class="cs-ladder__desc">A problem with a measurable goal: the patient drops out of treatment.</span></li>
+            <li style="--i: 3"><span class="cs-ladder__num">04</span><span class="cs-ladder__name">Project</span><span class="cs-ladder__desc">The way of getting there. It has an assessment of its impact on the goal and a time estimate.</span></li>
+            <li style="--i: 4"><span class="cs-ladder__num">05</span><span class="cs-ladder__name">Backlog</span><span class="cs-ladder__desc">Tasks for the developer team.</span></li>
+            </ol>
+          <figcaption class="cs-visual__caption"><span>Five levels: vision, strategy, initiative, project, backlog. The highlighted level is the place where the list of features turned into a goal.</span></figcaption>
+          </div>
+        </figure>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Strategy and product</p>
+          <h2 class="h2">Fact or assumption, <em>one task</em> for now</h2>
+        </div>
+        <figure class="cs-visual">
+          <div class="cs-visual__frame">
+            <div class="cs-claims">
+            <div class="cs-claims__doc"><p class="eyebrow muted">Excerpt from the strategy</p><div class="cs-claims__list">
+              <div class="cs-claim cs-claim--fact"><span class="cs-claim__tag">Fact</span><p class="title">The demo leaves out notes and recording the outcome of a contact.</p><p class="cs-claim__src">source: demo analysis</p></div>
+              <div class="cs-claim"><span class="cs-claim__tag">Assumption</span><p class="title">The coordinator makes 30 to 50&nbsp;phone calls a day.</p><p class="cs-claim__src">source: workshop with the founders</p></div>
+              <div class="cs-claim"><span class="cs-claim__tag">Assumption</span><p class="title">The patient stops treatment because of costs, pain and fear.</p><p class="cs-claim__src">source: workshop with the founders</p></div>
+            </div></div>
+            <div class="cs-claims__phone"><p class="eyebrow muted">Patient screen</p>
+              <div class="cs-phone" role="img" aria-label="Diagram of the patient screen: one task for now and one button"><p class="eyebrow muted">Your task for now</p><div class="cs-phone__card"><i></i><i></i><i></i><i></i><i></i></div><span class="cs-phone__btn">One button</span></div>
+              <p class="cs-note">Access without creating an account. Illustrative diagram.</p>
+            </div>
+            </div>
+          <figcaption class="cs-visual__caption"><span>Labels in the strategy and the patient screen: one task for now and one button.</span></figcaption>
+          </div>
+        </figure>
+      </section>
+
+      <section class="cs-block">
+        <div class="cs-block__head">
+          <p class="eyebrow muted">Hypothesis to be tested in the pilots</p>
+          <h2 class="h2">What we <em>learned</em></h2>
+        </div>
+        <ol class="cs-finds">
+          <li><span class="cs-finds__num">01</span><h3 class="title">The clinic doesn’t see that the patient has stopped treatment.</h3><p class="text">It handles the patient from visit to visit. The patient stops because of costs, pain and fear.</p></li>
+          <li><span class="cs-finds__num">02</span><h3 class="title">The competitor is Excel, the phone and a notebook.</h3><p class="text">The coordinator makes 30 to 50&nbsp;phone calls a day and writes the results on slips of paper.</p></li>
+          <li><span class="cs-finds__num">03</span><h3 class="title">The patient takes the path of least resistance.</h3><p class="text">The product reduces resistance: one task for now and access without creating an account.</p></li>
+        </ol>
+      </section>
+
+      <section class="dark cs-effect">
+        <p class="eyebrow">Outcome to date</p>
+        <p class="cs-effect__claim">The team works on initiatives <em>with a measurable goal</em> instead of a list of features.</p>
+        <p class="text">The project is in progress. The list of legal blockers was drawn up before the team started building.</p>
+      </section>
+
+      <div class="stats__row">
+        <div class="stat"><p class="stat__value">1&nbsp;metric</p><p class="stat__label">overarching: how many patients moved on to the next step of the treatment plan</p></div>
+        <div class="stat"><p class="stat__value">30–50</p><p class="stat__label">phone calls a day made by a clinic coordinator today</p></div>
+        <div class="stat"><p class="stat__value">2&nbsp;labels</p><p class="stat__label">“fact” or “assumption” next to every claim in the strategy</p></div>
+      </div>
+
+      <section class="cs-summary">
+        <div><h2 class="h2">Summary</h2><p class="text">The demo underestimated what matters most to the coordinator: notes and recording the outcome of a contact. Today the team knows which problem it is solving and how it will know it has worked. The pilots will test the rest.</p></div>
+        <div><h2 class="h2">My contribution</h2><ul class="cs-list"><li>Workshop with the founders</li><li>Module-by-module demo analysis and competitor analysis</li><li>Strategy with “fact” or “assumption” labels</li><li>One overarching metric and initiatives with a goal</li><li>A list of legal blockers before building starts</li></ul></div>
+      </section>
+
+      <section class="cs-next">
+        <p class="eyebrow cs-next__label">Next</p>
+        <a class="link cs-next__all" href="case-studies.html">See all case studies</a>
+        <div class="cs-next__card">
+          <div class="cs-next__text">
+            <h2 class="cs-next__title"><a href="case-bank.html">Service first, <em>product second</em></a></h2>
+            <p class="cs-next__meta">Research · B2C · Banking · NDA</p>
+          </div>
+          <a class="btn btn--solid cs-next__go" href="case-bank.html" aria-label="Read the case study: Service first, product second">Read the case study →</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer" id="kontakt">
+    <div class="footer__top">
+      <a href="index.html" class="footer__logo"><img src="../assets/logo.svg" alt="Kręczkowska" width="232" height="34" loading="lazy"></a>
+      <nav class="footer__links" aria-label="Footer navigation">
+        <a href="case-studies.html">Case studies</a>
+        <a href="referencje.html">Testimonials</a>
+        <a href="o-mnie.html">About</a>
+        <a href="eksperymenty.html">Experiments</a>
+      </nav>
+    </div>
+    <div class="footer__contact">
+      <a href="mailto:agata.kreczkowska@gmail.com">
+        <span class="footer__label">E-mail</span>
+        <span class="footer__value">agata.kreczkowska@gmail.com</span>
+      </a>
+      <a href="../assets/Agata_Kreczkowska_CV.pdf">
+        <span class="footer__label">CV</span>
+        <span class="footer__value">download PDF ↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/akreczkowska" target="_blank" rel="noopener">
+        <span class="footer__label">LinkedIn</span>
+        <span class="footer__value">go to profile ↗</span>
+      </a>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Agata Kręczkowska</span>
+      <span>Lead Product Designer</span>
+      <button type="button" class="footer__privacy" data-consent-open>Privacy settings</button>
+      <a class="footer__privacy" href="../case-exura.html" lang="pl" hreflang="pl" translate="no">Polski</a>
+    </div>
+  </footer>
+  <script defer src="../assets/dither.js?v=6b329784"></script>
+  <script defer src="../assets/nav.js?v=6b329784"></script>
+  <script defer src="../assets/consent.js?v=6b329784"></script>
+</body>
+</html>

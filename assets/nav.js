@@ -52,9 +52,40 @@ if (triggers.length) {
   });
 }
 
+// Menu na wąskich ekranach: przycisk „Menu” w nagłówku otwiera listę stron pod nim.
+const menuBtn = document.querySelector('.nav__menu');
+const mnav = document.getElementById('mnav');
+if (menuBtn && mnav) {
+  const setMenu = (on) => {
+    mnav.hidden = !on;
+    menuBtn.setAttribute('aria-expanded', String(on));
+    document.documentElement.classList.toggle('menu-open', on);
+  };
+  menuBtn.addEventListener('click', () => setMenu(mnav.hidden));
+  mnav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', (e) => { if (!mnav.hidden && !mnav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || mnav.hidden) return;
+    setMenu(false);
+    menuBtn.focus();
+  });
+  // po poszerzeniu okna wracają linki w nagłówku, więc lista się zamyka
+  matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+}
+
 // Pasek nad nawigacją: chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę
 // i zawsze na samej górze strony. Sam ruch (z easingiem) jest w CSS, tu tylko klasa.
 const bar = document.querySelector('.announce');
+// Lista języków w pasku: zamyka się po kliknięciu obok i po Escape.
+const lang = document.querySelector('.lang');
+if (lang) {
+  document.addEventListener('click', (e) => { if (lang.open && !lang.contains(e.target)) lang.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !lang.open) return;
+    lang.open = false;
+    lang.querySelector('summary').focus();
+  });
+}
 if (bar) {
   const root = document.documentElement;
   const SLOP = 10;                    // tyle px w jedną stronę, zanim uznamy to za zmianę kierunku
@@ -76,11 +107,11 @@ if (bar) {
     const d = Math.sign(y - last);
     if (d && d !== dir) { dir = d; turn = last; }
     last = y;
-    if (y <= bar.offsetHeight || document.activeElement === bar) set(false);
+    if (y <= bar.offsetHeight || bar.contains(document.activeElement) || (lang && lang.open) || root.classList.contains('menu-open')) set(false);
     else if (y - turn > SLOP) set(true);
     else if (turn - y > SLOP) set(false);
   };
   window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-  bar.addEventListener('focus', () => set(false));   // z klawiatury pasek zawsze wraca na ekran
+  bar.addEventListener('focusin', () => set(false)); // z klawiatury pasek zawsze wraca na ekran
   update();
 }
