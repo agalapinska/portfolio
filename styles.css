@@ -1,3 +1,9 @@
+/* Fonty zastępcze dopasowane szerokością i wysokością do właściwych: tekst widoczny przed wczytaniem
+   fontów łamie się tak samo, więc po ich podmianie nagłówki i treść nie przeskakują. */
+@font-face { font-family: "Bricolage Fallback"; src: local("Arial"), local("Roboto"); size-adjust: 104.5%; ascent-override: 89%; descent-override: 25.8%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Roboto"); size-adjust: 104.8%; ascent-override: 92.6%; descent-override: 22.9%; line-gap-override: 0%; }
+@font-face { font-family: "Instrument Fallback"; font-style: italic; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"); size-adjust: 91%; ascent-override: 108.8%; descent-override: 34.1%; line-gap-override: 0%; }
+
 :root {
   --ink: #1A1A1A;
   --paper: #EFECE6;
@@ -7,9 +13,9 @@
   --soft: #CFCBC3;
   --line-dark: #4A4844;
   --green: #6FBC5F;
-  --sans: "Bricolage Grotesque", system-ui, sans-serif;
-  --serif: "Instrument Serif", Georgia, serif;
-  --inter: "Inter", system-ui, sans-serif;
+  --sans: "Bricolage Grotesque", "Bricolage Fallback", system-ui, sans-serif;
+  --serif: "Instrument Serif", "Instrument Fallback", Georgia, serif;
+  --inter: "Inter", "Inter Fallback", system-ui, sans-serif;
   --pad: 40px;
   /* Skala wielkości pisma: każda wielkość na stronie bierze się z tych zmiennych. */
   --fs-xs: 12px;    /* etykiety wersalikami */
@@ -85,6 +91,8 @@ h1 em, h2 em, h3 em, .logo em {
 .muted { color: var(--muted); }
 .u { text-decoration: underline 1px; text-underline-position: from-font; }
 .link { font-size: var(--fs-md); font-weight: 500; line-height: 20px; }
+/* Większy cel dotyku bez zmiany układu: dopełnienie powiększa pole kliknięcia, ujemny margines oddaje miejsce. */
+a.link, .proj__link, .nav__links > a, .footer__links a, .footer__privacy { display: inline-block; padding-block: 6px; margin-block: -6px; }
 a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
 .w-480 { max-width: 480px; }
 .w-360 { max-width: 360px; }
@@ -350,6 +358,9 @@ a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color
 .hero__copy { flex: 654 1 0; display: flex; flex-direction: column; gap: 48px; min-width: 0; }
 .hero__text { display: flex; flex-direction: column; gap: 12px; }
 .hero .h1 { font-size: var(--fs-hero); }
+/* Polski nagłówek mieści się w dwóch wierszach na styk. Bez zawijania font zastępczy (odrobinę szerszy)
+   nie zrzuca ostatniego słowa do trzeciego wiersza, więc po wczytaniu fontów nic nie przeskakuje. */
+@media (min-width: 375px) { html[lang="pl"] .hero .h1 { white-space: nowrap; } }
 .hero .h1 em { letter-spacing: inherit; }
 .hero__lead { color: var(--muted); font-family: var(--inter); font-size: var(--fs-xl); line-height: 1.5; }
 .hero__cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; padding-top: 8px; }
@@ -740,7 +751,7 @@ details[open] .faq__icon::after { display: none; }
 .footer__label, .footer__bottom { color: var(--dim); font-size: var(--fs-xs); line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
 .footer__value { font-size: var(--fs-xl); font-weight: 500; line-height: 24px; }
 .footer__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding: 32px var(--pad); }
-.footer__privacy { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.footer__privacy { padding-inline: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 .footer__privacy:hover { color: var(--paper); text-decoration: underline 1px; text-underline-offset: 4px; }
 
 /* Baner zgody na analitykę (assets/consent.js): Hotjar włącza się dopiero po zgodzie. */
