@@ -59,7 +59,7 @@ SCRIPTS = [
 
 # plik: (tytuł, opis, aktywna pozycja menu, pasek z case study u góry)
 PAGES = {
-    "index.html": ("Agata Kręczkowska — UX Researcher & Product Builder",
+    "index.html": ("Agata Kręczkowska — Lead Product Designer | AI Native",
                    "Zadaję pytania i pokazuję kierunek. Z AI każdy postawi produkt w tydzień. Ja pytam: po co, ile i skąd to wiemy.",
                    None, True),
     "case-studies.html": ("Case studies — Agata Kręczkowska",
@@ -69,7 +69,7 @@ PAGES = {
                         "Słowa osób, z którymi pracowałam: przełożonych, developerów i klientów.",
                         None, True),
     "o-mnie.html": ("O mnie — Agata Kręczkowska",
-                    "Najpierw rozumiem. Potem buduję. UX Researcher & Product Builder.",
+                    "Najpierw rozumiem. Potem buduję. Lead Product Designer | AI Native.",
                     "o-mnie.html", True),
     "404.html": ("Nie ma takiej strony — Agata Kręczkowska",
                  "Adres jest błędny albo strona zmieniła miejsce.",
@@ -191,7 +191,7 @@ def cta(heading, text):
 CTA = cta("Masz pytanie, na które zespół <em>nie zna</em> odpowiedzi?",
           "Opowiedz mi o nim. Odpiszę, jak bym do niego podeszła i ile to zajmie.")
 CTA_HOME = cta("Zespół <em>nie wie, co</em> zrobić?",
-               "Opowiedz mi o nim, a ja Wam pomogę znaleźć drogę.")
+               "Opowiedz mi o nim, a ja pomogę Ci znaleźć drogę.")
 
 
 # Panel rozwijany po najechaniu na pozycję menu: plik strony -> identyfikator panelu.
@@ -199,9 +199,9 @@ MEGA = {"case-studies.html": "mega-cases", "eksperymenty.html": "mega-exp"}
 
 # Case study pokazywane w panelu „Case studies” (okładka jak na liście).
 MEGA_CASE = {
-    "href": "case-bank.html",
-    "label": "Case study · Bankowość",
-    "title": "Najpierw usługa, potem produkt",
+    "href": "case-nieruchomosci.html",
+    "label": "Case study",
+    "title": "Dwa modele w miejscu jednej ścieżki",
     "dither": "wave,8x8,2.4,2.24,0.21,2228709.56",
 }
 
@@ -226,7 +226,7 @@ def mega_panels(parts, n_cases):
                    parts["quotes"], re.S)[1]
     stats = re.findall(r'<p class="stat__value">(.*?)</p>\s*<p class="stat__label">(.*?)</p>', parts["stats"], re.S)
     stats = [stats[0], stats[-1]]
-    exps = re.findall(r'<a class="exp" href="(.*?)".*?<span>(\d+)</span><span class="muted">(.*?)</span>.*?<h2 class="h3">(.*?)</h2>',
+    exps = re.findall(r'<(?:a|article) class="exp(?: [\w -]+)?" (?:data-)?href="(.*?)".*?<span>(\d+)</span><span class="muted">(.*?)</span>.*?<h2 class="h3">(.*?)</h2>',
                       (ROOT / "src/eksperymenty.html").read_text(encoding="utf-8"), re.S)
     c = MEGA_CASE
     stat_html = "\n".join(
@@ -337,7 +337,7 @@ def render(name, title, desc, active, announce):
 {nav_links(active, "      ", panels=panels)}
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--outline btn--sm nav__cv" href="{CV_URL}"><span class="u">CV (PDF)</span> ↗</a>
+      <a class="btn btn--outline btn--sm nav__cv" href="{CV_URL}"><span class="u">Pobierz CV (ENG)</span> ↗</a>
       <a class="btn btn--solid btn--sm" href="mailto:{EMAIL}">Porozmawiajmy</a>
       <button type="button" class="btn btn--outline btn--sm nav__menu" aria-controls="mnav" aria-expanded="false">
         <svg class="nav__menu-open" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M0 1h20M0 6h20M0 11h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -348,7 +348,7 @@ def render(name, title, desc, active, announce):
   </header>
   <nav class="mnav" id="mnav" aria-label="Menu na telefonie" hidden>
 {nav_links(active, "    ", MOBILE_NAV)}
-    <a href="{CV_URL}">CV (PDF) <span aria-hidden="true">↗</span></a>
+    <a href="{CV_URL}">Pobierz CV (ENG) <span aria-hidden="true">↗</span></a>
     <div class="mnav__lang">{lang_link(name)}</div>
   </nav>
   </div>
@@ -371,7 +371,7 @@ def render(name, title, desc, active, announce):
       </a>
       <a href="{CV_URL}">
         <span class="footer__label">CV</span>
-        <span class="footer__value">pobierz PDF ↗</span>
+        <span class="footer__value">Pobierz CV (ENG) ↗</span>
       </a>
       <a href="{LINKEDIN_URL}" target="_blank" rel="noopener">
         <span class="footer__label">LinkedIn</span>
@@ -380,11 +380,23 @@ def render(name, title, desc, active, announce):
     </div>
     <div class="footer__bottom">
       <span>© 2026 Agata Kręczkowska</span>
-      <span>Lead Product Designer</span>
+      <span>Lead Product Designer | AI Native</span>
       <button type="button" class="footer__privacy" data-consent-open>Ustawienia prywatności</button>
       {lang_link(name)}
     </div>
   </footer>
+
+  <dialog class="leave" id="leave" aria-labelledby="leave-title">
+    <button class="leave__close" type="button" data-leave-cancel aria-label="Zamknij">✕</button>
+    <p class="eyebrow muted">Link zewnętrzny</p>
+    <h2 class="h3" id="leave-title">Przechodzisz na GitHub</h2>
+    <p class="text">Ten projekt leży na moim GitHubie, więc za chwilę opuścisz tę stronę i zobaczysz inny adres:</p>
+    <p class="leave__url" translate="no" data-leave-url></p>
+    <div class="leave__actions">
+      <a class="btn btn--solid" href="#" rel="noopener" data-leave-go>Przejdź ↗</a>
+      <button class="btn btn--outline" type="button" data-leave-cancel>Anuluj</button>
+    </div>
+  </dialog>
 {scripts}
 </body>
 </html>

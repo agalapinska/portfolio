@@ -355,6 +355,14 @@ a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color
 .reel-dialog__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px 12px 20px; border-bottom: 1px solid var(--line-dark); }
 .reel-dialog__close { font-size: 15px; font-weight: 500; line-height: 18px; padding: 6px 4px; }
 .reel-dialog__close:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
+/* Okno przed wyjściem na GitHub (adresy z „agalapinska”) */
+.leave { width: min(480px, calc(100vw - 2 * var(--pad))); max-width: none; padding: 32px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+.leave[open] { display: flex; flex-direction: column; gap: 14px; }
+.leave::backdrop { background: rgba(26, 26, 26, 0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.leave__close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; font-size: 18px; line-height: 1; }
+.leave__close:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
+.leave__url { padding: 10px 12px; border: 1px solid var(--ink); font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.leave__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
 .reel-dialog video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); }
 
 .feature-card { display: flex; flex-direction: column; border: 1px solid var(--ink); }
@@ -474,6 +482,10 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .case__facts--sm dd, .case__facts--sm p { font-family: var(--inter); font-size: 14px; letter-spacing: 0.01em; line-height: 1.5; }
 
 /* Skrót pozostałych projektów (lista case studies): nagłówek sekcji + wpisy z tabelą faktów */
+.case__media .case__art { height: 319px; }
+.cases__rest--own { width: 100%; }
+.case__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.case__ext { position: relative; z-index: 1; }
 .projs__head { display: flex; flex-direction: column; gap: 12px; max-width: 940px; padding-top: 60px; }
 .projs__head .h1 { font-size: clamp(36px, 3.8vw, 48px); }
 .projs { display: flex; flex-direction: column; gap: 40px; padding-top: 40px; }
@@ -481,6 +493,7 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .proj:last-child { padding-bottom: 0; }
 .proj__top { display: flex; flex-direction: column; gap: 12px; }
 .proj__top .text { font-size: 14px; }
+.proj__top > .text { max-width: 75%; }   /* opis projektu: najwyżej 3/4 szerokości kontenera */
 .proj__row { display: flex; align-items: flex-start; gap: 16px; }
 .proj__link { flex-shrink: 0; margin-left: auto; font-family: var(--inter); font-size: 14px; font-weight: 500; line-height: 1.5; text-align: right; }
 .proj__link:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
@@ -573,6 +586,16 @@ details[open] .faq__icon::after { display: none; }
 .exp-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
 .exp { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; padding: 40px; border-bottom: 1px solid var(--ink); min-width: 0; }
 .exp:nth-child(odd) { border-right: 1px solid var(--ink); }
+/* Karta na całą szerokość rzędu: okładka w lewej kolumnie (równo z kartami pod spodem), tekst w prawej.
+   Po niej lewą kolumnę zajmują karty parzyste, więc linia między kolumnami przechodzi na nie. */
+.exp--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 32px 80px; border-right: 0 !important; }
+.exp--wide .exp__cover { grid-row: 1 / -1; }
+.exp--wide .link { align-self: end; }
+.exp--wide ~ .exp:nth-child(odd) { border-right: 0; }
+.exp--wide ~ .exp--wide ~ .exp:nth-child(odd) { border-right: 1px solid var(--ink); }
+.exp__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; align-self: end; }
+.exp--wide .exp__actions .link { align-self: center; }
+.exp--wide ~ .exp:nth-child(even) { border-right: 1px solid var(--ink); }
 .exp__cover {
   display: flex;
   align-items: flex-end;
@@ -817,6 +840,8 @@ details[open] .faq__icon::after { display: none; }
   .projs { gap: 24px; padding-top: 24px; }
   .proj { gap: 24px; padding: 16px 0 24px; }
   .proj__row { flex-wrap: wrap; }
+  .proj__top > .text { max-width: none; }
+  .exp--wide ~ .exp--wide ~ .exp:nth-child(odd) { border-right: 0; }
   .proj .case__facts > div { padding-inline: 0; }
   .case__facts > div { padding-inline: 0; border-right: 0; border-bottom: 1px solid var(--ink); }
   .case__facts > div:last-child { border-bottom: 0; }
@@ -840,6 +865,9 @@ details[open] .faq__icon::after { display: none; }
   .exp-grid { grid-template-columns: 1fr; }
   .exp { padding: 24px var(--pad); }
   .exp:nth-child(odd) { border-right: 0; }
+  .exp--wide { display: flex; }
+  .exp--wide .link { align-self: flex-start; }
+  .exp--wide ~ .exp:nth-child(even) { border-right: 0; }
   .exp__cover { height: 200px; }
 
   .cta__title { font-size: 28px; }
