@@ -293,6 +293,8 @@ a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color
 .dark { display: flex; flex-direction: column; gap: 64px; padding: 80px var(--pad); background: var(--ink); color: var(--paper); --bd: var(--paper); --surface: var(--ink); }
 .dark .eyebrow, .dark .label { color: var(--dim); }
 .dark .text { color: rgba(239, 236, 230, 0.8); }
+.refs-more { justify-content: center; }
+.refs-more .btn { align-self: center; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px 64px; }
 
 .rows { border-top: 1px solid var(--ink); }
