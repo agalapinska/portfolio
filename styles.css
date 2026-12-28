@@ -667,6 +667,7 @@ details[open] .faq__icon::after { display: none; }
 .app-shot__media { height: auto; aspect-ratio: 16 / 9; max-height: 640px; }
 .app-shot__media b { white-space: nowrap; }
 @media (max-width: 720px) { .app-shot__media { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 8px; } }
+.app-shot__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); border: 1.5px solid var(--ink); }
 .app-shot__get { align-self: flex-start; margin-top: 4px; }
 .app-shot__note { color: var(--muted); font-size: 14px; line-height: 20px; }
 .exp:hover .link { text-decoration: underline 1px; text-underline-offset: 4px; }

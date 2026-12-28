@@ -914,5 +914,7 @@
  "Aplikacja nie jest podpisana przez Apple. Przy pierwszym uruchomieniu wejdź w&nbsp;Ustawienia systemowe → Prywatność i&nbsp;ochrona i&nbsp;kliknij „Otwórz mimo to”.": "The app is not signed by Apple. On first launch, go to System Settings → Privacy &amp; Security and click “Open Anyway”.",
  "Menu na telefonie": "Mobile menu",
  "Menu": "Menu",
- "CV (PDF) <span aria-hidden=\"true\">↗</span>": "CV (PDF) <span aria-hidden=\"true\">↗</span>"
+ "CV (PDF) <span aria-hidden=\"true\">↗</span>": "CV (PDF) <span aria-hidden=\"true\">↗</span>",
+ "Prototyp platformy dla pracowni ceramicznych: zgłoszenia do wypału, rachunki i&nbsp;rozchód szkliw liczą się same, a&nbsp;pracownia i&nbsp;uczestnicy patrzą na te same dane.": "A prototype of a platform for ceramics studios: firing requests, bills and glaze usage add up on their own, and the studio and its members look at the same data.",
+ "Nagranie ekranu aplikacji Pathboard: mapa ścieżek projektu, przybliżanie ekranów, panel właściwości ekranu i przejście na kolejną stronę mapy": "Screen recording of the Pathboard app: a map of a project’s paths, zooming in on screens, the screen properties panel and switching to the next page of the map"
 }

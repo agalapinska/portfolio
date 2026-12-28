@@ -18,6 +18,7 @@ VER_FILES = ["styles.css", "assets/dither.js", "assets/nav.js", "assets/consent.
 VER_FILES += sorted(f.name for f in ROOT.glob("case-*.css"))  # arkusze case studies też dostają ?v=
 VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in VER_FILES)).hexdigest()[:8]
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
+CV_URL_EN = "assets/Agata_Kreczkowska_CV_EN.pdf"   # na stronach /en/
 LINKEDIN_URL = "https://www.linkedin.com/in/akreczkowska"
 
 NAV = [
@@ -418,7 +419,7 @@ if __name__ == "__main__":
         # wersja angielska: ta sama strona z tekstami ze słownika i18n/en.json
         en = html.replace('<html lang="pl">', '<html lang="en">', 1)
         en = en.replace(lang_switch(name), lang_switch(name, "en")).replace(lang_link(name), lang_link(name, "en"))
-        en = i18n.relocate(i18n.translate(en, table, missing))
+        en = i18n.relocate(i18n.translate(en, table, missing).replace(CV_URL, CV_URL_EN))
         (ROOT / "en" / name).write_text(en, encoding="utf-8")
     if table and missing:
         (ROOT / "i18n" / "missing.json").write_text(json.dumps(missing, ensure_ascii=False, indent=1), encoding="utf-8")

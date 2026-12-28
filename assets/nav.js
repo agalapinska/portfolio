@@ -115,3 +115,24 @@ if (bar) {
   bar.addEventListener('focusin', () => set(false)); // z klawiatury pasek zawsze wraca na ekran
   update();
 }
+
+// Nagrania w treści strony (data-autoplay): grają w pętli tylko wtedy, gdy są na ekranie.
+// Przy systemowym „ogranicz ruch” stoją na pierwszym kadrze i dostają zwykłe przyciski odtwarzania.
+{
+  const clips = document.querySelectorAll('video[data-autoplay]');
+  if (clips.length && window.IntersectionObserver) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const seen = new Set();
+    const sync = (v) => {
+      v.controls = still.matches;
+      if (seen.has(v) && !still.matches) v.play().catch(() => {});
+      else if (!still.matches || !seen.has(v)) v.pause();
+    };
+    const watch = new IntersectionObserver((list) => list.forEach((e) => {
+      e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      sync(e.target);
+    }), { threshold: 0.25 });
+    clips.forEach((v) => { sync(v); watch.observe(v); });
+    still.addEventListener('change', () => clips.forEach(sync));
+  }
+}
