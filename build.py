@@ -163,10 +163,12 @@ def announce_bar(name, lang="pl"):
   </div>
 """
 
-ICONS = """
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+# Wersja w adresie ikony: przeglądarki trzymają favikonę długo, a po zmianie rysunku mają pobrać nową.
+FAV_VER = hashlib.md5((ROOT / "assets" / "favicon.svg").read_bytes()).hexdigest()[:8]
+ICONS = f"""
+  <link rel="icon" href="assets/favicon.svg?v={FAV_VER}" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png?v={FAV_VER}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v={FAV_VER}">
   <meta name="theme-color" content="#EFECE6">"""
 
 
