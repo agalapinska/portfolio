@@ -505,9 +505,9 @@ def render(name, title, desc, active, announce):
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{desc}">
   <meta property="og:type" content="{'article' if is_case else 'website'}">{social(name)}{alternates(name)}{ICONS}{schema(name, title, desc, body)}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Serif:ital@1&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,300;1,14..32,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v={VER}">{case_css}{own_css}{HOTJAR}{POSTHOG}
 </head>
 <body>
