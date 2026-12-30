@@ -14,6 +14,7 @@ Contact: agata.kreczkowska@gmail.com · LinkedIn: https://www.linkedin.com/in/ak
 - [Testimonials](https://kreczkowska.pro/en/referencje.html): Recommendations from the people I have worked with: those who commissioned the research, those who put the insights into practice, and those I mentored.
 - [Experiments](https://kreczkowska.pro/en/eksperymenty.html): Prototypes, tools and after-hours projects: Pathboard, Panel Ceramika, A garden from scratch, Vetmed24h and Household budget. I test, I build, I check.
 - [Pathboard · experiment](https://kreczkowska.pro/en/pathboard.html): Pathboard: a map of product paths for macOS, synced with Claude. A short clip and the app to download.
+- [Contact](https://kreczkowska.pro/en/kontakt.html): Tell me what you are working on: e-mail, LinkedIn and CV of Agata Kręczkowska, Lead Product Designer. I work remotely and am open to new projects.
 
 ## Case studies
 
@@ -32,6 +33,7 @@ Contact: agata.kreczkowska@gmail.com · LinkedIn: https://www.linkedin.com/in/ak
 - [Referencje](https://kreczkowska.pro/referencje.html): Rekomendacje osób, z którymi pracowałam: tych, którzy zlecali badania, wdrażali wnioski, i tych, których prowadziłam jako mentorka.
 - [Eksperymenty](https://kreczkowska.pro/eksperymenty.html): Prototypy, narzędzia i projekty po godzinach: Pathboard, Panel Ceramika, Ogród od zera, Vetmed24h i Budżet domowy. Testuję, buduję, sprawdzam.
 - [Pathboard · eksperyment](https://kreczkowska.pro/pathboard.html): Pathboard: mapa ścieżek produktu na macOS, zsynchronizowana z Claude. Krótki shot i aplikacja do pobrania.
+- [Kontakt](https://kreczkowska.pro/kontakt.html): Napisz, nad czym pracujesz: e-mail, LinkedIn i CV Agaty Kręczkowskiej, Lead Product Designer. Pracuję zdalnie i jestem otwarta na nowe projekty.
 - [Od warsztatów do zmiany sposobu myślenia · case study](https://kreczkowska.pro/case-dane-produktowe.html): Zespół chciał poprawić platformę, która pokazywała produkty jako zwykłą tabelę. Po warsztatach pracuje na jednej mierze i inicjatywach z mierzalnym celem.
 - [Exura: produkt wokół jednego problemu · case study](https://kreczkowska.pro/case-exura.html): Startup medyczny miał działające demo i listę funkcji. Jako Head of Product ustawiłam produkt wokół jednego problemu: pacjent wypada z leczenia.
 - [Czasami to nie formularz jest problemem · case study](https://kreczkowska.pro/case-formularz.html): Klient przyszedł z gotowym pytaniem i założeniem, że winny jest formularz. Badania z 20 respondentami pokazały, że przyczyna leży w innym miejscu usługi.

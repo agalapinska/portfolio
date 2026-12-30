@@ -597,6 +597,7 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .timeline li { display: flex; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--ink); }
 .timeline__date { flex-shrink: 0; width: 150px; color: var(--muted); font-size: var(--fs-sm); line-height: 18px; }
 .timeline__role { flex: 1 1 0; font-size: var(--fs-xl); font-weight: 500; line-height: 24px; }
+a.timeline__role:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
 .timeline__org { flex-shrink: 0; width: 200px; font-size: var(--fs-md); line-height: 20px; text-align: right; }
 .step-word { font-family: var(--serif); font-style: italic; font-size: var(--fs-5xl); line-height: 48px; }
 .dark .card .text { color: var(--soft); }

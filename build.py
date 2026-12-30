@@ -24,7 +24,7 @@ LINKEDIN_URL = "https://www.linkedin.com/in/akreczkowska"
 NAV = [
     ("case-studies.html", "Case studies"),
     ("o-mnie.html", "O mnie"),
-    ("#kontakt", "Kontakt"),          # kotwica do stopki (sekcja „Kontakt” w projekcie)
+    ("kontakt.html", "Kontakt"),
     ("eksperymenty.html", "Eksperymenty"),
 ]
 
@@ -34,7 +34,7 @@ MOBILE_NAV = [
     ("o-mnie.html", "O mnie"),
     ("eksperymenty.html", "Eksperymenty"),
     ("referencje.html", "Referencje"),
-    ("#kontakt", "Kontakt"),
+    ("kontakt.html", "Kontakt"),
 ]
 
 FOOTER_NAV = [
@@ -71,6 +71,9 @@ PAGES = {
     "o-mnie.html": ("O mnie | Agata Kręczkowska",
                     "Jestem Agata, Lead Product Designer i inżynierka architektka. Od 8 lat badam i projektuję produkty fizyczne i cyfrowe: najpierw rozumiem, potem buduję.",
                     "o-mnie.html", True),
+    "kontakt.html": ("Kontakt | Agata Kręczkowska",
+                     "Napisz, nad czym pracujesz: e-mail, LinkedIn i CV Agaty Kręczkowskiej, Lead Product Designer. Pracuję zdalnie i jestem otwarta na nowe projekty.",
+                     "kontakt.html", True),
     "404.html": ("Nie ma takiej strony | Agata Kręczkowska",
                  "Adres jest błędny albo strona zmieniła miejsce.",
                  None, False),
@@ -312,7 +315,7 @@ def seo_files(pages):
     cases = [n for n in names if n.startswith("case-") and n != "case-studies.html"]
     line = lambda n, lang: f"- [{tr(pages[n][0], lang).split(' | ')[0]}]({page_url(n, lang)}): {tr(pages[n][1], lang)}"
     block = lambda lang, ns: "\n".join(line(n, lang) for n in ns)
-    main_pages = ["index.html", "o-mnie.html", "case-studies.html", "referencje.html", "eksperymenty.html", "pathboard.html"]
+    main_pages = ["index.html", "o-mnie.html", "case-studies.html", "referencje.html", "eksperymenty.html", "pathboard.html", "kontakt.html"]
     (ROOT / "llms.txt").write_text(f"""# Agata Kręczkowska
 
 > {PERSON['en']}
