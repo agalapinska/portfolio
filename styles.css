@@ -127,6 +127,8 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .btn--light:hover { background: transparent; color: var(--paper); }
 .btn--ghost { border-color: var(--paper); color: var(--paper); }
 .btn--ghost:hover { background: var(--paper); color: var(--ink); }
+.btn--plain { border-color: transparent; }
+.btn--plain:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
 /* ---------- Announcement + nav ---------- */
@@ -330,8 +332,13 @@ a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color
 .dark { display: flex; flex-direction: column; gap: 64px; padding: 80px var(--pad); background: var(--ink); color: var(--paper); --bd: var(--paper); --surface: var(--ink); }
 .dark .eyebrow, .dark .label { color: var(--dim); }
 .dark .text { color: rgba(239, 236, 230, 0.8); }
-.refs-more { justify-content: center; }
-.refs-more .btn { align-self: center; }
+/* Referencje: cytaty jeden pod drugim, rozdzielone cienką linią */
+.dark.refs { gap: 40px; padding: 40px var(--pad); }
+.refs .cards { flex-direction: column; gap: 81px; border: 0; }
+.refs .card { position: relative; flex: none; justify-content: flex-start; gap: 32px; padding: 32px; border: 0; }
+.refs .card + .card::before { content: ""; position: absolute; inset: -41px 0 auto; height: 1px; background: rgba(239, 236, 230, 0.4); }
+.refs .quote blockquote { max-width: 720px; font-size: var(--fs-xl); line-height: 1.5; }
+.refs-more { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 40px var(--pad); }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px 64px; }
 
 .rows { border-top: 1px solid var(--ink); }
@@ -511,6 +518,7 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
   line-height: 18px;
   text-align: center;
 }
+.nda--bar { justify-content: flex-start; padding: 20px var(--pad); text-align: left; }
 .case__content { flex: 1 1 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-width: 0; padding-right: 40px; }
 .case__top { display: flex; flex-direction: column; gap: 12px; }
 .case__title { font-size: var(--fs-3xl); font-weight: 500; letter-spacing: -0.015em; line-height: 1.1; }
