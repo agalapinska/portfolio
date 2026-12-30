@@ -584,8 +584,7 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .about--home { gap: 80px; }
 .about--home .about__intro { gap: 12px; }
 .about__frame { position: relative; aspect-ratio: 3 / 4; overflow: clip; }
-.about__frame img { position: absolute; top: -12.86%; left: -5.95%; width: 111.9%; max-width: none; height: 125.71%; object-fit: cover; }
-.about__caption { display: flex; justify-content: space-between; gap: 16px; }
+.about__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .about__content { flex: 1 1 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 40px; padding-block: 20px; min-width: 0; }
 .about--hero .about__content { padding-block: 0 30px; gap: 48px; }
 .about__intro { display: flex; flex-direction: column; gap: 20px; }
@@ -602,11 +601,6 @@ a.timeline__role:hover { text-decoration: underline 1px; text-underline-offset: 
 .step-word { font-family: var(--serif); font-style: italic; font-size: var(--fs-5xl); line-height: 48px; }
 .dark .card .text { color: var(--soft); }
 .aside-note { font-family: var(--serif); font-style: italic; font-size: var(--fs-4xl); line-height: 40px; }
-.story { padding: 40px 20px; border-bottom: 1px solid var(--ink); }
-.story__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; padding: 40px; }
-.story__photo { width: 100%; height: 300px; overflow: clip; background: var(--ink); }
-.story__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.06); }
-.story__text { display: flex; flex-direction: column; gap: 12px; width: 60%; }
 
 /* ---------- FAQ ---------- */
 .faq { display: flex; gap: 64px; padding: 80px var(--pad); border-top: 1px solid var(--ink); }
@@ -914,10 +908,6 @@ details[open] .faq__icon::after { display: none; }
   .row { flex-direction: column; gap: 8px; }
   .row__key { width: auto; }
 
-  .story { padding: 32px 0; }
-  .story__inner { gap: 24px; padding: 0 var(--pad); }
-  .story__photo { height: 200px; }
-  .story__text { width: auto; }
 
   .exp-grid { grid-template-columns: 1fr; }
   .exp { padding: 24px var(--pad); }
