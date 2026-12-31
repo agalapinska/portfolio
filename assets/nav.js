@@ -137,7 +137,7 @@ if (bar) {
   }
 }
 
-// Okno przed wyjściem na GitHub: projekty i pliki leżą pod adresami z „agalapinska”,
+// Okno przed wyjściem na GitHub: projekty i pliki leżą poza tą stroną (kreczkowska.github.io, github.com/kreczkowska),
 // więc przed przejściem pokazujemy, dokąd prowadzi link. Bez JS linki działają zwyczajnie.
 {
   const leave = document.getElementById('leave');
@@ -146,7 +146,7 @@ if (bar) {
     const url = leave.querySelector('[data-leave-url]');
     let from = null;
     document.addEventListener('click', (e) => {
-      const a = e.target.closest ? e.target.closest('a[href*="agalapinska"]') : null;
+      const a = e.target.closest ? e.target.closest('a[href*="kreczkowska.github.io"], a[href*="github.com/kreczkowska"]') : null;
       if (!a || a === go || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       from = a;

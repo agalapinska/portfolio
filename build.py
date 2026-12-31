@@ -20,7 +20,7 @@ VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in VER_FILES)).hexdiges
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
 CV_URL_EN = "assets/Agata_Kreczkowska_CV_EN.pdf"   # na stronach /en/
 LINKEDIN_URL = "https://www.linkedin.com/in/akreczkowska"
-GITHUB_URL = "https://github.com/agalapinska"
+GITHUB_URL = "https://github.com/kreczkowska"
 YEAR = __import__("datetime").date.today().year   # rok w stopce bierze się z dnia builda
 
 NAV = [
@@ -492,6 +492,13 @@ def render(name, title, desc, active, announce):
     for key, value in parts.items():
         body = body.replace("{{" + key + "}}", value.rstrip("\n"))
     assert "{{" not in body, f"nieznany fragment w {name}"
+    if name.startswith("case-") and name != "case-studies.html":
+        # widoczna autorka i data ostatniej zmiany (ta sama, co dateModified w danych dla wyszukiwarek)
+        y, m, day = src_date(name).split("-")
+        byline = ('<p class="eyebrow eyebrow--row muted cs-byline"><span>Autorka: <a class="u" href="o-mnie.html">Agata Kręczkowska</a></span>'
+                  f'<span><span>Aktualizacja:</span> <time datetime="{y}-{m}-{day}" translate="no">{day}.{m}.{y}</time></span></p>')
+        assert body.count("</h1>") == 1
+        body = body.replace("</h1>", "</h1>\n            " + byline)
     t = title.replace("&", "&amp;")
     # opcjonalny arkusz jednej strony, np. case-sportdata.css obok case-sportdata.html
     own = name[:-5] + ".css"
