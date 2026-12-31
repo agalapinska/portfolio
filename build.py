@@ -131,7 +131,7 @@ CHEVRON = '<svg class="lang__chevron" viewBox="0 0 12 8" width="12" height="8" a
 
 def lang_switch(name, lang="pl"):
     """Przełącznik języka w pasku u góry. Strony EN leżą w katalogu en/ pod tymi samymi nazwami."""
-    other = name if name != "404.html" else "index.html"
+    other = "" if name in ("index.html", "404.html") else name  # strona główna pod adresem katalogu, bez index.html
     if lang == "pl":
         cur, short, label, items = "Polski", "PL", "Język: polski. Zmień język", (
             '<span class="lang__item is-current" aria-current="true">Polski</span>'
@@ -148,7 +148,7 @@ def lang_switch(name, lang="pl"):
 
 def lang_link(name, lang="pl"):
     """Zmiana języka w stopce: jest na każdej stronie, także tam, gdzie nie ma paska u góry."""
-    other = name if name != "404.html" else "index.html"
+    other = "" if name in ("index.html", "404.html") else name  # strona główna pod adresem katalogu, bez index.html
     if lang == "pl":
         return f'<a class="footer__privacy" href="en/{other}" lang="en" hreflang="en" translate="no">English</a>'
     return f'<a class="footer__privacy" href="../{other}" lang="pl" hreflang="pl" translate="no">Polski</a>'
@@ -517,7 +517,7 @@ def render(name, title, desc, active, announce):
   <div class="top">
 {announce_bar(name) if announce else ""}
   <header class="nav">
-    <a class="logo" href="index.html" aria-label="Kręczkowska — strona główna"><span translate="no">Kręczko<em>w</em>ska</span></a>
+    <a class="logo" href="./" aria-label="Kręczkowska — strona główna"><span translate="no">Kręczko<em>w</em>ska</span></a>
     <nav class="nav__links" aria-label="Główna nawigacja">
 {nav_links(active, "      ", panels=panels)}
     </nav>
@@ -544,7 +544,7 @@ def render(name, title, desc, active, announce):
 
   <footer class="footer" id="kontakt">
     <div class="footer__top">
-      <a href="index.html" class="footer__logo"><img src="assets/logo.svg" alt="Kręczkowska" width="232" height="34" loading="lazy"></a>
+      <a href="./" class="footer__logo"><img src="assets/logo.svg" alt="Kręczkowska" width="232" height="34" loading="lazy"></a>
       <nav class="footer__links" aria-label="Nawigacja w stopce">
 {nav_links(None, "        ", FOOTER_NAV)}
       </nav>
