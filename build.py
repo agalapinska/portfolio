@@ -20,6 +20,8 @@ VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in VER_FILES)).hexdiges
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
 CV_URL_EN = "assets/Agata_Kreczkowska_CV_EN.pdf"   # na stronach /en/
 LINKEDIN_URL = "https://www.linkedin.com/in/akreczkowska"
+GITHUB_URL = "https://github.com/agalapinska"
+YEAR = __import__("datetime").date.today().year   # rok w stopce bierze się z dnia builda
 
 NAV = [
     ("case-studies.html", "Case studies"),
@@ -249,7 +251,8 @@ def schema(name, title, desc, body, lang="pl"):
     person = {
         "@type": "Person", "@id": PERSON_ID, "name": "Agata Kręczkowska", "url": SITE,
         "jobTitle": "Lead Product Designer", "description": PERSON[lang],
-        "knowsAbout": KNOWS, "knowsLanguage": ["pl", "en"], "sameAs": [LINKEDIN_URL],
+        "image": SITE + "assets/portrait-duo.jpg",
+        "knowsAbout": KNOWS, "knowsLanguage": ["pl", "en"], "sameAs": [LINKEDIN_URL, GITHUB_URL],
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in
                      ("Politechnika Bydgoska", "Uniwersytet SWPS", "Collegium Da Vinci")],
     }
@@ -507,7 +510,8 @@ def render(name, title, desc, active, announce):
   <meta name="description" content="{desc}">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:type" content="{'article' if is_case else 'website'}">{social(name)}{alternates(name)}{ICONS}{schema(name, title, desc, body)}
+  <meta property="og:type" content="{'article' if is_case else 'website'}">{'' if name == '404.html' else f'''
+  <meta property="og:image:alt" content="{t}">'''}{social(name)}{alternates(name)}{ICONS}{schema(name, title, desc, body)}
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -564,7 +568,7 @@ def render(name, title, desc, active, announce):
       </a>
     </div>
     <div class="footer__bottom">
-      <span>© 2026 Agata Kręczkowska</span>
+      <span translate="no">© {YEAR} Agata Kręczkowska</span>
       <span>Lead Product Designer | AI Native</span>
       <button type="button" class="footer__privacy" data-consent-open>Ustawienia prywatności</button>
       {lang_link(name)}
@@ -574,7 +578,7 @@ def render(name, title, desc, active, announce):
   <dialog class="leave" id="leave" aria-labelledby="leave-title">
     <button class="leave__close" type="button" data-leave-cancel aria-label="Zamknij">✕</button>
     <p class="eyebrow muted">Link zewnętrzny</p>
-    <h2 class="h3" id="leave-title">Przechodzisz na GitHub</h2>
+    <p class="h3" id="leave-title">Przechodzisz na GitHub</p>
     <p class="text">Ten projekt leży na moim GitHubie, więc za chwilę opuścisz tę stronę i zobaczysz inny adres:</p>
     <p class="leave__url" translate="no" data-leave-url></p>
     <div class="leave__actions">
