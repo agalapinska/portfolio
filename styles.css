@@ -230,7 +230,6 @@ a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color
 }
 .mega[hidden] { display: none; }
 .mega.is-open { opacity: 1; transform: none; }
-.mega--exp { grid-template-columns: minmax(264px, 24%) minmax(0, 1fr); }
 
 .mega__links { display: flex; flex-direction: column; gap: 14px; padding: 36px 24px 36px var(--pad); background: rgba(239, 236, 230, 0.96); }
 .mega__links a { align-self: flex-start; font-size: var(--fs-3xl); font-weight: 500; letter-spacing: -0.025em; line-height: 36px; }
@@ -261,13 +260,18 @@ a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color
 .mega__value { font-size: var(--fs-2xl); font-weight: 500; letter-spacing: -0.03em; line-height: 28px; }
 .mega__note { color: var(--body); font-family: var(--inter); font-size: var(--fs-sm); line-height: 1.45; }
 
-.mega__tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 1px solid var(--ink); }
-.mega__tile { display: flex; flex-direction: column; gap: 12px; padding: 36px 28px; min-width: 0; transition: background-color .15s; }
-.mega__tile + .mega__tile { border-left: 1px solid var(--hair); }
-.mega__tile:hover, .mega__tile:focus-visible { background: rgba(239, 236, 230, 0.6); }
-.mega__tile-title { font-size: var(--fs-2xl); font-weight: 500; letter-spacing: -0.02em; line-height: 28px; }
-.mega__go { margin-top: auto; font-size: var(--fs-md); font-weight: 500; line-height: 20px; }
-.mega__tile:hover .mega__go { text-decoration: underline 1px; text-underline-offset: 4px; }
+/* Panel „Eksperymenty”: ten sam układ, a w miejscu cytatu i liczb dwie listy pozycji (nazwa + jedno zdanie). */
+.mega__list { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--hair); }
+.mega__item { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 20px var(--pad) 20px 28px; transition: background-color .15s; }
+.mega__item + .mega__item { border-top: 1px solid var(--hair); }
+.mega__item:hover, .mega__item:focus-visible { background: rgba(239, 236, 230, 0.6); }
+.mega__item .mega__value::after { content: "\00a0→"; }
+.mega__item[target] .mega__value::after { content: "\00a0↗"; }
+.mega__list:not(.mega__list--lead) .mega__value { font-size: var(--fs-xl); letter-spacing: -0.02em; line-height: 24px; }
+.mega__item:hover .mega__value { text-decoration: underline 1px; text-underline-offset: 4px; }
+.mega__list--lead { border-left: 0; }
+.mega__list--lead .mega__item { padding: 28px 40px; }
+.mega__list--lead .mega__note { font-size: var(--fs-md); max-width: 36ch; }
 
 /* ---------- Strona 404: tekst po lewej, plakat z ilustracją po prawej (czarna kreska, pomarańczowy akcent) ---------- */
 .e404 { display: flex; align-items: center; gap: 64px; min-height: min(720px, calc(100svh - var(--top))); padding: 80px var(--pad); }
@@ -297,11 +301,9 @@ a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color
 @media (max-width: 1100px) {
   .mega { grid-template-columns: minmax(240px, 26%) minmax(0, 1fr) minmax(0, 1.3fr); }
   .mega__stats { display: none; }
-  .mega--exp { grid-template-columns: minmax(240px, 26%) minmax(0, 1fr); }
-  .mega__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mega__tile:nth-child(3) { border-left: 0; }
-  .mega__tile:nth-child(n+3) { border-top: 1px solid var(--hair); }
-  .mega__tile { padding: 24px; }
+  /* węższe okno: w panelu „Eksperymenty” zostają obie listy, okładka znika */
+  .mega--exp { grid-template-columns: minmax(240px, 26%) minmax(0, 1.2fr) minmax(0, 1fr); }
+  .mega--exp .mega__feature { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mega { transform: none; transition: opacity .12s ease; }

@@ -408,16 +408,25 @@ def mega_panels(parts, n_cases):
                    parts["quotes"], re.S)[1]
     stats = re.findall(r'<p class="stat__value">(.*?)</p>\s*<p class="stat__label">(.*?)</p>', parts["stats"], re.S)
     stats = [stats[0], stats[-1]]
-    exps = re.findall(r'<(?:a|article) class="exp(?: [\w -]+)?" (?:data-)?href="(.*?)".*?<span>(\d+)</span><span class="muted">(.*?)</span>.*?<h2 class="h3">(.*?)</h2>',
+    exps = re.findall(r'<(?:a|article) class="exp(?: [\w -]+)?" (?:data-)?href="(.*?)".*?<span>(\d+)</span><span class="muted">(.*?)</span>.*?<h2 class="h3">(.*?)</h2>\s*<p class="text">(.*?)</p>',
                       (ROOT / "src/eksperymenty.html").read_text(encoding="utf-8"), re.S)
     c = MEGA_CASE
     stat_html = "\n".join(
         f'          <div class="mega__stat"><p class="mega__value">{v}</p><p class="mega__note">{l}</p></div>' for v, l in stats)
-    tiles = "\n".join(f"""          <a class="mega__tile" href="{href}"{' target="_blank" rel="noopener"' if href.startswith("http") else ""}>
-            <span class="eyebrow eyebrow--row"><span>{num}</span><span class="muted">{tags}</span></span>
-            <span class="mega__tile-title">{name}</span>
-            <span class="mega__go">Zobacz <span aria-hidden="true">{"↗" if href.startswith("http") else "→"}</span></span>
-          </a>""" for href, num, tags, name in exps)
+    # Panel „Eksperymenty” ma układ panelu „Case studies”: okładka Vetmed24h, obok dwie listy.
+    # Opis pozycji to początek opisu ze strony eksperymentów (do dwukropka), żeby nie trzymać go w dwóch miejscach.
+    def item(href, num, tags, name, text):
+        ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        return f"""          <a class="mega__item" href="{href}"{ext}>
+            <span class="mega__value">{name}</span>
+            <span class="mega__note">{text.split(":")[0].rstrip(".")}.</span>
+          </a>"""
+    first = ["case-vetmed24h.html", "pathboard.html"]   # kolejność na liście: najpierw te dwa
+    lead = sorted((e for e in exps if e[0] in first), key=lambda e: first.index(e[0]))
+    assert len(lead) == 2, "w src/eksperymenty.html brakuje Vetmed24h albo Pathboard"
+    rest = [e for e in exps if e[0] not in first]
+    own = lead[0]
+    own_label = own[2].split(" · ")[0]
     cases = f"""      <div class="mega" id="mega-cases" hidden>
         <div class="mega__links">
           <a href="case-studies.html">Case studies<sup>{n_cases}</sup></a>
@@ -446,8 +455,20 @@ def mega_panels(parts, n_cases):
           <a href="eksperymenty.html">Eksperymenty<sup>{len(exps)}</sup></a>
           <a href="eksperymenty.html#jak">Jak eksperymentuję</a>
         </div>
-        <div class="mega__tiles mega__glass">
-{tiles}
+        <a class="mega__feature" href="{own[0]}">
+          <div class="exp__cover exp__cover--art exp__cover--dark mega__art">
+{parts["cover-vetmed"].rstrip().replace("xa-dth-", "xm-dth-")}
+          </div>
+          <span class="mega__caption">
+            <span class="label">{own_label}</span>
+            <span class="mega__caption-title" translate="no">{own[3]} <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <div class="mega__list mega__list--lead mega__glass">
+{chr(10).join(item(*e) for e in lead)}
+        </div>
+        <div class="mega__list mega__glass">
+{chr(10).join(item(*e) for e in rest)}
         </div>
       </div>"""
     return {"mega-cases": cases, "mega-exp": exp}

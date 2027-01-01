@@ -1,14 +1,16 @@
 // Podgląd shota po najechaniu na kartę case study.
 // Klatki kluczowe pochodzą z Figmy (strona „Shoty — klatki kluczowe”): 4 klatki na shot,
-// pętla 8 s jak w opisie shotów (0 s · 2 s · 4,5 s · 6,5 s). Pliki: assets/shots/<projekt>-<1–4>.webp.
+// pętla 8 s jak w opisie shotów (0 s · 2 s · 4,5 s · 6,5 s). Pliki: assets/shots/<projekt>-<1–4>.webp,
+// wersja angielska (sekcje „· EN” w Figmie): assets/shots/en/<projekt>-<1–4>.webp.
 (() => {
   const SHOTS = ['formularz', 'sportdata', 'dane-produktowe', 'exura', 'nieruchomosci'];
   const STEPS = [2000, 2500, 2000, 1500];   // ile stoi każda klatka
   const GAP = 24, EDGE = 16, MAX_W = 560, SHARE = 0.42;   // szerokość: najwyżej 42% karty
 
-  // tylko mysz i tylko polska wersja (teksty w klatkach są po polsku)
+  // tylko mysz; klatki w języku strony
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (document.documentElement.lang !== 'pl') return;
+  // strony /en/ nie mają <base>, więc katalog klatek liczy się od adresu tego skryptu
+  const DIR = new URL(document.documentElement.lang === 'en' ? 'shots/en/' : 'shots/', document.currentScript.src).href;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const cards = [];
@@ -66,7 +68,7 @@
       active = card;
       if (name !== slug) {
         slug = name;
-        frames.forEach((f, n) => { f.src = `assets/shots/${name}-${n + 1}.webp`; });
+        frames.forEach((f, n) => { f.src = `${DIR}${name}-${n + 1}.webp`; });
       }
       w = Math.round(Math.min(card.getBoundingClientRect().width * SHARE, MAX_W));
       peek.style.setProperty('--peek-w', w + 'px');
