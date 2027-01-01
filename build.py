@@ -14,7 +14,7 @@ import re
 ROOT = Path(__file__).parent
 EMAIL = "agata.kreczkowska@gmail.com"
 # Wersja w adresach styli i skryptu: przeglądarka nie pokaże starej kopii z pamięci.
-VER_FILES = ["styles.css", "assets/dither.js", "assets/nav.js", "assets/consent.js", "assets/reel.js", "assets/rows.js", "assets/compare.js", "assets/proto.js", "assets/stages.js"]
+VER_FILES = ["styles.css", "assets/dither.js", "assets/nav.js", "assets/consent.js", "assets/reel.js", "assets/rows.js", "assets/compare.js", "assets/proto.js", "assets/stages.js", "assets/shots.js"]
 VER_FILES += sorted(f.name for f in ROOT.glob("case-*.css"))  # arkusze case studies też dostają ?v=
 VER = hashlib.md5(b"".join((ROOT / f).read_bytes() for f in VER_FILES)).hexdigest()[:8]
 CV_URL = "assets/Agata_Kreczkowska_CV.pdf"
@@ -57,6 +57,7 @@ SCRIPTS = [
     ("assets/compare.js", r"cs-compare__stage"),
     ("assets/proto.js", r"data-proto|data-video"),
     ("assets/stages.js", r'class="cs-stage"|data-play|data-stages'),
+    ("assets/shots.js", r'class="case"|feature-card--wide'),
 ]
 
 # plik: (tytuł, opis, aktywna pozycja menu, pasek z case study u góry)

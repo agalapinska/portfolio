@@ -530,6 +530,34 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .case__facts dd { font-size: var(--fs-md); line-height: 22px; }
 .case__facts--sm dd, .case__facts--sm p { font-family: var(--inter); font-size: var(--fs-sm); letter-spacing: 0.01em; line-height: 1.5; }
 
+/* Podgląd shota po najechaniu na kartę case study (assets/shots.js): klatki kluczowe z Figmy,
+   papierowa ramka ze znacznikami narożników jak w pliku z klatkami. Szerokość ustawia skrypt: najwyżej 42% karty. */
+.peek {
+  --mark: 12px; --off: 6px;
+  position: fixed; left: 0; top: 0; z-index: 45; width: var(--peek-w, 480px); padding: calc(var(--peek-w, 480px) * 0.045);
+  border: 1px solid var(--ink); pointer-events: none; opacity: 0; scale: 0.97; transform-origin: 0 0;
+  transition: opacity .18s, scale .25s cubic-bezier(.2, .7, .2, 1);
+  background:
+    linear-gradient(var(--ink) 0 0) left var(--off) top var(--off) / var(--mark) 1px,
+    linear-gradient(var(--ink) 0 0) left var(--off) top var(--off) / 1px var(--mark),
+    linear-gradient(var(--ink) 0 0) right var(--off) top var(--off) / var(--mark) 1px,
+    linear-gradient(var(--ink) 0 0) right var(--off) top var(--off) / 1px var(--mark),
+    linear-gradient(var(--ink) 0 0) left var(--off) bottom var(--off) / var(--mark) 1px,
+    linear-gradient(var(--ink) 0 0) left var(--off) bottom var(--off) / 1px var(--mark),
+    linear-gradient(var(--ink) 0 0) right var(--off) bottom var(--off) / var(--mark) 1px,
+    linear-gradient(var(--ink) 0 0) right var(--off) bottom var(--off) / 1px var(--mark),
+    var(--paper);
+  background-repeat: no-repeat;
+}
+.peek.is-on { opacity: 1; scale: 1; }
+.peek__screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
+.peek__screen img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.peek__screen .is-prev { visibility: visible; z-index: 1; }
+.peek__screen .is-cur { visibility: visible; z-index: 2; }
+.peek__screen .is-wipe { animation: peek-wipe .7s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes peek-wipe { from { clip-path: inset(0 0 0 100%); transform: scale(1.05); } to { clip-path: inset(0); transform: none; } }
+@media (prefers-reduced-motion: reduce) { .peek { transition: none; } .peek__screen .is-wipe { animation: none; } }
+
 /* Skrót pozostałych projektów (lista case studies): nagłówek sekcji + wpisy z tabelą faktów */
 .case__media .case__art { height: 319px; }
 .cases__rest--own { width: 100%; }
