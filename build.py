@@ -404,7 +404,7 @@ def mega_panels(parts, n_cases):
     """Panele pod nawigacją. Treść bierze się z istniejących fragmentów
     (referencje, liczby, lista eksperymentów), żeby nie trzymać jej w dwóch miejscach."""
     # cytat: druga, krótsza referencja z src/_partials.html
-    q = re.findall(r'<blockquote>(.*?)</blockquote>.*?<span class="h4">(.*?)</span>.*?<span class="quote__role">(.*?)</span>',
+    q = re.findall(r'<blockquote>(.*?)</blockquote>.*?<a class="h4 quote__name"[^>]*>(.*?) ↗</a>.*?<span class="quote__role">(.*?)</span>',
                    parts["quotes"], re.S)[1]
     stats = re.findall(r'<p class="stat__value">(.*?)</p>\s*<p class="stat__label">(.*?)</p>', parts["stats"], re.S)
     stats = [stats[0], stats[-1]]
