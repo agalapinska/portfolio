@@ -1,15 +1,15 @@
 // Podgląd shota po najechaniu na kartę case study.
-// Klatki kluczowe pochodzą z Figmy (strona „Shoty — klatki kluczowe”): 4 klatki na shot,
-// pętla 8 s jak w opisie shotów (0 s · 2 s · 4,5 s · 6,5 s). Pliki: assets/shots/<projekt>-<1–4>.webp,
-// wersja angielska (sekcje „· EN” w Figmie): assets/shots/en/<projekt>-<1–4>.webp.
+// Animacje powstają w Figmie (strona „Shoty — klatki kluczowe”, sekcje „· animacja”): 8 s w pętli,
+// grafiki przechodzą jedna w drugą, napisy wpisują się po literce. Pliki: assets/shots/<projekt>.mp4,
+// wersja angielska: assets/shots/en/<projekt>.mp4. Przy ograniczonym ruchu zamiast wideo stoi
+// pierwsza klatka kluczowa: assets/shots/<projekt>-1.webp (angielska w assets/shots/en/).
 (() => {
   const SHOTS = ['formularz', 'sportdata', 'dane-produktowe', 'exura', 'nieruchomosci'];
-  const STEPS = [2000, 2500, 2000, 1500];   // ile stoi każda klatka
   const GAP = 24, EDGE = 16, MAX_W = 560, SHARE = 0.42;   // szerokość: najwyżej 42% karty
 
-  // tylko mysz; klatki w języku strony
+  // tylko mysz; animacja w języku strony
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  // strony /en/ nie mają <base>, więc katalog klatek liczy się od adresu tego skryptu
+  // strony /en/ nie mają <base>, więc katalog plików liczy się od adresu tego skryptu
   const DIR = new URL(document.documentElement.lang === 'en' ? 'shots/en/' : 'shots/', document.currentScript.src).href;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -24,11 +24,13 @@
   const peek = document.createElement('div');
   peek.className = 'peek';
   peek.setAttribute('aria-hidden', 'true');
-  peek.innerHTML = '<div class="peek__screen">' + '<img alt="" decoding="async">'.repeat(4) + '</div>';
+  peek.innerHTML = '<div class="peek__screen">' + (still
+    ? '<img alt="" decoding="async">'
+    : '<video muted loop playsinline disablepictureinpicture preload="auto" tabindex="-1"></video>') + '</div>';
   document.body.append(peek);
-  const frames = [...peek.querySelectorAll('img')];
+  const media = peek.querySelector('img, video');
 
-  let active = null, slug = '', step = 0, wait = 0, cycle = 0, raf = 0;
+  let active = null, slug = '', wait = 0, raf = 0;
   let x = 0, y = 0, tx = 0, ty = 0, w = 0, h = 0;
 
   const aim = (e) => {
@@ -45,20 +47,18 @@
     peek.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
     raf = requestAnimationFrame(follow);
   };
-  const show = (i, wipe) => {
-    frames.forEach((f, n) => {
-      f.classList.toggle('is-prev', wipe && n === step);
-      f.classList.toggle('is-cur', n === i);
-      f.classList.toggle('is-wipe', wipe && n === i);
-    });
-    step = i;
-    if (!still) cycle = setTimeout(() => show((step + 1) % 4, true), STEPS[i]);
+  // animacja rusza od początku w chwili najechania, jeszcze zanim ramka się pokaże
+  const play = () => {
+    if (still) return;
+    try { media.currentTime = 0; } catch (err) { /* plik jeszcze się nie wczytał: ruszy od zera */ }
+    const p = media.play();
+    if (p) p.catch(() => {});
   };
   const hide = () => {
     clearTimeout(wait);
-    clearTimeout(cycle);
     cancelAnimationFrame(raf);
     peek.classList.remove('is-on');
+    if (!still) media.pause();
     active = null;
   };
 
@@ -68,17 +68,16 @@
       active = card;
       if (name !== slug) {
         slug = name;
-        frames.forEach((f, n) => { f.src = `${DIR}${name}-${n + 1}.webp`; });
+        media.src = still ? `${DIR}${name}-1.webp` : `${DIR}${name}.mp4`;
       }
+      play();
       w = Math.round(Math.min(card.getBoundingClientRect().width * SHARE, MAX_W));
       peek.style.setProperty('--peek-w', w + 'px');
       h = peek.offsetHeight;
       aim(e);
       x = tx;
       y = ty;
-      step = 0;
       wait = setTimeout(() => {
-        show(0, false);
         peek.classList.add('is-on');
         raf = requestAnimationFrame(follow);
       }, 140);

@@ -471,8 +471,6 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .services { gap: 40px; }
 .services__head { display: flex; flex-direction: column; gap: 12px; max-width: 600px; }
 .services__head p { color: rgba(239, 236, 230, 0.9); font-family: var(--inter); font-size: var(--fs-lg); line-height: 1.5; }
-.service { border-bottom: 1px solid var(--line-dark); }
-.service:last-child { border-bottom: 0; }
 .service__head { display: flex; align-items: center; padding: 16px 40px 16px 0; cursor: pointer; list-style: none; }
 .service__head::-webkit-details-marker { display: none; }
 .service__num { flex-shrink: 0; width: 136px; color: var(--dim); font-size: var(--fs-3xl); line-height: 1.5; }
@@ -491,9 +489,7 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .cases__list { width: 100%; }
 .cases__list--page { padding: 0 var(--pad) 80px; }
 .cases__rest { display: flex; flex-direction: column; gap: 20px; padding-block: 20px; }
-.cases__rest .case { border-bottom: 0; }
-.case { display: flex; gap: 80px; padding-block: 40px; border-bottom: 1px solid var(--ink); }
-.cases__list--home .case:last-child { border-bottom: 0; }
+.case { display: flex; gap: 80px; padding-block: 40px; }
 .case[hidden] { display: none; }
 /* Cały wiersz prowadzi do case study: przycisk rozciąga swój obszar kliknięcia na cały wiersz. */
 .case:has(.case__go) { position: relative; }
@@ -553,12 +549,8 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 }
 .peek.is-on { opacity: 1; scale: 1; }
 .peek__screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
-.peek__screen img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
-.peek__screen .is-prev { visibility: visible; z-index: 1; }
-.peek__screen .is-cur { visibility: visible; z-index: 2; }
-.peek__screen .is-wipe { animation: peek-wipe .7s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes peek-wipe { from { clip-path: inset(0 0 0 100%); transform: scale(1.05); } to { clip-path: inset(0); transform: none; } }
-@media (prefers-reduced-motion: reduce) { .peek { transition: none; } .peek__screen .is-wipe { animation: none; } }
+.peek__screen :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .peek { transition: none; } }
 
 /* Skrót pozostałych projektów (lista case studies): nagłówek sekcji + wpisy z tabelą faktów */
 .case__media .case__art { height: 319px; }
@@ -624,8 +616,8 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .about__intro .text { max-width: 620px; }
 .about__intro .lead { max-width: 600px; }
 .about__foot { display: flex; flex-direction: column; gap: 32px; }
-.timeline { width: 100%; border-top: 1px solid var(--ink); }
-.timeline li { display: flex; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--ink); }
+.timeline { width: 100%; }
+.timeline li { display: flex; align-items: baseline; padding-block: 18px; }
 .timeline__date { flex-shrink: 0; width: 150px; color: var(--muted); font-size: var(--fs-sm); line-height: 18px; }
 .timeline__role { flex: 1 1 0; font-size: var(--fs-xl); font-weight: 500; line-height: 24px; }
 a.timeline__role:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
@@ -638,8 +630,8 @@ a.timeline__role:hover { text-decoration: underline 1px; text-underline-offset: 
 .faq { display: flex; gap: 64px; padding: 80px var(--pad); border-top: 1px solid var(--ink); }
 .faq__intro { flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; width: 420px; }
 .faq--home .faq__intro { gap: 12px; }
-.faq__list { flex: 1 1 0; border-top: 1px solid var(--ink); }
-.faq__item { padding-block: 24px; border-bottom: 1px solid var(--ink); }
+.faq__list { flex: 1 1 0; }
+.faq__item { padding-block: 24px; }
 .faq__item summary, .faq__item--static {
   display: flex;
   align-items: center;
@@ -664,19 +656,14 @@ details[open] .faq__icon::after { display: none; }
 }
 
 /* ---------- Experiments ---------- */
-.exp-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
-.exp { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; padding: 40px; border-bottom: 1px solid var(--ink); min-width: 0; }
-.exp:nth-child(odd) { border-right: 1px solid var(--ink); }
-/* Karta na całą szerokość rzędu: okładka w lewej kolumnie (równo z kartami pod spodem), tekst w prawej.
-   Po niej lewą kolumnę zajmują karty parzyste, więc linia między kolumnami przechodzi na nie. */
-.exp--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 32px 80px; border-right: 0 !important; }
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.exp { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; padding: 40px; min-width: 0; }
+/* Karta na całą szerokość rzędu: okładka w lewej kolumnie (równo z kartami pod spodem), tekst w prawej. */
+.exp--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 32px 80px; }
 .exp--wide .exp__cover { grid-row: 1 / -1; }
 .exp--wide .link { align-self: end; }
-.exp--wide ~ .exp:nth-child(odd) { border-right: 0; }
-.exp--wide ~ .exp--wide ~ .exp:nth-child(odd) { border-right: 1px solid var(--ink); }
 .exp__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; align-self: end; }
 .exp--wide .exp__actions .link { align-self: center; }
-.exp--wide ~ .exp:nth-child(even) { border-right: 1px solid var(--ink); }
 .exp__cover {
   display: flex;
   align-items: flex-end;
@@ -924,7 +911,6 @@ details[open] .faq__icon::after { display: none; }
   .proj { gap: 24px; padding: 16px 0 24px; }
   .proj__row { flex-wrap: wrap; }
   .proj__top > .text { max-width: none; }
-  .exp--wide ~ .exp--wide ~ .exp:nth-child(odd) { border-right: 0; }
   .proj .case__facts > div { padding-inline: 0; }
   .case__facts > div { padding-inline: 0; border-right: 0; border-bottom: 1px solid var(--ink); }
   .case__facts > div:last-child { border-bottom: 0; }
@@ -943,10 +929,8 @@ details[open] .faq__icon::after { display: none; }
 
   .exp-grid { grid-template-columns: 1fr; }
   .exp { padding: 24px var(--pad); }
-  .exp:nth-child(odd) { border-right: 0; }
   .exp--wide { display: flex; }
   .exp--wide .link { align-self: flex-start; }
-  .exp--wide ~ .exp:nth-child(even) { border-right: 0; }
   .exp__cover { height: 200px; }
 
   .cta__title { font-size: var(--fs-3xl); }
