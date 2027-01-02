@@ -22,7 +22,7 @@ INLINE = {"em", "strong", "b", "i", "span", "a", "br", "sup", "sub", "abbr", "sm
           "u", "s", "wbr", "time", "q", "cite", "kbd", "tspan", "textpath", "bdi"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SKIP = {"script", "style", "noscript", "template", "code", "pre"}
-ATTRS = ("alt", "aria-label", "title", "placeholder", "data-label", "data-caption", "data-title")
+ATTRS = ("alt", "aria-label", "title", "placeholder", "data-label", "data-caption", "data-title", "data-copied")
 META = ("description", "og:title", "og:description", "og:image:alt", "twitter:title", "twitter:description")
 LETTER = re.compile(r"[A-Za-zÀ-ž]")
 

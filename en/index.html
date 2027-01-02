@@ -98,7 +98,7 @@
    "about": {
     "@id": "https://kreczkowska.pro/#agata"
    },
-   "dateModified": "2026-12-31",
+   "dateModified": "2027-01-02",
    "mainEntity": {
     "@id": "https://kreczkowska.pro/#agata"
    }
@@ -188,7 +188,7 @@
   <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=c58e1796">
+  <link rel="stylesheet" href="../styles.css?v=e01c39fe">
   <!-- Hotjar Tracking Code for kreczkowska portfolio -->
   <script>
     window.loadHotjar = function () {
@@ -353,7 +353,10 @@
     <script>
       document.documentElement.classList.add('js');
       // Animacja wejścia: bez niej (brak JS, ograniczony ruch) hero wygląda od razu docelowo.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Gra raz na sesję: przy powrocie na stronę główną treść jest widoczna od razu.
+      let seen = false;
+      try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (err) {}
+      if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('intro');
         setTimeout(() => document.documentElement.classList.remove('intro', 'intro-reveal'), 6000);
       }
@@ -390,6 +393,7 @@
         </div>
         <video src="../assets/reel/reel.mp4?v=6" poster="../assets/reel/reel-poster.jpg?v=6" width="1280" height="720" controls loop muted playsinline preload="none"></video>
       </dialog>
+      <div class="mcta" aria-hidden="true"><a class="btn btn--solid" href="case-studies.html" tabindex="-1">See the case studies →</a></div>
     </section>
 
     <section class="stats stats--home" aria-label="In numbers">
@@ -887,10 +891,10 @@
       <button class="btn btn--outline" type="button" data-leave-cancel>Cancel</button>
     </div>
   </dialog>
-  <script defer src="../assets/nav.js?v=c58e1796"></script>
-  <script defer src="../assets/consent.js?v=c58e1796"></script>
-  <script defer src="../assets/reel.js?v=c58e1796"></script>
-  <script defer src="../assets/rows.js?v=c58e1796"></script>
-  <script defer src="../assets/shots.js?v=c58e1796"></script>
+  <script defer src="../assets/nav.js?v=e01c39fe"></script>
+  <script defer src="../assets/consent.js?v=e01c39fe"></script>
+  <script defer src="../assets/reel.js?v=e01c39fe"></script>
+  <script defer src="../assets/rows.js?v=e01c39fe"></script>
+  <script defer src="../assets/shots.js?v=e01c39fe"></script>
 </body>
 </html>

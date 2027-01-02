@@ -28,11 +28,21 @@ if (reel && dialog && dialog.showModal) {
   dialog.addEventListener('close', () => { full.pause(); sync(); reel.focus({ preventScroll: true }); });
 }
 
-// Telefon: przycisk „Zobacz case studies” przy dolnej krawędzi pojawia się po lekkim przewinięciu.
-if (document.querySelector('.hero__cta')) {
-  const mark = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 16);
-  window.addEventListener('scroll', mark, { passive: true });
-  mark();
+// Telefon: „Zobacz case studies” jako pasek przy dolnej krawędzi. Pokazuje się, gdy przycisk z hero
+// schowa się pod nawigacją, i znika, gdy na ekran wchodzi lista case studies (dalej byłby zbędny).
+{
+  const heroBtn = document.querySelector('.hero__cta .btn');
+  const cases = document.querySelector('.cases');
+  if (heroBtn && document.querySelector('.mcta')) {
+    const mark = () => {
+      const past = heroBtn.getBoundingClientRect().bottom < 72;
+      const reached = cases ? cases.getBoundingClientRect().top < window.innerHeight * 0.6 : false;
+      document.documentElement.classList.toggle('cta-bar', past && !reached);
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    mark();
+  }
 }
 
 // Wejście na stronie głównej (telefon i desktop): czyste tło, na środku pojawia się koło z shotami,

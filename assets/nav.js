@@ -170,3 +170,34 @@ if (bar) {
     new IntersectionObserver(([e]) => top.classList.toggle('is-off', e.isIntersecting)).observe(end);
   }
 }
+
+// Przycisk „Skopiuj adres” (Kontakt): kopiuje adres do schowka i na chwilę potwierdza to swoim napisem.
+// Gdy przeglądarka odmawia dostępu do schowka, kopiuje starszym sposobem (zaznaczenie w ukrytym polu).
+// Bez JS przycisk zostaje ukryty, obok jest zwykły link do poczty.
+{
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (err) {}
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) {}
+    field.remove();
+    return ok;
+  };
+  for (const btn of document.querySelectorAll('[data-copy]')) {
+    const label = btn.textContent;
+    let back;
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      if (!(await copy(btn.dataset.copy))) return;
+      btn.focus({ preventScroll: true });
+      btn.textContent = btn.dataset.copied || label;
+      clearTimeout(back);
+      back = setTimeout(() => { btn.textContent = label; }, 2000);
+    });
+  }
+}

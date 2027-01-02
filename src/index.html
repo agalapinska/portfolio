@@ -1,7 +1,10 @@
     <script>
       document.documentElement.classList.add('js');
       // Animacja wejścia: bez niej (brak JS, ograniczony ruch) hero wygląda od razu docelowo.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Gra raz na sesję: przy powrocie na stronę główną treść jest widoczna od razu.
+      let seen = false;
+      try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (err) {}
+      if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('intro');
         setTimeout(() => document.documentElement.classList.remove('intro', 'intro-reveal'), 6000);
       }
@@ -38,6 +41,7 @@
         </div>
         <video src="assets/reel/reel.mp4?v=6" poster="assets/reel/reel-poster.jpg?v=6" width="1280" height="720" controls loop muted playsinline preload="none"></video>
       </dialog>
+      <div class="mcta" aria-hidden="true"><a class="btn btn--solid" href="case-studies.html" tabindex="-1">Zobacz case studies →</a></div>
     </section>
 
     <section class="stats stats--home" aria-label="W liczbach">

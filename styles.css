@@ -380,6 +380,7 @@ a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color
 .hero .h1 em { letter-spacing: inherit; }
 .hero__lead { color: var(--muted); font-family: var(--inter); font-size: var(--fs-xl); line-height: 1.5; }
 .hero__cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; padding-top: 8px; }
+.mcta { display: none; }
 .status { font-family: var(--serif); font-style: italic; font-size: var(--fs-xl); line-height: 24px; }
 .status__dot { display: inline-block; width: 6px; height: 6px; margin: 0 6px 3px 4px; border-radius: 50%; background: var(--green); }
 .hero__feature { flex: 456 1 0; min-width: 0; }
@@ -442,8 +443,18 @@ a.lang__item:hover, a.lang__item:focus-visible { background: var(--paper); color
 .feature-card--wide .feature-card__body { gap: 20px; }
 
 /* ---------- Wiersze wjeżdżające „schodkami” (postęp --slide podaje assets/rows.js) ---------- */
-main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
+/* Przesunięcie jest małe, a to, co stoi przy prawej krawędzi (plus, nazwa firmy), zostaje na miejscu:
+   wiersz jedzie w prawo, te elementy o tyle samo w lewo. Tekst, który sięga prawej krawędzi, ma z prawej
+   zapas na całe przesunięcie, więc nic nie wychodzi poza ekran. Oś czasu przesuwa się o połowę mniej:
+   stanowisko stoi tuż przy nazwie firmy i nie ma tam miejsca na zapas. */
+main { --surface: var(--paper); --slide-max: clamp(40px, 6vw, 96px); overflow-x: clip; }
 .rows :is(.service, .faq__item, .timeline li) { translate: calc(var(--slide, 0) * var(--slide-max)) 0; transition: translate .15s linear; }
+.rows :is(.faq__icon, .timeline__org) { translate: calc(var(--slide, 0) * var(--slide-max) * -1) 0; transition: translate .15s linear; }
+.rows :is(.service__title, .faq__item summary > span, .timeline__role:last-child) { padding-right: var(--slide-max); }
+.rows .service__body { max-width: min(768px, 100% - var(--slide-max)); }
+.rows .faq__item p { max-width: min(600px, 100% - var(--slide-max)); }
+.timeline { --slide-max: clamp(20px, 3vw, 48px); }
+.timeline--still { --slide-max: 0px; }
 
 /* ---------- Stats + clients ---------- */
 .stats__row { display: flex; border-block: 1px solid var(--ink); }
@@ -622,6 +633,9 @@ main { --surface: var(--paper); --slide-max: 46%; overflow-x: clip; }
 .timeline__role { flex: 1 1 0; font-size: var(--fs-xl); font-weight: 500; line-height: 24px; }
 a.timeline__role:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
 .timeline__org { flex-shrink: 0; width: 200px; font-size: var(--fs-md); line-height: 20px; text-align: right; }
+.timeline--still li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 0; }
+.timeline--still .timeline__role { justify-self: start; overflow-wrap: anywhere; }
+.timeline--still .timeline__org { grid-column: 2; width: auto; color: var(--muted); text-align: left; }
 .step-word { font-family: var(--serif); font-style: italic; font-size: var(--fs-5xl); line-height: 48px; }
 .dark .card .text { color: var(--soft); }
 .aside-note { font-family: var(--serif); font-style: italic; font-size: var(--fs-4xl); line-height: 40px; }
@@ -631,7 +645,6 @@ a.timeline__role:hover { text-decoration: underline 1px; text-underline-offset: 
 .faq__intro { flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; width: 420px; }
 .faq--home .faq__intro { gap: 12px; }
 .faq__list { flex: 1 1 0; }
-.faq__item { padding-block: 24px; }
 .faq__item summary, .faq__item--static {
   display: flex;
   align-items: center;
@@ -642,9 +655,11 @@ a.timeline__role:hover { text-decoration: underline 1px; text-underline-offset: 
   letter-spacing: -0.01em;
   line-height: 24px;
 }
-.faq__item summary { cursor: pointer; list-style: none; }
+.faq__item summary { padding-block: 24px; cursor: pointer; list-style: none; }
+.faq__item[open] summary { padding-bottom: 14px; }
+.faq__item--static { padding-block: 24px; }
 .faq__item summary::-webkit-details-marker { display: none; }
-.faq__item p { max-width: 600px; padding-top: 14px; }
+.faq__item p { max-width: 600px; padding-bottom: 24px; }
 .faq__icon { position: relative; flex-shrink: 0; width: 20px; height: 20px; }
 .faq__icon::before, .faq__icon::after { content: ""; position: absolute; top: 9px; left: 0; width: 100%; height: 2px; background: currentColor; }
 .faq__icon::after { rotate: 90deg; }
@@ -853,29 +868,31 @@ details[open] .faq__icon::after { display: none; }
   .page-head__lead, .split__aside, .faq__intro, .cs-head__title { width: auto; }
   .hero__copy, .hero__feature { flex: none; }
 
-  /* Hero na telefonie: status zaraz pod tekstem, koło nachodzi na ten blok od prawej,
-     a przycisk do case studies siedzi na stałe przy dolnej krawędzi ekranu. */
+  /* Hero na telefonie: przycisk do case studies zaraz pod tekstem, na całą szerokość, pod nim status;
+     koło nachodzi na ten blok od prawej. */
   .hero { gap: 0; padding-bottom: 20px; overflow-x: clip; }
-  .hero__copy { gap: 16px; }
+  .hero__copy { gap: 20px; }
   .hero__lead { font-size: var(--fs-md); line-height: 1.5; }
-  .hero__cta { padding-top: 0; }
-  .hero__cta .btn {
-    position: fixed; left: var(--pad); right: var(--pad); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
-    justify-content: center; height: 52px; box-shadow: 0 0 0 1px var(--paper);
+  .hero__cta { flex-direction: column; align-items: stretch; gap: 16px; padding-top: 0; }
+  .hero__cta .btn { justify-content: center; height: 52px; }
+  /* Ten sam przycisk jako pasek przy dolnej krawędzi: wjeżdża, gdy przycisk z hero zniknie z ekranu,
+     i chowa się, gdy zaczyna się lista case studies (klasa z reel.js). Pasek ma własne tło, więc tekst pod nim nie prześwituje. */
+  .mcta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: block;
+    padding: 12px var(--pad) calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--ink); background: var(--paper);
+    opacity: 0; visibility: hidden; translate: 0 100%;
+    transition: opacity .25s ease, translate .3s cubic-bezier(.2, .7, .2, 1), visibility .3s;
   }
-  .hero__cta .btn:hover { background: var(--paper); color: var(--ink); }
-  /* Przycisk wjeżdża dopiero po lekkim przewinięciu (klasa z reel.js; bez JS jest widoczny od razu). */
-  .js .hero__cta .btn { opacity: 0; translate: 0 14px; pointer-events: none; transition: opacity .25s ease, translate .3s cubic-bezier(.2, .7, .2, 1), background-color .15s, color .15s; }
-  .js.scrolled .hero__cta .btn { opacity: 1; translate: none; pointer-events: auto; }
-  body:has(.hero__cta) .footer__bottom { padding-bottom: 104px; }
+  .mcta .btn { width: 100%; justify-content: center; height: 52px; }
+  .cta-bar .mcta { opacity: 1; visibility: visible; translate: none; }
   .hero__feature--reel { justify-content: flex-end; margin: -10px -22px 0 0; }
   .reel { width: 264px; max-width: none; flex-shrink: 0; }
   .reel__ring text { font-size: 15px; }
   .reel__play { width: 52px; height: 52px; }
 
   /* Na wąskim ekranie kafle z liczbami, usługi i pytania stoją zwykłym słupkiem: bez przypinania u góry i bez wjeżdżania z boku. */
-  main { --slide-max: 36%; }
-  :is(.service, .faq__item) { --slide-max: 0%; }
+  main, .timeline { --slide-max: 0px; }
 
   /* Nazwy firm pod podpisem, na całą szerokość ekranu. */
   .clients { --clients-gap: 36px; }
@@ -898,6 +915,9 @@ details[open] .faq__icon::after { display: none; }
   .service__body { padding: 12px 0 32px; }
 
   .cases__list--page { padding-bottom: 56px; }
+  /* Na telefonie przypięta zostaje tylko nawigacja: pasek powrotu przewija się z treścią (ten sam link jest na dole case study). */
+  .cs-back:not(.cs-back--end) { position: static; }
+  :root:has(.cs-back) { scroll-padding-top: var(--top); }
   .case { flex-direction: column; gap: 24px; }
   .case__media { width: 100%; }
   .case__media img { height: auto; aspect-ratio: 429 / 319; }
@@ -920,6 +940,7 @@ details[open] .faq__icon::after { display: none; }
   .about__photo { width: 100%; max-width: 420px; }
   .about__content, .about--hero .about__content { padding-block: 0; }
   .timeline li { flex-wrap: wrap; gap: 4px 16px; }
+  .timeline--still li { display: flex; }
   .timeline__date { width: 100%; }
   .timeline__role { flex-basis: 100%; font-size: var(--fs-lg); }
   .timeline__org { width: auto; text-align: left; color: var(--muted); }
