@@ -21,14 +21,17 @@
   let bar = null;
   let opener = null;
 
+  // Krótkie słowa (a, i, w, z, do, na…) nie zostają na końcu wiersza: po nich twarda spacja, jak w buildzie stron.
+  const glue = (t) => { for (let i = 0; i < 2; i++) t = t.replace(/(^|[^\p{L}\p{N}&’'-])([\p{L}\p{N}]{1,2}) +(?=\S)/gu, '$1$2\u00a0'); return t; };
+
   function build() {
     const el = document.createElement('section');
     el.className = 'consent';
     el.hidden = true;
     el.setAttribute('aria-labelledby', 'consent-title');
     el.innerHTML = `
-      <h2 class="consent__title" id="consent-title">${T.title}</h2>
-      <p class="consent__text">${T.text}</p>
+      <h2 class="consent__title" id="consent-title">${glue(T.title)}</h2>
+      <p class="consent__text">${glue(T.text)}</p>
       <div class="consent__actions">
         <button type="button" class="btn btn--sm btn--light" data-consent="yes">${T.yes}</button>
         <button type="button" class="btn btn--sm btn--ghost" data-consent="no">${T.no}</button>

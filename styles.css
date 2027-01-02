@@ -94,6 +94,8 @@ h1 em, h2 em, h3 em, .logo em {
 .text strong, .case__facts strong { font-weight: 600; color: var(--ink); }
 .eyebrow { font-size: var(--fs-xs); line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
 .eyebrow--row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+/* Tekst tylko dla czytników ekranu i wyszukiwarek: zostaje w kodzie, nie widać go na stronie. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .label { color: var(--muted); font-size: var(--fs-xs); line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
 .muted { color: var(--muted); }
 .u { text-decoration: underline 1px; text-underline-position: from-font; }
@@ -875,27 +877,42 @@ details[open] .faq__icon::after { display: none; }
   .page-head__lead, .split__aside, .faq__intro, .cs-head__title { width: auto; }
   .hero__copy, .hero__feature { flex: none; }
 
-  /* Hero na telefonie: przycisk do case studies zaraz pod tekstem, na całą szerokość, pod nim status;
-     koło nachodzi na ten blok od prawej. */
-  .hero { gap: 0; padding-bottom: 20px; overflow-x: clip; }
-  .hero__copy { gap: 20px; }
+  /* Hero na telefonie zajmuje cały pierwszy ekran: tekst, koło z shotami, a na dole status i przycisk
+     do case studies. Przycisk jest przypięty do dolnej krawędzi ekranu i leży nad kołem, więc koło może na niego
+     lekko zajść, ale nigdy nie zasłania napisu. Status stoi z lewej tuż nad przyciskiem, w rogu obok koła.
+     Koło zaczyna się tuż pod ostatnim wierszem tekstu; jego pole to kontener, więc 100cqh = wysokość do przycisku.
+     Średnica: cała wysokość, jeśli napis wokół koła nie wejdzie wtedy na status (granica z szerokości ekranu
+     i statusu, --status-w, inna w każdym języku); inaczej koło kończy się nad wierszem statusu (100cqh - 56px). */
+  .hero { --status-w: 171px; }
+  :root:lang(en) .hero { --status-w: 138px; }
+  .hero { gap: 0; min-height: calc(100vh - 112px); min-height: calc(100svh - 112px); padding-top: 32px; padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); overflow-x: clip; }
+  .hero__copy { gap: 0; }
   .hero__lead { font-size: var(--fs-md); line-height: 1.5; }
-  .hero__cta { flex-direction: column; align-items: stretch; gap: 16px; padding-top: 0; }
-  .hero__cta .btn { justify-content: center; height: 52px; }
-  /* Ten sam przycisk jako pasek przy dolnej krawędzi: wjeżdża, gdy przycisk z hero zniknie z ekranu,
-     i chowa się, gdy zaczyna się lista case studies (klasa z reel.js). Pasek ma własne tło, więc tekst pod nim nie prześwituje. */
-  .mcta {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: block;
-    padding: 12px var(--pad) calc(12px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--ink); background: var(--paper);
-    opacity: 0; visibility: hidden; translate: 0 100%;
-    transition: opacity .25s ease, translate .3s cubic-bezier(.2, .7, .2, 1), visibility .3s;
+  .hero__cta { padding-top: 0; }
+  .hero .status { position: absolute; left: var(--pad); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-md); line-height: 20px; }
+  .hero .status__dot { width: 5px; height: 5px; margin: 0 5px 2px 3px; }
+  .hero__cta .btn {
+    position: fixed; left: var(--pad); right: var(--pad); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+    justify-content: center; height: 52px;
   }
-  .mcta .btn { width: 100%; justify-content: center; height: 52px; }
-  .cta-bar .mcta { opacity: 1; visibility: visible; translate: none; }
-  .hero__feature--reel { justify-content: flex-end; margin: -10px -22px 0 0; }
-  .reel { width: 264px; max-width: none; flex-shrink: 0; }
-  .reel__ring text { font-size: 15px; }
+  .hero__cta .btn:hover { background: var(--paper); color: var(--ink); }
+  /* Po przewinięciu pod przyciskiem łagodnie pojawia się szkło, takie samo jak w nawigacji (klasa z reel.js; bez JS szkło jest od razu). */
+  .mcta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 39; display: block;
+    height: calc(76px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--ink); background: rgba(239, 236, 230, 0.66);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+    pointer-events: none; transition: opacity .45s cubic-bezier(.2, .7, .2, 1);
+  }
+  .js .mcta { opacity: 0; }
+  .js.scrolled .mcta { opacity: 1; }
+  body:has(.hero__cta) .footer__bottom { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+  /* Koło: napis biegnie tuż przy krawędzi nagrania. */
+  .hero__feature--reel { flex: 1 1 0; min-height: 180px; justify-content: flex-end; align-items: flex-start; margin: 0 -18px 0 0; container-type: size; }
+  .intro .hero__feature--reel { position: relative; z-index: 61; }   /* kontener tworzy własną warstwę: na czas wejścia musi być nad zasłoną */
+  .reel { width: 200px; width: min(max(180px, 100cqh), 320px, 100vw - 70px, max(1.35 * (100vw - 22px - var(--status-w)) - 51px, 100cqh - 56px)); max-width: none; flex-shrink: 0; }
+  .reel__disc { width: 80%; }
+  .reel__ring text { font-size: 19px; }
   .reel__play { width: 52px; height: 52px; }
 
   /* Na wąskim ekranie kafle z liczbami, usługi i pytania stoją zwykłym słupkiem: bez przypinania u góry i bez wjeżdżania z boku. */
@@ -984,6 +1001,7 @@ details[open] .faq__icon::after { display: none; }
 
 /* Najwęższe telefony: logo, „Menu” i przycisk kontaktu muszą zmieścić się w jednym rzędzie. */
 @media (max-width: 374px) {
+  .hero .h1 { font-size: 40px; }   /* „i pokazuję kierunek.” mieści się w jednym wierszu także na 360 px */
   .logo { font-size: 20px; }
   .nav .btn--sm { font-size: var(--fs-sm); }
 }

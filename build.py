@@ -621,6 +621,38 @@ def render(name, title, desc, active, announce):
 """
 
 
+_SKIPPED = "script|style|svg|pre|code|textarea|title"
+_TOKEN = re.compile(rf"<!--.*?-->|<(?:{_SKIPPED})\b.*?</(?:{_SKIPPED})\s*>|<[^>]+>", re.S)   # komentarz, cały pomijany element albo znacznik
+_SHORT = re.compile(r"(?<![\w&’'\-])(\w{1,2})\s+(?=\S)")
+_SHORT_END = re.compile(r"(?<![\w&’'\-])(\w{1,2}) +$")
+_INLINE = re.compile(r"<(em|strong|b|i|a|span)[\s>]")
+_VISIBLE_ATTR = re.compile(r'(data-(?:caption|title|label)=")([^"]*)(")')
+
+
+def orphans(html):
+    """Krótkie słowa (1–2 znaki: a, i, o, u, w, z, do, na, co, to, liczby…) nigdy nie zostają na końcu wiersza:
+    odstęp po nich zamienia się na twardą spację, więc przechodzą do następnego wiersza razem z kolejnym wyrazem.
+    Działa na cały widoczny tekst każdej strony (PL i EN), poza skryptami, stylami, SVG i nagłówkiem <head>."""
+    start = html.find("<body")
+    if start < 0:
+        return html
+    out, pos = [html[:start]], start
+    tokens = list(_TOKEN.finditer(html, start))
+    for n, m in enumerate(tokens):
+        text = html[pos:m.start()]
+        if text.strip():
+            text = _SHORT.sub(r"\1&nbsp;", text)
+            if _INLINE.match(m.group()):                     # „to <em>zgadywanie</em>”
+                text = _SHORT_END.sub(r"\1&nbsp;", text)
+        tag = m.group()
+        if "data-" in tag and not tag.startswith(("<!--", "<script", "<style", "<svg")):
+            tag = _VISIBLE_ATTR.sub(lambda a: a.group(1) + _SHORT.sub(r"\1&nbsp;", a.group(2)) + a.group(3), tag)
+        out += [text, tag]
+        pos = m.end()
+    out.append(_SHORT.sub(r"\1&nbsp;", html[pos:]) if html[pos:].strip() else html[pos:])
+    return "".join(out)
+
+
 def case_pages():
     """Podstrony case studies: każdy plik src/case-<slug>.html zaczyna się od
     komentarza <!-- title: Tytuł | desc: Opis --> i rejestruje się sam."""
@@ -642,7 +674,7 @@ if __name__ == "__main__":
     (ROOT / "en").mkdir(exist_ok=True)
     for name, meta in PAGES.items():
         html = render(name, *meta)
-        (ROOT / name).write_text(html, encoding="utf-8")
+        (ROOT / name).write_text(orphans(html), encoding="utf-8")
         print("zbudowano", name)
         if name == "404.html" or not table:
             continue
@@ -655,7 +687,7 @@ if __name__ == "__main__":
             body = body.replace("{{" + key + "}}", value)
         en = en.replace(schema(name, meta[0], meta[1], body), schema(name, meta[0], meta[1], body, "en"))
         en = i18n.relocate(i18n.translate(en, table, missing).replace(CV_URL, CV_URL_EN))
-        (ROOT / "en" / name).write_text(en, encoding="utf-8")
+        (ROOT / "en" / name).write_text(orphans(en), encoding="utf-8")
     seo_files(PAGES)
     if table and missing:
         (ROOT / "i18n" / "missing.json").write_text(json.dumps(missing, ensure_ascii=False, indent=1), encoding="utf-8")
