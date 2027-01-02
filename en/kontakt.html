@@ -106,7 +106,7 @@
   <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=e01c39fe">
+  <link rel="stylesheet" href="../styles.css?v=117186e1">
   <!-- Hotjar Tracking Code for kreczkowska portfolio -->
   <script>
     window.loadHotjar = function () {
@@ -274,7 +274,10 @@
         <p class="status">[<span class="status__dot" aria-hidden="true"></span>open to new projects]</p>
         <div class="btn-row">
           <a class="btn btn--solid" href="mailto:agata.kreczkowska@gmail.com">Email me ↗</a>
-          <button class="btn btn--outline" type="button" data-copy="agata.kreczkowska@gmail.com" data-copied="Copied" hidden>Copy address</button>
+          <button class="btn btn--outline btn--copy" type="button" data-copy="agata.kreczkowska@gmail.com" data-copied="Copied" aria-label="Copy e-mail address" hidden>
+            <span class="copy__idle"><svg class="copy__icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="6.5" y="6.5" width="9" height="9"/><path d="M11.5 6.5v-4h-9v9h4"/></svg><span translate="no">agata.kreczkowska@gmail.com</span></span>
+            <span class="copy__done" role="status"><svg class="copy__icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 9.5l4 4 8-9"/></svg><span class="copy__msg"></span></span>
+          </button>
         </div>
       </div>
       <p class="lead page-head__lead">Tell me about the product and the question your team cannot answer. I will reply with how I would approach it and how long it would take.</p>
@@ -400,8 +403,8 @@
       <button class="btn btn--outline" type="button" data-leave-cancel>Cancel</button>
     </div>
   </dialog>
-  <script defer src="../assets/nav.js?v=e01c39fe"></script>
-  <script defer src="../assets/consent.js?v=e01c39fe"></script>
-  <script defer src="../assets/rows.js?v=e01c39fe"></script>
+  <script defer src="../assets/nav.js?v=117186e1"></script>
+  <script defer src="../assets/consent.js?v=117186e1"></script>
+  <script defer src="../assets/rows.js?v=117186e1"></script>
 </body>
 </html>

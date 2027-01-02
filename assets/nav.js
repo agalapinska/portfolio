@@ -171,7 +171,7 @@ if (bar) {
   }
 }
 
-// Przycisk „Skopiuj adres” (Kontakt): kopiuje adres do schowka i na chwilę potwierdza to swoim napisem.
+// Przycisk z adresem e-mail (Kontakt): kopiuje adres do schowka i na chwilę pokazuje „Skopiowano” z ptaszkiem.
 // Gdy przeglądarka odmawia dostępu do schowka, kopiuje starszym sposobem (zaznaczenie w ukrytym polu).
 // Bez JS przycisk zostaje ukryty, obok jest zwykły link do poczty.
 {
@@ -189,15 +189,16 @@ if (bar) {
     return ok;
   };
   for (const btn of document.querySelectorAll('[data-copy]')) {
-    const label = btn.textContent;
+    const msg = btn.querySelector('.copy__msg');
     let back;
     btn.hidden = false;
     btn.addEventListener('click', async () => {
       if (!(await copy(btn.dataset.copy))) return;
       btn.focus({ preventScroll: true });
-      btn.textContent = btn.dataset.copied || label;
+      if (msg) msg.textContent = btn.dataset.copied || '';     // pole ze statusem: czytnik ekranu odczyta potwierdzenie
+      btn.classList.add('is-copied');
       clearTimeout(back);
-      back = setTimeout(() => { btn.textContent = label; }, 2000);
+      back = setTimeout(() => { btn.classList.remove('is-copied'); if (msg) msg.textContent = ''; }, 2000);
     });
   }
 }

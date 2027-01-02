@@ -130,6 +130,13 @@ a.link:hover, .nav__links > a:hover, .footer__links a:hover { text-decoration: u
 .btn--plain { border-color: transparent; }
 .btn--plain:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+/* Przycisk kopiowania adresu: ikona i adres, po kliknięciu na chwilę „Skopiowano” z ptaszkiem.
+   Oba stany leżą w tym samym polu siatki, więc przycisk nie zmienia szerokości. */
+.btn--copy { display: grid; place-items: center; }
+.btn--copy > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; }
+.copy__icon { flex-shrink: 0; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.copy__done, .btn--copy.is-copied .copy__idle { visibility: hidden; }
+.btn--copy.is-copied .copy__done { visibility: visible; }
 
 /* ---------- Announcement + nav ---------- */
 /* Góra strony jest zawsze przypięta. Szkło: lekko przezroczyste tło + rozmycie tego, co pod spodem.
